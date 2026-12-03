@@ -89,3 +89,6 @@ Developed by [viktor23423512](https://github.com/viktor23423512), using work fro
 
 [Setup](docs/GETTING_STARTED.md) · [Full controls](docs/CONTROLS.md) · [Credits](docs/CREDITS.md) · [Report a bug](https://github.com/viktor23423512/HYPNOTIC/issues/new/choose)
 
+---
+
+**AI assistance:** HYPNOTIC was developed with assistance from OpenAI’s ChatGPT and Codex for coding, debugging, UI design, local testing and documentation.
