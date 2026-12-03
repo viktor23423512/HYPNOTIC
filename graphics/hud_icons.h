@@ -1,5 +1,6 @@
 #pragma once
 #include "modern_ui.h"
+#include <vector>
 struct HudIconMask {
  unsigned char coverage[32][40]{};
  struct Run {unsigned char x,y,width,coverage;};Run runs[1280]{};unsigned runCount=0;
@@ -36,4 +37,9 @@ template<class Scene> void hudIcon(Scene *s,int kind,int x,int y,Color color){
  if(currentUiSettings().style==0){for(int yy=0;yy<32;yy+=2)for(int xx=0;xx<40;xx+=2)if(m.coverage[yy][xx]>=4)s->DrawRectangle(x+xx,y+yy,2,2,color);return;}
  const Color fg=uiColor(color);
  for(unsigned i=0;i<m.runCount;++i){const auto &r=m.runs[i];int n=r.coverage;Color bg=uiTextBackground(s,x+r.x,y+r.y,0);Color mixed{(unsigned char)((fg.r*n+bg.r*(9-n))/9),(unsigned char)((fg.g*n+bg.g*(9-n))/9),(unsigned char)((fg.b*n+bg.b*(9-n))/9)};s->DrawRectangle(x+r.x,y+r.y,r.width,1,mixed);}
+}
+
+template<class Scene> void hudModernPlay(Scene*s,int x,int y,Color foreground,Color background){
+ struct Mask{struct Run{int x,y,w,n;};std::vector<Run> runs;Mask(){unsigned char coverage[32][40]{};for(int yy=0;yy<32;++yy)for(int xx=0;xx<40;++xx)for(int a=0;a<8;++a)for(int b=0;b<8;++b)if(HudIconMask::ink(1,xx+(a+.5f)/8,yy+(b+.5f)/8))++coverage[yy][xx];for(int n=1;n<=64;++n)for(int yy=0;yy<32;++yy)for(int xx=0;xx<40;){int at=xx++;while(xx<40&&coverage[yy][xx]==coverage[yy][at])++xx;if(coverage[yy][at]==n)runs.push_back({at,yy,xx-at,n});}}};
+ static const Mask mask;Color fg=uiColor(foreground),bg=uiColor(background);for(auto&r:mask.runs){Color c{(unsigned char)((fg.r*r.n+bg.r*(64-r.n))/64),(unsigned char)((fg.g*r.n+bg.g*(64-r.n))/64),(unsigned char)((fg.b*r.n+bg.b*(64-r.n))/64)};s->DrawRectangle(x+r.x,y+r.y,r.w,1,c);}
 }

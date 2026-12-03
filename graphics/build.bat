@@ -8,17 +8,18 @@ Rem Allow PkgTool (netcoreapp3.0) to use an installed newer runtime.
 set DOTNET_ROLL_FORWARD=Major
 
 set PKG_TITLE="HYPNOTIC"
-set PKG_VERSION="0.84"
+set PKG_VERSION="1.08"
 set PKG_ASSETS="assets"
 set PKG_TITLE_ID="HYPN00001"
 set PKG_CONTENT_ID="IV0000-HYPN00001_00-HYPNOTIC00000000"
 
 Rem Libraries to link in
-set libraries=-lc -lkernel -lc++ -lSceVideoOut -lScePad -lSceUserService -lSceAudioOut -lSceAudioIn -lScePigletv2VSH -lScePrecompiledShaders -lSceSysmodule -lSceSystemService -lSceGnmDriver
+set libraries=-lc -lkernel -lc++ -lpthread -lSceNet -lSceNetCtl -lSceHttp -lSceSsl -lSceAvPlayer -lSceAudiodec -lSceImeDialog -lSceCommonDialog -lSceVideoOut -lScePad -lSceUserService -lSceAudioOut -lSceAudioIn -lScePigletv2VSH -lScePrecompiledShaders -lSceSysmodule -lSceSystemService -lSceGnmDriver
 
 Rem Optimize the CPU framebuffer loops and drawing calls.
 set extra_flags=-O2 -D_GNU_SOURCE -D_XOPEN_SOURCE=700 -ffunction-sections -fdata-sections -I../tests/milkdrop_spike/projectm-4.1.8/vendor/hlslparser/src -I../tests/milkdrop_ps4/projectm-eval/projectm-eval/api -I../tests/milkdrop_spike/projectm-4.1.8/src/libprojectM/MilkdropPreset -I../tests/milkdrop_ps4/opengnm-stack/opengnm-psbc/libpsbc -I../tests/milkdrop_ps4/opengnm-stack/opengnm/include -I../tests/milkdrop_ps4/glslang
 if "%HYPNOTIC_GPU_DIAGNOSTIC%"=="1" set extra_flags=%extra_flags% -DHYPNOTIC_GPU_DIAGNOSTIC
+if "%HYPNOTIC_KEYBOARD_DIAGNOSTIC%"=="1" set extra_flags=%extra_flags% -DHYPNOTIC_KEYBOARD_DIAGNOSTIC
 
 Rem Read the script arguments into local vars
 set intdir=%1
@@ -76,7 +77,7 @@ if errorlevel 1 exit /b 1
 set sys_authinfo="000000000000000000000000001C004000FF000000000080000000000000000000000000000000000000008000400040000000000000008000000000000000080040FFFF000000F000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
 
 Rem Create the eboot
-%OO_PS4_TOOLCHAIN%\bin\windows\create-fself.exe -in "%outputElf%" --out "%outputOelf%" --eboot "eboot.bin" --paid 0x3800000000000035 --authinfo %sys_authinfo%
+%OO_PS4_TOOLCHAIN%\bin\windows\create-fself.exe -in "%outputElf%" --out "%outputOelf%" --eboot "eboot.bin" --paid 0x3800000000000035 --sdkver 0x04508101 --authinfo %sys_authinfo%
 if errorlevel 1 exit /b 1
 
 Rem Eboot cleanup

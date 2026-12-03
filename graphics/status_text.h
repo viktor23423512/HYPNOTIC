@@ -3,6 +3,15 @@
 #include "ui_style.h"
 #include "ui_font.h"
 
+// Printable punctuation also belongs to the Retro keyboard, not just letters.
+inline unsigned char statusPunctuationBits(unsigned char c,int x){
+ struct Glyph{unsigned char c,bits[5];};static const Glyph glyphs[]={
+ {'!',{0,0,95,0,0}},{'?',{2,1,81,9,6}},{'\'',{0,5,3,0,0}},{'"',{0,7,0,7,0}},{',',{0,80,48,0,0}},{';',{0,86,54,0,0}},
+ {'(',{0,28,34,65,0}},{')',{0,65,34,28,0}},{'[',{0,127,65,65,0}},{']',{0,65,65,127,0}},{'{',{8,54,65,65,0}},{'}',{0,65,65,54,8}},
+ {'<',{8,20,34,65,0}},{'=',{20,20,20,20,20}},{'\\',{1,2,4,8,16}},{'|',{0,0,127,0,0}},{'^',{4,2,1,2,4}},{'~',{8,4,8,16,8}},{'`',{0,1,2,4,0}},
+ {'@',{62,65,93,85,30}},{'#',{20,127,20,127,20}},{'$',{36,42,127,42,18}},{'&',{54,73,85,34,80}},{'*',{20,8,62,8,20}}
+ };for(const auto&g:glyphs)if(c==g.c)return g.bits[x];return 0;
+}
 // Small diagnostic text for the playback smoke test; no font dependency.
 template<class Scene>
 inline void drawStatusText(Scene *scene, const char *text, int y, int startX = 64, int maxChars = 98, Color color = Color{160,180,190})
@@ -53,8 +62,8 @@ inline void drawStatusText(Scene *scene, const char *text, int y, int startX = 6
                                : c >= '0' && c <= '9' ? digits[c-'0'][x]
                                : c >= 128 && c < 136 ? buttons[c-128][x]
                                : c >= 136 && c < 141 ? media[c-136][x]
-                               : c == '+' ? (x==2?62:8) : c=='%' ? (x==0?35:x==1?19:x==2?8:x==3?100:98) : c == '-' ? 8 : c == '_' ? 64 : c == '>' ? (x == 1 ? 34 : x == 2 ? 20 : x == 3 ? 8 : 0) : c == '.' ? 64
-                               : c == '/' ? (64 >> x) : c == ':' ? (x == 2 ? 20 : 0) : 0;
+                               : c == '+' ? (x==2?62:8) : c=='%' ? (x==0?35:x==1?19:x==2?8:x==3?100:98) : c == '-' ? 8 : c == '_' ? 64 : c == '>' ? (x == 1 ? 34 : x == 2 ? 20 : x == 3 ? 8 : 0) : c == '.' ? (x == 2 ? 64 : 0)
+                               : c == '/' ? (64 >> x) : c == ':' ? (x == 2 ? 20 : 0) : statusPunctuationBits(c,x);
             for (int row = 0; row < 7; ++row)
                 if (bits & (1 << row))
                 {

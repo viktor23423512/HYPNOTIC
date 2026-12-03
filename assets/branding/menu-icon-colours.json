@@ -1,0 +1,50 @@
+[
+  {
+    "name": "green",
+    "accent": "#41E66E",
+    "svg": "assets/branding/menu-green.svg",
+    "png": "assets/branding/menu-green.png"
+  },
+  {
+    "name": "amber",
+    "accent": "#F5AF2D",
+    "svg": "assets/branding/menu-amber.svg",
+    "png": "assets/branding/menu-amber.png"
+  },
+  {
+    "name": "purple",
+    "accent": "#C37DFF",
+    "svg": "assets/branding/menu-purple.svg",
+    "png": "assets/branding/menu-purple.png"
+  },
+  {
+    "name": "monochrome",
+    "accent": "#E6EBF0",
+    "svg": "assets/branding/menu-monochrome.svg",
+    "png": "assets/branding/menu-monochrome.png"
+  },
+  {
+    "name": "ocean",
+    "accent": "#559DFF",
+    "svg": "assets/branding/menu-ocean.svg",
+    "png": "assets/branding/menu-ocean.png"
+  },
+  {
+    "name": "rose",
+    "accent": "#F489B6",
+    "svg": "assets/branding/menu-rose.svg",
+    "png": "assets/branding/menu-rose.png"
+  },
+  {
+    "name": "coral",
+    "accent": "#FF876C",
+    "svg": "assets/branding/menu-coral.svg",
+    "png": "assets/branding/menu-coral.png"
+  },
+  {
+    "name": "mint",
+    "accent": "#6AE1BD",
+    "svg": "assets/branding/menu-mint.svg",
+    "png": "assets/branding/menu-mint.png"
+  }
+]

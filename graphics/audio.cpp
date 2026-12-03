@@ -1,4 +1,5 @@
 #include "audio.h"
+#include "stream_audio_bridge.h"
 #include "audio_decoder.h"
 #include "pcm_resampler.h"
 #include "track_library.h"
@@ -25,7 +26,7 @@ enum AudioStatus { Ready, Scanning, NoUsb, NoWav, Unsupported, Playing, Finished
 static std::atomic<int> status{Scanning};
 static std::atomic<bool> paused{false};
 static std::atomic<uint64_t> outputControls{AudioOutputSettings{}.packed()};
-void setAudioOutputSettings(const AudioOutputSettings &settings){outputControls.store(settings.packed(),std::memory_order_relaxed);}
+void setAudioOutputSettings(const AudioOutputSettings &settings){outputControls.store(settings.packed(),std::memory_order_relaxed);streamAudioSettings(settings);}
 static TrackLibrary library;
 static UsbFolderLibrary folders;
 static std::atomic<bool> libraryReady{false};
@@ -57,6 +58,7 @@ static void publishScope(const int16_t *pcm,unsigned count)
 }
 bool copyAudioStereoScope(AudioStereoScope &out)
 {
+    if(streamingAudioSelected())return streamCopyScope(out);
     if(scopeLock.test_and_set(std::memory_order_acquire))return false;
     out=publishedScope;scopeLock.clear(std::memory_order_release);
     out.available=out.available && status.load()==Playing;return true;
@@ -68,6 +70,7 @@ static void publishSpectrum(const AudioSpectrum &value)
 }
 bool copyAudioSpectrum(AudioSpectrum &out)
 {
+    if(streamingAudioSelected())return streamCopySpectrum(out);
     if(spectrumLock.test_and_set(std::memory_order_acquire)) return false;
     out=publishedSpectrum; spectrumLock.clear(std::memory_order_release);
     out.available=out.available && status.load()==Playing;
@@ -87,6 +90,7 @@ void publishAudioWaveform(const AudioWaveform &wave)
 
 bool copyAudioWaveform(AudioWaveform &out)
 {
+    if(streamingAudioSelected())return streamCopyWaveform(out);
     if (waveformLock.test_and_set(std::memory_order_acquire)) return false;
     out = publishedWaveform;
     waveformLock.clear(std::memory_order_release);
@@ -153,13 +157,21 @@ static int outputAudio(int port,const void *samples)
     return result;
 }
 
+static bool waitForLegacyOutput(int &port){
+    if(!streamingAudioSelected())return port>=0;
+    // The existing process-wide AudioOut handle is lent only after USB stops
+    // writing. It was registered before filesystem credential changes.
+    if(port>=0)outputAudio(port,nullptr);streamingUsbPortOwned(false);
+    while(streamingAudioSelected())sceKernelUsleep(10000);
+    streamingUsbPortOwned(port>=0);return port>=0;
+}
 static void *audioThread(void *)
 {
     static SpectrumAnalyzer spectrumAnalyzer;
-    const int port=openAudioOutput();
+    int port=openAudioOutput();streamingUsbPortHandle(port);streamingUsbPortOwned(port>=0);
     prepareUsbAccess();
     printf("Filesystem access: %s\n", usbAccessStatus());
-    if (!scanTracks()) { if(port>=0) sceAudioOutClose(port); return NULL; }
+    scanTracks(); // Keep the established output route available even without USB music.
     const unsigned framesPerBlock = 1024;
     if (port < 0) { status.store(OutputError); return NULL; }
     alignas(16) int16_t samples[framesPerBlock * 2],outputSamples[framesPerBlock * 2];
@@ -168,6 +180,7 @@ static void *audioThread(void *)
     TrackSequence sequence;sequence.random=(unsigned)sceKernelGetProcessTime()|1u;int automaticTrack=-1;
     for (;;)
     {
+        if(!waitForLegacyOutput(port)){status.store(OutputError);return NULL;}
         int selected=requestedTrack.exchange(-1);const int step=requestedStep.exchange(0);
         if(selected<0 && step)selected=sequence.advance(library,activeTrack.load(),step,shuffleMode.load(),repeatMode.load(),false);
         if(selected<0)selected=automaticTrack;automaticTrack=-1;
@@ -209,6 +222,7 @@ static void *audioThread(void *)
         PauseFade fade;
         while (remaining > 0 && requestedTrack.load() < 0 && requestedStep.load()==0)
         {
+            if(!waitForLegacyOutput(port)){status.store(OutputError);break;}
             const int64_t seekMs = requestedSeek.exchange(0);
             if (seekMs)
             {
@@ -260,7 +274,7 @@ static void *audioThread(void *)
         publishAudioWaveform(AudioWaveform{});
         publishSpectrum(AudioSpectrum{});
         publishScope(nullptr,0);
-        if (status.load() == OutputError) { sceAudioOutClose(port); return NULL; }
+        if (status.load() == OutputError) { sceAudioOutClose(port);streamingUsbPortHandle(-1);streamingUsbPortOwned(false);return NULL; }
         if (remaining == 0 && status.load() == Playing) { playbackFrame.store(length); status.store(Finished);
             automaticTrack=sequence.advance(library,selected,1,shuffleMode.load(),repeatMode.load(),true);
         }

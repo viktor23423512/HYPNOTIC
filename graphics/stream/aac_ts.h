@@ -1,0 +1,30 @@
+#pragma once
+#include <string>
+#include <vector>
+#include <stdint.h>
+#include <algorithm>
+// Repackage clear fragmented-MP4 AAC into MPEG-TS for the firmware HLS demuxer.
+// AAC samples are copied unchanged; no audio re-encoding or DRM handling.
+class StreamAacTs {
+ struct Box{size_t at,end,data;std::string type;};
+ unsigned frequency=0,channels=0,profile=1;uint32_t timescale=0,defaultDuration=1024,defaultSize=0;unsigned audioCounter=0,patCounter=0,pmtCounter=0;
+ static uint32_t u32(const std::string&s,size_t p){return (uint32_t)(unsigned char)s[p]<<24|(uint32_t)(unsigned char)s[p+1]<<16|(uint32_t)(unsigned char)s[p+2]<<8|(unsigned char)s[p+3];}
+ static uint64_t u64(const std::string&s,size_t p){return (uint64_t)u32(s,p)<<32|u32(s,p+4);}
+ static std::vector<Box> boxes(const std::string&s,size_t at,size_t end){std::vector<Box> out;while(at+8<=end){uint64_t n=u32(s,at);size_t header=8;if(n==1){if(at+16>end)break;n=u64(s,at+8);header=16;}if(n==0)n=end-at;if(n<header||n>end-at)break;out.push_back({at,at+(size_t)n,at+header,s.substr(at+4,4)});at+=n;}return out;}
+ static void crc(std::string&s){uint32_t c=~0u;for(unsigned char b:s){c^=(uint32_t)b<<24;for(int i=0;i<8;++i)c=c&0x80000000?(c<<1)^0x04c11db7:c<<1;}for(int i=3;i>=0;--i)s+=(char)(c>>(i*8));}
+ static void psi(std::string&out,unsigned pid,unsigned&counter,std::string section){crc(section);std::string packet(188,(char)255);packet[0]=0x47;packet[1]=0x40|(pid>>8);packet[2]=pid;packet[3]=0x10|(counter++&15);packet[4]=0;std::copy(section.begin(),section.end(),packet.begin()+5);out+=packet;}
+ static void pts(std::string&s,uint64_t t){s+=(char)(0x21|((t>>29)&14));s+=(char)(t>>22);s+=(char)(((t>>14)&254)|1);s+=(char)(t>>7);s+=(char)(((t<<1)&254)|1);}
+ void packetize(std::string&out,const std::string&pes,uint64_t time){size_t at=0;bool first=true;while(at<pes.size()){size_t take=std::min<size_t>(first?176:184,pes.size()-at);std::string packet(188,(char)255);packet[0]=0x47;packet[1]=(first?0x40:0)|1;packet[2]=1;int adaptation=183-(int)take;packet[3]=(adaptation>=0?0x30:0x10)|(audioCounter++&15);size_t p=4;if(adaptation>=0){packet[p++]=(char)adaptation;if(adaptation){packet[p++]=first?0x10:0;if(first){packet[p++]=(char)(time>>25);packet[p++]=(char)(time>>17);packet[p++]=(char)(time>>9);packet[p++]=(char)(time>>1);packet[p++]=(char)((time<<7)|0x7e);packet[p++]=0;}p=5+adaptation;}}std::copy(pes.begin()+at,pes.begin()+at+take,packet.begin()+p);out+=packet;at+=take;first=false;}}
+ void scanInit(const std::string&s,size_t at,size_t end){for(auto b:boxes(s,at,end)){if(b.type=="moov"||b.type=="trak"||b.type=="mdia"||b.type=="minf"||b.type=="stbl"||b.type=="mvex")scanInit(s,b.data,b.end);else if(b.type=="mdhd"&&b.data+20<=b.end){size_t p=b.data+((unsigned char)s[b.data]==1?20:12);if(p+4<=b.end)timescale=u32(s,p);}else if(b.type=="trex"&&b.data+24<=b.end){defaultDuration=u32(s,b.data+12);defaultSize=u32(s,b.data+16);}else if(b.type=="stsd"&&b.data+8<=b.end){for(auto entry:boxes(s,b.data+8,b.end))if(entry.type=="mp4a"&&entry.data+28<=entry.end){for(auto descriptor:boxes(s,entry.data+28,entry.end))if(descriptor.type=="esds"){for(size_t p=descriptor.data+4;p+3<descriptor.end;++p)if((unsigned char)s[p]==5){size_t q=p+1;unsigned length=0,bytes=0;for(;q<descriptor.end&&bytes<4;++bytes){unsigned v=(unsigned char)s[q++];length=(length<<7)|(v&127);if(!(v&128))break;}if(length<2||q+length>descriptor.end)continue;unsigned a=(unsigned char)s[q],z=(unsigned char)s[q+1],object=a>>3;frequency=((a&7)<<1)|(z>>7);channels=(z>>3)&15;if(object>=1&&object<=4&&frequency<13&&channels>=1&&channels<=2){profile=object-1;return;}}}}}}}
+public:
+ bool ready=false;
+ void reset(){*this=StreamAacTs();}
+ bool configure(const std::string&init){scanInit(init,0,init.size());ready=timescale&&channels&&frequency<13;return ready;}
+ bool convert(const std::string&input,std::string&out){if(!ready)return false;out.clear();psi(out,0,patCounter,std::string("\x00\xb0\x0d\x00\x01\xc1\x00\x00\x00\x01\xe1\x00",12));psi(out,256,pmtCounter,std::string("\x02\xb0\x12\x00\x01\xc1\x00\x00\xe1\x01\xf0\x00\x0f\xe1\x01\xf0\x00",17));bool any=false;
+  for(auto moof:boxes(input,0,input.size()))if(moof.type=="moof")for(auto traf:boxes(input,moof.data,moof.end))if(traf.type=="traf"){uint32_t duration=defaultDuration,size=defaultSize;uint64_t decode=0;for(auto b:boxes(input,traf.data,traf.end)){if(b.type=="tfhd"&&b.data+8<=b.end){uint32_t flags=u32(input,b.data)&0xffffff;size_t p=b.data+8;if(flags&1)p+=8;if(flags&2)p+=4;if(flags&8){if(p+4>b.end)return false;duration=u32(input,p);p+=4;}if(flags&16){if(p+4>b.end)return false;size=u32(input,p);}}else if(b.type=="tfdt"&&b.data+8<=b.end){if(input[b.data]==1){if(b.data+12>b.end)return false;decode=u64(input,b.data+4);}else decode=u32(input,b.data+4);}}
+   for(auto b:boxes(input,traf.data,traf.end))if(b.type=="trun"&&b.data+8<=b.end){uint32_t flags=u32(input,b.data)&0xffffff,count=u32(input,b.data+4);if(count>16384)return false;size_t p=b.data+8,data=0;if(flags&1){if(p+4>b.end)return false;int64_t offset=(int32_t)u32(input,p);if(offset<0||(uint64_t)offset>input.size()-moof.at)return false;data=moof.at+offset;p+=4;}else for(auto m:boxes(input,moof.end,input.size()))if(m.type=="mdat"){data=m.data;break;}if(flags&4)p+=4;
+    for(uint32_t i=0;i<count;++i){uint32_t d=duration,n=size;if(flags&256){if(p+4>b.end)return false;d=u32(input,p);p+=4;}if(flags&512){if(p+4>b.end)return false;n=u32(input,p);p+=4;}if(flags&1024)p+=4;if(flags&2048)p+=4;if(p>b.end||!n||n+7>8191||data>input.size()||n>input.size()-data)return false;unsigned length=n+7;std::string aac;aac+=(char)0xff;aac+=(char)0xf1;aac+=(char)((profile<<6)|(frequency<<2)|(channels>>2));aac+=(char)(((channels&3)<<6)|(length>>11));aac+=(char)(length>>3);aac+=(char)(((length&7)<<5)|31);aac+=(char)0xfc;aac.append(input,data,n);uint64_t time=decode*90000/timescale;std::string pes("\0\0\1\xc0",4);unsigned bytes=aac.size()+8;pes+=(char)(bytes>>8);pes+=(char)bytes;pes+=(char)0x80;pes+=(char)0x80;pes+=(char)5;pts(pes,time);pes+=aac;packetize(out,pes,time);data+=n;decode+=d;any=true;}
+   }
+  }return any;
+ }
+};

@@ -1,0 +1,5 @@
+Renderer: existing HYPNOTIC GPU renderer. The standalone PartyHub-derived renderer is not included in this integration.
+AvPlayer ABI declarations adapted from shadPS4, Copyright 2024 shadPS4 Emulator Project, GPL-2.0-or-later.
+JSON parser: nlohmann/json v3.11.3, MIT.
+Provider request structures adapt the existing ViTube-Music-derived desktop experiment and independently written SoundCloud probe.
+Native transport adapted from PSTubeMusic0.08; see NOTICE.md for provenance.

@@ -23,7 +23,7 @@ Font notices are retained in the source snapshot and package.
 
 ## Streaming development
 
-The following credits apply to the local Streaming development builds after 0.84. These components are not part of the published 0.84 source snapshot.
+The following components are included in the 1.08 Streaming integration.
 
 - **PSTubeMusic** — native streaming transport and earlier provider experiments adapted for HYPNOTIC.
 - **PupueStudios / ViTube-Music** — YouTube request structure, based on revision `5f96513c279040d96f01f5f1634366643fde0050`.
@@ -32,7 +32,7 @@ The following credits apply to the local Streaming development builds after 0.84
 - **Niels Lohmann and nlohmann/json contributors** — JSON parsing; version 3.11.3 retains its MIT license.
 - **Mozilla and curl CA Extract** — public certificate trust bundle, distributed under MPL-2.0. [Bundle source](https://curl.se/docs/caextract.html).
 
-The development project retains component notices in `graphics/stream/NOTICE.md` and `assets/misc/streaming/`.
+The source and package retain component notices in `graphics/stream/NOTICE.md` and `assets/misc/streaming/`.
 
 ## Licenses
 

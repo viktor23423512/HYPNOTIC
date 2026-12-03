@@ -1,71 +1,41 @@
-# Controls
+# Controls — 1.08
 
-## Music and visualizer browsers
+## Playback
 
-| Control | Music | Visualizers |
-| --- | --- | --- |
-| D-pad left/right | Change source tab | Change folder/category tab |
-| D-pad up/down | Browse songs and folders | Browse presets |
-| X | Open folder / play track | Apply highlighted preset |
-| Circle | Back; close at source root | Leave search / close selector |
-| L1/R1 | Page six rows | — |
-| Touchpad left / L3 | Search all USB filenames | Search all visualizers |
-| R3 | — | Add/remove favorite |
-| Square | Mic Mode | Context controls: settings, rain toggle, or Imported rescan |
+Use the D-pad to focus a control, X to activate it and Circle to go back. The playback HUD includes Shuffle, Repeat, Previous, Play/Pause, Next, automatic preset cycling and Volume. Grey means Off; the accent colour means On. L3 pins the HUD.
 
-Hold the D-pad to repeat scrolling. Browsing never starts a track or preset until X is pressed.
+L1/R1 change visualizer presets during playback. L2/R2 scrub backward/forward. OPTIONS opens Settings. In the volume popup, Up/Down adjusts volume, Circle mutes/unmutes and X closes.
 
-In search: X types a character or activates Search; Square deletes; Triangle clears; Circle cancels; OPTIONS opens Settings.
+## Streaming
 
-## Viewing a visualizer
+- Touchpad opens existing search results and preserves the query/provider/selection. It does not open the keyboard.
+- Select **Search** in the results to type a new query. Up from the first result focuses that button.
+- L1/R1 switch providers in Search; Left/Right changes result pages. X plays a result and Square adds it to the queue.
+- Triangle opens Queue outside other menus. Queue controls: X play, Left/Right reorder, Square remove and Triangle clear.
+- R3, or the sliders icon beside fullscreen, opens Display options: view, lyric alignment/intensity, preset selection and **Edit visualizer**. All built-ins expose their applicable controls; custom MilkDrop presets do not have a parameter editor.
+- Select the HYPNOTIC logo to return to USB. X confirms the prompt; Circle cancels.
+- Song actions offer Add to queue and Save to playlist. In Playlists, Square creates, Left renames and Right deletes a local playlist.
 
-- Right touchpad click opens Music; left touchpad click opens Search. Triangle opens Visualizers.
-- OPTIONS opens Settings: appearance, playback/display preferences, Mic Test and credits.
-- Remote Play without touch coordinates: touchpad click opens Music; L3 searches inside a browser.
-- L1/R1 cycles built-ins or MilkDrop presets in the current category.
-- L2/R2 scrubs through the current track; stronger trigger pressure moves faster.
-- X pauses/resumes when Play/Pause is selected in the HUD. With another HUD button selected, X activates that button.
-- While the HUD is visible, left/right selects Shuffle, Repeat, Previous, Play/Pause, Next, AUTO, or Volume.
-- L3 pins/unpins the HUD. Normally it hides after five seconds without input during playback and stays visible while paused.
-- Shuffle uses the current track's folder; Repeat cycles Off / All / One.
-- AUTO opens the interval menu with its current On/Off state; X applies and Circle cancels.
+## In-app keyboard
 
-## Built-in settings
+| Button | Action |
+| --- | --- |
+| D-pad | Move between keys; hold for faster movement |
+| X | Select a key |
+| Circle | Cancel |
+| Square | Delete; hold to repeat |
+| Triangle | Space |
+| L1 | Change case |
+| R1 | Letters / symbols / accented characters |
+| R2 | Submit search or save a playlist name |
+| Touchpad while typing a Streaming search | Return to results |
 
-- **Cymatics Sand:** Square opens Pattern, Sensitivity and Color. Patterns: Original, Ornate, Cells, Weave.
-- **Cube Orbit EQ:** Square opens Rotation Speed, Direction, Circle Size, EQ Height, Cube Size, Breakaway Density, Flying Speed, Fragment Lifetime, Sensitivity and Color.
-- **Matrix EQ:** Square opens its spectrum layout, vertical flip, height, character size, density, speed, fade, glow and demo settings.
-- **Storm Sky:** Square toggles rain.
-- **Oscilloscope:** Square opens Mode, Trail, Sensitivity and Color settings.
+## USB and visualizers
 
-For Cymatics and Cube Orbit, Square also opens settings on the highlighted item in the visualizer selector. Up/down chooses a setting; left/right adjusts; Square/Circle returns. These settings currently last for the session.
+Right touchpad click opens Music; left opens Search. Remote Play without touch coordinates opens Music; use L3 inside a browser for Search. Triangle opens the visualizer browser. Square in Music toggles Mic Mode. R3 in the visualizer browser toggles a favourite; L1/R1 page tracks in Music.
 
-For most other built-ins, up/down adjusts sensitivity and Square cycles colours. Some visualizers have their own context controls.
+Square opens the existing Matrix EQ, Cymatics, Oscilloscope and Cube Orbit editors during USB visualization. In Streaming, use Display options → Edit visualizer. Mic Test, diagnostics and credits are in Settings → Misc.
 
-## Diagnostics
+## Settings
 
-L3+R3 toggles debug mode with FPS and temperatures. For MilkDrop, debug begins with the reference render path for ten seconds and then switches to the optimized path using the same running preset state. R3 toggles the comparison manually. Normal playback starts with the optimized path immediately.
-
-Square while viewing in debug selects 1080p or the original lower-resolution mode for the next launch. Relaunch to apply it. Disable debug before using the normal Square settings controls.
-
-## Microphone
-
-Square in Music switches to Mic Mode for visualization. Settings → Misc → Mic Test opens the input meter and diagnostic values. Normal microphone visualization hides microphone diagnostics. Input is captured for visualization without recording or speaker monitoring.
-
-## Volume and equalizer
-
-- Select Volume on the playback HUD and press X. Up/Down adjusts by 5%, Circle mutes/unmutes, and X closes. The percentage appears above the vertical slider.
-- Settings → Music → Equalizer: Left/Right selects a band, Up/Down adjusts −12 to +12 dB, Square resets Flat, Triangle toggles EQ, and Circle returns.
-- The five bands are 60 Hz, 250 Hz, 1 kHz, 4 kHz and 12 kHz. Volume, mute and EQ save automatically and affect playback audio independently of visualizer sensitivity.
-
-## Settings tabs
-
-L1/R1 switches tabs, Up/Down selects a row, and Left/Right adjusts values.
-
-- Music: Volume and Equalizer.
-- Visualizers: Sensitivity and MilkDrop quality.
-- Theme: Interface style, Colour and Font.
-- Misc: HUD auto-hide, FPS/temperature, Debug comparison, Mic test and Credits.
-
-Shuffle, Repeat and Auto use grey icons when Off and the selected theme accent when On. Repeat One displays a small 1. Selecting a control highlights it independently of its On/Off state.
-
+L1/R1 select Music, Visualizers, Theme or Misc. Up/Down selects a row, Left/Right adjusts, X opens/toggles and Circle closes. Music includes Volume, Equalizer and Playback mode. The equalizer has five vertical bands: Left/Right selects, Up/Down adjusts, Square resets Flat and Triangle toggles EQ.

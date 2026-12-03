@@ -1,6 +1,8 @@
 #include "gpu_scene.h"
 #include "texture_mapping.h"
+#include "ui_gradient.h"
 #include <stdio.h>
+#include <math.h>
 #include <string.h>
 #include <orbis/libkernel.h>
 #include <orbis/SystemService.h>
@@ -260,6 +262,30 @@ void GpuScene::drawSolidMesh(const Vertex *vertices,unsigned count,Color color,f
     glEnable(GL_BLEND);glBlendFunc(GL_ONE,GL_ONE);glDrawArrays(GL_TRIANGLES,0,count);glDisable(GL_BLEND);
     glUniform1f(opacityUniform,1);
 }
+
+bool GpuScene::DrawUiGradient(int x,int y,int w,int h,Color top,Color bottom,int radius){
+ if(w<=0||h<=0||h>1080||uiGradientUnavailable)return false;
+ const int r=std::max(0,std::min(32,std::min(radius,std::min(w,h)/2)));
+ const unsigned a=(unsigned(top.r)<<16)|(unsigned(top.g)<<8)|top.b,b=(unsigned(bottom.r)<<16)|(unsigned(bottom.g)<<8)|bottom.b;
+ UiGradientCache*entry=nullptr;
+ for(auto&candidate:uiGradients)if(candidate.centre&&candidate.top==a&&candidate.bottom==b&&candidate.height==h&&candidate.radius==r){entry=&candidate;break;}
+ flush();
+ if(!entry){
+  entry=&uiGradients[0];for(auto&candidate:uiGradients)if(candidate.used<entry->used)entry=&candidate;
+  if(entry->centre)glDeleteTextures(1,&entry->centre);if(entry->edges)glDeleteTextures(1,&entry->edges);*entry=UiGradientCache{};
+  UiGradientPixels pixels;pixels.build(top,bottom,h,r);
+  entry->centre=createTexture(8,pixels.textureHeight,pixels.centre.data(),false);
+  if(entry->centre)glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_REPEAT);
+  if(r)entry->edges=createTexture(pixels.edgeWidth,pixels.textureHeight,pixels.edges.data(),false);
+  if(!entry->centre||(r&&!entry->edges)){if(entry->centre)glDeleteTextures(1,&entry->centre);if(entry->edges)glDeleteTextures(1,&entry->edges);*entry=UiGradientCache{};uiGradientUnavailable=true;return false;}
+  entry->top=a;entry->bottom=b;entry->height=h;entry->radius=r;
+ }
+ entry->used=++uiGradientSerial;UiGradientPatch patches[3];unsigned count=uiGradientPatches(patches,x,y,w,h,r);
+ for(unsigned i=0;i<count;++i){const auto&p=patches[i];Sprite sprite{float(p.x),float(p.y),float(p.w),float(p.h),p.u0,p.v0,p.u1,p.v1,1};drawSprites(p.edge?entry->edges:entry->centre,&sprite,1,false);}
+ return true;
+}
+
+bool GpuScene::DrawUiArtwork(int x,int y,int w,int h){if(!uiArtworkTexture)return false;Sprite image{(float)x,(float)y,(float)w,(float)h,0,0,1,1,1};drawSprites(uiArtworkTexture,&image,1,false);return true;}
 void GpuScene::flush()
 {
     if(!used) return;
@@ -282,6 +308,7 @@ void GpuScene::FrameBufferFill(Color c)
 {
     flush(); glClearColor(c.r/255.0f,c.g/255.0f,c.b/255.0f,1); glClear(GL_COLOR_BUFFER_BIT);
 }
+void GpuScene::RenderViewport(int x,int y,int w,int h){flush();glViewport(x,1080-y-h,w,h);if(x||y||w!=1920||h!=1080){glEnable(GL_SCISSOR_TEST);glScissor(x,1080-y-h,w,h);}else glDisable(GL_SCISSOR_TEST);}
 void GpuScene::Begin() { used=0; glViewport(0,0,1920,1080); FrameBufferFill(Color{0,0,0}); }
 bool GpuScene::Present()
 {

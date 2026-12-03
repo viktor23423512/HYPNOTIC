@@ -25,6 +25,7 @@ static TouchpadRouting touchpadRouting;
 #include "gpu_scene.h"
 #include "ui_style.h"
 #include "settings_menu.h"
+#include "home_icon_menu.h"
 using UiScene=ThemedScene<GpuScene>;
 #include "gpu_wormhole.h"
 #include "gpu_kaleidoscope.h"
@@ -44,6 +45,13 @@ using UiScene=ThemedScene<GpuScene>;
 #include "status_text.h"
 #include "performance_overlay.h"
 #include "player_hud.h"
+#include "streaming_ui.h"
+#include "stream_audio_bridge.h"
+#include "milkdrop_file_io.h"
+#ifdef HYPNOTIC_KEYBOARD_DIAGNOSTIC
+#include "native_text_entry.h"
+#endif
+#include <stb/stb_image.h>
 #include "preset_cycle.h"
 #include "menu_repeat.h"
 #include "visualizer_menu.h"
@@ -80,7 +88,7 @@ static bool gpuStormReady=false,gpuStormAttempted=false;
 // Routine diagnostics go to the log without popups or artificial delays.
 static void reportStartup(const char *text)
 {
-    printf("HYPNOTIC 0.84 %s\n",text);
+    printf("HYPNOTIC 1.08 TEST %s\n",text);
 }
 
 static void reportFailure(const char *text)
@@ -88,7 +96,7 @@ static void reportFailure(const char *text)
     OrbisNotificationRequest request={};
     request.type=NotificationRequest;
     request.targetId=-1;
-    snprintf(request.message,sizeof(request.message),"HYPNOTIC 0.84 %s",text);
+    snprintf(request.message,sizeof(request.message),"HYPNOTIC 1.08 TEST %s",text);
     printf("%s\n",request.message);
     sceKernelSendNotificationRequest(0,&request,sizeof(request),0);
 }
@@ -169,6 +177,7 @@ struct VisualizerState
     bool microphone=false;
     bool menuOpen = true;
     bool visualizerMenuOpen = false;
+    bool appIconOpen=false;
     bool appSettingsOpen=false,appCreditsOpen=false,appMicTestOpen=false,settingsReturnMusic=false,settingsReturnVisualizers=false;int appSettingsRow=0,appSettingsTab=0,appSettingsRows[4]={},appEqRow=0;bool appEqOpen=false,volumeOpen=false;
     bool matrixSettingsOpen=false,matrixSettingsReturn=false;
     bool builtinSettingsOpen=false,builtinSettingsReturn=false;int builtinSettingsPreset=5,builtinSettingsRow=0;
@@ -277,7 +286,7 @@ void updateControls(int pad, VisualizerState &state, uint32_t &previousButtons)
     if(noMenu&&state.diagnostics&&(pressed&ORBIS_PAD_BUTTON_SQUARE)){visualizerLibrary.renderHD=!visualizerLibrary.renderHD;visualizerLibrary.touch(now);milkdropPlayerRequestHD(visualizerLibrary.renderHD);return;}
     if(pressed&(ORBIS_PAD_BUTTON_OPTIONS|ORBIS_PAD_BUTTON_TOUCH_PAD|ORBIS_PAD_BUTTON_TRIANGLE))state.volumeOpen=false;
     if(pressed&ORBIS_PAD_BUTTON_OPTIONS){
-        state.appEqOpen=false;
+        state.appIconOpen=false;state.appEqOpen=false;
         if(state.appMicTestOpen){pauseMicrophone(!state.microphone);state.appMicTestOpen=false;}
         
     if(state.appSettingsOpen){state.appSettingsOpen=false;state.appCreditsOpen=false;state.menuOpen=state.settingsReturnMusic;state.visualizerMenuOpen=state.settingsReturnVisualizers;}
@@ -288,7 +297,7 @@ void updateControls(int pad, VisualizerState &state, uint32_t &previousButtons)
         const bool search=(pressed&ORBIS_PAD_BUTTON_L3)||touchpadRouting.searchSide(now);
         const bool visualSearch=state.visualizerMenuOpen;
         if(state.appMicTestOpen){pauseMicrophone(!state.microphone);state.appMicTestOpen=false;}
-        state.appSettingsOpen=state.appCreditsOpen=state.appEqOpen=false;state.matrixSettingsOpen=state.builtinSettingsOpen=false;presetCycle.menuOpen=false;
+        state.appIconOpen=false;state.appSettingsOpen=state.appCreditsOpen=state.appEqOpen=false;state.matrixSettingsOpen=state.builtinSettingsOpen=false;presetCycle.menuOpen=false;
         if(search){presetSearchTarget=visualSearch;if(!visualSearch){state.menuOpen=true;state.visualizerMenuOpen=false;}musicSearch.start(presetSearchTarget?visualizerLibrary.query.c_str():musicNavigation.searchResults?musicBrowser.query:"");}
         else{state.menuOpen=true;state.visualizerMenuOpen=false;musicSearch.open=false;}
         scrub.reset();return;
@@ -296,6 +305,7 @@ void updateControls(int pad, VisualizerState &state, uint32_t &previousButtons)
     if(state.volumeOpen){scrub.reset();auto &audio=visualizerLibrary.appearance.audio;if(nav&(ORBIS_PAD_BUTTON_UP|ORBIS_PAD_BUTTON_DOWN)){audio.adjustVolume((nav&ORBIS_PAD_BUTTON_UP)?1:-1);visualizerLibrary.touch(now);}if(pressed&ORBIS_PAD_BUTTON_CIRCLE){audio.muted=!audio.muted;visualizerLibrary.touch(now);}if(pressed&ORBIS_PAD_BUTTON_CROSS)state.volumeOpen=false;state.hud.reveal(now);return;}
     if(state.appSettingsOpen){
         scrub.reset();
+        if(state.appIconOpen){if(homeIconMenu.confirm){if(pressed&ORBIS_PAD_BUTTON_CIRCLE)homeIconMenu.confirm=false;else if(pressed&ORBIS_PAD_BUTTON_CROSS)homeIconMenu.apply();return;}if(nav&ORBIS_PAD_BUTTON_UP)homeIconMenu.move(-1);if(nav&ORBIS_PAD_BUTTON_DOWN)homeIconMenu.move(1);if(pressed&ORBIS_PAD_BUTTON_CIRCLE)state.appIconOpen=false;if((pressed&ORBIS_PAD_BUTTON_CROSS)&&!homeIconMenu.rgba.empty())homeIconMenu.confirm=true;return;}
         if(state.appMicTestOpen){if(pressed&(ORBIS_PAD_BUTTON_CIRCLE|ORBIS_PAD_BUTTON_CROSS)){pauseMicrophone(!state.microphone);state.appMicTestOpen=false;}return;}
         if(state.appCreditsOpen){if(pressed&(ORBIS_PAD_BUTTON_CIRCLE|ORBIS_PAD_BUTTON_CROSS))state.appCreditsOpen=false;return;}
         auto &ui=visualizerLibrary.appearance;
@@ -312,8 +322,8 @@ void updateControls(int pad, VisualizerState &state, uint32_t &previousButtons)
         if((nav&ORBIS_PAD_BUTTON_UP)&&state.appSettingsRow>0)--state.appSettingsRow;
         if((nav&ORBIS_PAD_BUTTON_DOWN)&&state.appSettingsRow<appSettingsRowCount(state.appSettingsTab)-1)++state.appSettingsRow;
         const auto setting=appSettingsAction(state.appSettingsTab,state.appSettingsRow);const int d=(nav&ORBIS_PAD_BUTTON_RIGHT)?1:(nav&ORBIS_PAD_BUTTON_LEFT)?-1:0;
-        if(d){switch(setting){case AppSetting::Volume:ui.audio.adjustVolume(d);break;case AppSetting::Style:ui.setStyle(1-ui.style);break;case AppSetting::Colour:ui.theme=(ui.theme+UiSettings::themeCount+d)%UiSettings::themeCount;break;case AppSetting::Font:ui.setFont((ui.font+UiSettings::fontCount+d)%UiSettings::fontCount);break;case AppSetting::HudTimeout:ui.hudSeconds=UiSettings::bound(ui.hudSeconds+d,3,15);state.hud.delay=(uint64_t)ui.hudSeconds*1000000;break;case AppSetting::Sensitivity:state.sensitivity=UiSettings::bound(state.sensitivity+d,0,6);ui.sensitivity=state.sensitivity;break;case AppSetting::Quality:visualizerLibrary.renderHD=!visualizerLibrary.renderHD;milkdropPlayerRequestHD(visualizerLibrary.renderHD);break;case AppSetting::Stats:ui.stats=!ui.stats;break;case AppSetting::DebugComparison:state.diagnostics=!state.diagnostics;milkdropBridgeTiming.debug(state.diagnostics,now);break;default:break;}visualizerLibrary.touch(now);}
-        if(pressed&ORBIS_PAD_BUTTON_CROSS){switch(setting){case AppSetting::Volume:ui.audio.muted=!ui.audio.muted;visualizerLibrary.touch(now);break;case AppSetting::Equalizer:state.appEqOpen=true;state.appEqRow=0;break;case AppSetting::DebugComparison:state.diagnostics=!state.diagnostics;milkdropBridgeTiming.debug(state.diagnostics,now);break;case AppSetting::Credits:state.appCreditsOpen=true;break;case AppSetting::MicTest:state.appMicTestOpen=true;pauseMicrophone(false);startMicrophone();break;default:visualizerLibrary.touch(now);break;}}
+        if(d){switch(setting){case AppSetting::Volume:ui.audio.adjustVolume(d);break;case AppSetting::Layout:ui.layout=1-ui.layout;break;case AppSetting::Gradients:ui.gradients[ui.style]=!ui.gradients[ui.style];break;case AppSetting::Style:ui.setStyle((ui.style+UiSettings::styleCount+d)%UiSettings::styleCount);break;case AppSetting::Colour:ui.theme=(ui.theme+UiSettings::themeCount+d)%UiSettings::themeCount;break;case AppSetting::Font:ui.setFont((ui.font+UiSettings::fontCount+d)%UiSettings::fontCount);break;case AppSetting::HudTimeout:ui.hudSeconds=UiSettings::bound(ui.hudSeconds+d,3,15);state.hud.delay=(uint64_t)ui.hudSeconds*1000000;break;case AppSetting::Sensitivity:state.sensitivity=UiSettings::bound(state.sensitivity+d,0,6);ui.sensitivity=state.sensitivity;break;case AppSetting::Quality:visualizerLibrary.renderHD=!visualizerLibrary.renderHD;milkdropPlayerRequestHD(visualizerLibrary.renderHD);break;case AppSetting::Stats:ui.stats=!ui.stats;break;case AppSetting::PlaybackMode:ui.playbackMode=ui.playbackMode==1?0:1;break;case AppSetting::DebugComparison:state.diagnostics=!state.diagnostics;milkdropBridgeTiming.debug(state.diagnostics,now);break;default:break;}visualizerLibrary.touch(now);}
+        if(pressed&ORBIS_PAD_BUTTON_CROSS){switch(setting){case AppSetting::Layout:ui.layout=1-ui.layout;visualizerLibrary.touch(now);break;case AppSetting::Gradients:ui.gradients[ui.style]=!ui.gradients[ui.style];visualizerLibrary.touch(now);break;case AppSetting::Style:ui.setStyle((ui.style+1)%UiSettings::styleCount);visualizerLibrary.touch(now);break;case AppSetting::MenuIcon:state.appIconOpen=true;homeIconMenu.open();break;case AppSetting::Volume:ui.audio.muted=!ui.audio.muted;visualizerLibrary.touch(now);break;case AppSetting::PlaybackMode:ui.playbackMode=ui.playbackMode==1?0:1;visualizerLibrary.touch(now);break;case AppSetting::Equalizer:state.appEqOpen=true;state.appEqRow=0;break;case AppSetting::DebugComparison:state.diagnostics=!state.diagnostics;milkdropBridgeTiming.debug(state.diagnostics,now);break;case AppSetting::Credits:state.appCreditsOpen=true;break;case AppSetting::MicTest:state.appMicTestOpen=true;pauseMicrophone(false);startMicrophone();break;default:visualizerLibrary.touch(now);break;}}
         if(pressed&ORBIS_PAD_BUTTON_CIRCLE){state.appSettingsOpen=false;state.menuOpen=state.settingsReturnMusic;state.visualizerMenuOpen=state.settingsReturnVisualizers;}
         return;
     }
@@ -325,17 +335,8 @@ void updateControls(int pad, VisualizerState &state, uint32_t &previousButtons)
         if(pressed&ORBIS_PAD_BUTTON_CROSS){presetCycle.apply();printf("HYPNOTIC AUTO PRESET MODE %u INTERVAL %u\n",presetCycle.enabled,presetCycle.seconds);}
         if(pressed&ORBIS_PAD_BUTTON_CIRCLE)presetCycle.cancel();scrub.reset();return;
     }
-    if(musicSearch.open){
-        if(nav&ORBIS_PAD_BUTTON_UP)musicSearch.move(0,-1);
-        if(nav&ORBIS_PAD_BUTTON_DOWN)musicSearch.move(0,1);
-        if(nav&ORBIS_PAD_BUTTON_LEFT)musicSearch.move(-1,0);
-        if(nav&ORBIS_PAD_BUTTON_RIGHT)musicSearch.move(1,0);
-        if(pressed&ORBIS_PAD_BUTTON_SQUARE)musicSearch.erase();
-        if(pressed&ORBIS_PAD_BUTTON_TRIANGLE)musicSearch.clear();
-        if(pressed&ORBIS_PAD_BUTTON_CROSS){if(musicSearch.choose()==1){if(presetSearchTarget)visualizerLibrary.search(musicSearch.text,now);else musicNavigation.search(musicSearch.text,musicBrowser);}}
-        if(pressed&ORBIS_PAD_BUTTON_CIRCLE)musicSearch.open=false;
-        scrub.reset();return;
-    }
+    if(musicSearch.open){scrub.reset();return;} // System keyboard captures typing.
+
     if (pressed & ORBIS_PAD_BUTTON_TRIANGLE)
     {
         state.visualizerMenuOpen = !state.visualizerMenuOpen;
@@ -346,11 +347,11 @@ void updateControls(int pad, VisualizerState &state, uint32_t &previousButtons)
         return;
     }
     if(state.builtinSettingsOpen){
-        scrub.reset();const int count=state.builtinSettingsPreset==5?3:state.builtinSettingsPreset==6?4:10;
+        scrub.reset();const int count=builtinSettingsRowCount(state.builtinSettingsPreset);
         if((nav&ORBIS_PAD_BUTTON_UP)&&state.builtinSettingsRow>0)--state.builtinSettingsRow;
         if((nav&ORBIS_PAD_BUTTON_DOWN)&&state.builtinSettingsRow<count-1)++state.builtinSettingsRow;
         int d=(nav&ORBIS_PAD_BUTTON_RIGHT)?1:(nav&ORBIS_PAD_BUTTON_LEFT)?-1:0;
-        if(d){int row=state.builtinSettingsRow;if(state.builtinSettingsPreset==5){if(row==0)state.sandVariation=(state.sandVariation+4+d)%4;else if(row==1)state.sensitivity=CubeOrbitSettings::bound(state.sensitivity+d,0,6);else state.palette=(state.palette+4+d)%4;}else if(state.builtinSettingsPreset==6){if(row==0)state.scopeMidSide=!state.scopeMidSide;else if(row==1)state.scopeTrail=(state.scopeTrail+4+d)%4;else if(row==2)state.sensitivity=CubeOrbitSettings::bound(state.sensitivity+d,0,6);else state.palette=(state.palette+4+d)%4;}else{if(row<8)cubeOrbitSettings.adjust(row,d);else if(row==8)state.sensitivity=CubeOrbitSettings::bound(state.sensitivity+d,0,6);else state.palette=(state.palette+4+d)%4;}}
+        if(d){int row=state.builtinSettingsRow;if(state.builtinSettingsPreset==5){if(row==0)state.sandVariation=(state.sandVariation+4+d)%4;else if(row==1)state.sensitivity=CubeOrbitSettings::bound(state.sensitivity+d,0,6);else state.palette=(state.palette+4+d)%4;}else if(state.builtinSettingsPreset==6){if(row==0)state.scopeMidSide=!state.scopeMidSide;else if(row==1)state.scopeTrail=(state.scopeTrail+4+d)%4;else if(row==2)state.sensitivity=CubeOrbitSettings::bound(state.sensitivity+d,0,6);else state.palette=(state.palette+4+d)%4;}else if(state.builtinSettingsPreset==9){if(row<8)cubeOrbitSettings.adjust(row,d);else if(row==8)state.sensitivity=CubeOrbitSettings::bound(state.sensitivity+d,0,6);else state.palette=(state.palette+4+d)%4;}else{if(row==0){if(state.builtinSettingsPreset==8)state.stormRain=!state.stormRain;else state.palette=(state.palette+4+d)%4;}else state.sensitivity=CubeOrbitSettings::bound(state.sensitivity+d,0,6);}}
         if(pressed&(ORBIS_PAD_BUTTON_CIRCLE|ORBIS_PAD_BUTTON_SQUARE)){state.builtinSettingsOpen=false;state.visualizerMenuOpen=state.builtinSettingsReturn;}
         return;
     }
@@ -428,8 +429,8 @@ void updateControls(int pad, VisualizerState &state, uint32_t &previousButtons)
     // Settings must remain reachable while paused or while the HUD owns arrows.
     if((pressed&ORBIS_PAD_BUTTON_SQUARE)&&(state.preset==5||state.preset==6||state.preset==9)){state.builtinSettingsOpen=true;state.builtinSettingsPreset=state.preset;state.builtinSettingsRow=0;state.builtinSettingsReturn=false;return;}
     if(!state.microphone && state.hud.visible(now,state.paused)){
-        if(wasHud&&(nav&ORBIS_PAD_BUTTON_LEFT))state.hudSelection=(state.hudSelection+6)%7;
-        if(wasHud&&(nav&ORBIS_PAD_BUTTON_RIGHT))state.hudSelection=(state.hudSelection+1)%7;
+        if(wasHud&&(nav&ORBIS_PAD_BUTTON_LEFT))state.hudSelection=uiStepHudSelection(state.hudSelection,-1);
+        if(wasHud&&(nav&ORBIS_PAD_BUTTON_RIGHT))state.hudSelection=uiStepHudSelection(state.hudSelection,1);
         if(pressed&ORBIS_PAD_BUTTON_CROSS){switch(state.hudSelection){
           case 0:toggleUsbShuffle();break;
           case 1:cycleUsbRepeat();break;
@@ -587,17 +588,14 @@ void drawVisualizer(GpuScene *scene, const VisualizerState &state)
 
 }
 
+#include "app_keyboard.h"
 void drawMusicMenu(UiScene *scene, const VisualizerState &state)
 {
+    if(musicSearch.open){drawAppKeyboard(scene,musicSearch,presetSearchTarget?"Search visualizers":"Search USB music");return;}
     if(musicSearch.open)scene->DrawRectangle(48,164,1824,636,Color{4,10,16});
     else if(state.microphone)scene->DrawRectangle(48,272,1824,574,Color{4,10,16});
-    if(musicSearch.open){
-        drawStatusText(scene,presetSearchTarget?"SEARCH VISUALIZERS":"SEARCH USB MUSIC",194);char query[96];snprintf(query,sizeof(query),"> %s_",musicSearch.text);drawStatusText(scene,query,254);
-        drawStatusText(scene,presetSearchTarget?"BUILT-IN / MILKDROP / IMPORTED":"FIND FILE NAMES ACROSS ALL USB FOLDERS",310);
-        for(int i=0;i<40;++i){int x=64+i%10*178,y=382+i/10*60;if(i==musicSearch.selected)scene->DrawRectangle(x,y-5,164,42,Color{0,55,72});char key[8]={MusicSearchInput::keys()[i],0};if(i==36)snprintf(key,sizeof(key),"SPACE");if(i==38)snprintf(key,sizeof(key),"UNDER");if(i==39)snprintf(key,sizeof(key),"DOT");drawStatusText(scene,key,y,x+12,7);}
-        for(int i=0;i<2;++i){int x=64+i*890;if(musicSearch.selected==40+i)scene->DrawRectangle(x,648,868,44,Color{0,55,72});drawStatusText(scene,i?"CANCEL":"SEARCH",654,x+12,12);}
-        drawStatusText(scene,"X TYPE / APPLY - \x85 DELETE - \x84 CLEAR - \x86 CANCEL - X SEARCH",768);return;
-    }
+
+
     if(state.microphone)
     {
         drawStatusText(scene,"MIC MODE - HEADSET MICROPHONE",292);
@@ -644,10 +642,17 @@ void drawMatrixSettings(UiScene *scene,const VisualizerState &state)
             case 7:snprintf(text,sizeof(text),"GLOW INTENSITY          %d PERCENT",matrixSettings.glow);break;
             default:snprintf(text,sizeof(text),"DEMO WITHOUT AUDIO      %s",matrixSettings.demo?"ON":"OFF");break;
         }
-        drawStatusText(scene,text,y);
+        uiBoxStatus(scene,text,{64,y-5,1728,34},96);
     }
     drawStatusText(scene,"\x80\x81 SELECT - \x82\x83 ADJUST - \x86 BACK",774);
 }
+
+#include "app_keyboard.h"
+#include "stream_controls_impl.hpp"
+#include "app_text_routing.hpp"
+#ifdef HYPNOTIC_KEYBOARD_DIAGNOSTIC
+#include "keyboard_diagnostic.h"
+#endif
 
 int main()
 {
@@ -685,6 +690,11 @@ int main()
     if(!milkdropPlayerPreloadDriver())printf("HYPNOTIC MILKDROP PRELOAD DEFERRED %s\n",milkdropPlayerError());
     const int pad=openController();
     reportStartup("PLAYER 9 - STARTING USB AUDIO THREAD");
+
+#ifdef HYPNOTIC_KEYBOARD_DIAGNOSTIC
+    runKeyboardDiagnostic(scene,pad);
+#endif
+    streamBackendPreload(); // Firmware dependencies must load before USB access changes the root.
     startUsbAudio();
     reportStartup("PLAYER 10 - INITIALIZING PERFORMANCE STRIP");
     PerformanceOverlay performance;
@@ -692,6 +702,11 @@ int main()
     reportStartup("PLAYER 11 - ENTERING PLAYER LOOP");
     state.hud.reveal(sceKernelGetProcessTime());
     bool preferencesLoaded=false;
+    int activeMode=0,targetMode=-1,modeSelection=0;bool modeSwitching=false,streamStarted=false,legacyPaused=false,legacyMic=false,legacyMusic=true,legacyVisualizers=false;
+    GLuint homeIconTexture=0;unsigned homeIconRevision=0;
+    GLuint streamCoverTexture=0,streamShadeTexture=0,streamEmptyTexture=0;bool streamEmptyAttempted=false;std::string streamCoverId;
+    int32_t streamingUser=ORBIS_USER_SERVICE_USER_ID_SYSTEM;sceUserServiceGetInitialUser(&streamingUser);
+
     std::string pendingPresetPath;
     bool pendingPresetManual=false;
     DEBUGLOG << "Entering draw loop...";
@@ -706,7 +721,22 @@ int main()
             preferencesLoaded=true;if(!milkdropBrowser.scanned)milkdropBrowser.rescan();
             if(!visualizerLibrary.dirty)loadUiPreferences(visualizerLibrary);visualizerLibrary.rebuild();state.hud.delay=(uint64_t)visualizerLibrary.appearance.hudSeconds*1000000;state.sensitivity=visualizerLibrary.appearance.sensitivity;milkdropPlayerRequestHD(visualizerLibrary.renderHD);
         }
-        updateControls(pad, state, previousButtons);
+        const bool chooseMode=!preferencesLoaded||visualizerLibrary.appearance.playbackMode<0;
+        if(chooseMode){OrbisPadData choice{};if(pad>=0&&scePadReadState(pad,&choice)>=0&&choice.connected){uint32_t pressed=choice.buttons&~previousButtons;previousButtons=choice.buttons;if(preferencesLoaded){if(pressed&(ORBIS_PAD_BUTTON_UP|ORBIS_PAD_BUTTON_DOWN|ORBIS_PAD_BUTTON_LEFT|ORBIS_PAD_BUTTON_RIGHT))modeSelection=1-modeSelection;if(pressed&ORBIS_PAD_BUTTON_CROSS){visualizerLibrary.appearance.playbackMode=modeSelection;visualizerLibrary.touch(uiNow);}}}else previousButtons=0;}
+        else if(!modeSwitching&&!appTextInputActive(activeMode)){if(activeMode==1)updateStreamingControls(pad,state,previousButtons);else updateControls(pad,state,previousButtons);}
+        if(!chooseMode&&!modeSwitching)serviceAppTextEntry(pad,state,previousButtons,activeMode);
+        const int requestedMode=visualizerLibrary.appearance.playbackMode;
+        if(preferencesLoaded&&requestedMode>=0&&requestedMode!=activeMode&&!modeSwitching){
+            modeSwitching=true;targetMode=requestedMode;
+            if(targetMode==1){legacyPaused=state.paused;legacyMic=state.microphone;legacyMusic=state.menuOpen||(state.appSettingsOpen&&state.settingsReturnMusic);legacyVisualizers=state.visualizerMenuOpen||(state.appSettingsOpen&&state.settingsReturnVisualizers);selectStreamingAudio(true);pauseUsbAudio(true);pauseMicrophone(true);}
+            else if(streamStarted)streamBackendStop();
+            state.appIconOpen=false;state.menuOpen=state.visualizerMenuOpen=state.appSettingsOpen=state.appCreditsOpen=state.appEqOpen=state.appMicTestOpen=state.builtinSettingsOpen=state.matrixSettingsOpen=state.volumeOpen=false;musicSearch.open=false;presetCycle.menuOpen=false;
+        }
+        if(modeSwitching&&targetMode==1&&streamingUsbPortReleased()){if(!streamStarted){streamBackendStart(streamingUser);streamStarted=true;streamingUi.loadLibrary();}activeMode=1;modeSwitching=false;state.microphone=false;state.paused=true;state.menuOpen=state.visualizerMenuOpen=false;state.hud.reveal(uiNow);}
+        StreamingModel streamModel=streamStarted?streamBackendSnapshot():StreamingModel{};
+        if(modeSwitching&&targetMode==0&&streamBackendOutputReleased()&&!streamModel.playing&&!streamModel.busy){selectStreamingAudio(false);activeMode=0;modeSwitching=false;state.paused=legacyPaused;state.microphone=legacyMic;state.menuOpen=legacyMusic;state.visualizerMenuOpen=legacyVisualizers;state.hud.reveal(uiNow);}
+        if(activeMode==1&&!modeSwitching){if(streamingUi.manualLyrics&&uiNow>=streamingUi.lyricManualUntil)streamingUi.manualLyrics=false;state.paused=streamModel.paused||!streamModel.playing;state.microphone=false;std::string lyricKey=streamModel.current.source+":"+streamModel.current.id;if(lyricKey!=streamingUi.lyricTrack){streamingUi.lyricTrack=lyricKey;streamingUi.lastLyric=-1;streamingUi.lyricScroll=0;streamingUi.manualLyrics=false;}int activeLyric=streamingUi.activeLyric(streamModel);if(activeLyric>=0)streamingUi.lastLyric=activeLyric;if(streamModel.ended&&!streamingUi.handledEnd){streamingUi.handledEnd=true;streamingUi.step(1,true);}else if(!streamModel.ended)streamingUi.handledEnd=false;}
+
         setAudioOutputSettings(visualizerLibrary.appearance.audio);
         if(preferencesLoaded&&visualizerLibrary.dirty&&uiNow>=visualizerLibrary.changed&&uiNow-visualizerLibrary.changed>=500000){
             if(!saveUiPreferences(visualizerLibrary))printf("HYPNOTIC UI PREFERENCES SAVE FAILED - SESSION STATE RETAINED\n");visualizerLibrary.dirty=false;
@@ -721,7 +751,7 @@ int main()
         const std::string automaticPath=presetCycle.enabled&&next>=0?milkdropBrowser.entries[next].path:std::string();
         if(presetCycle.tick(sceKernelGetProcessTime(),cycleAllowed)){if(state.preset==11){pendingPresetPath=automaticPath;pendingPresetManual=false;}else cycleVisualizer(state,1);}
         const std::string wanted=!pendingPresetPath.empty()?pendingPresetPath:automaticPath;
-        pauseUsbAudio(state.paused||state.microphone);pauseMicrophone(state.paused||!state.microphone);
+        pauseUsbAudio(activeMode==1||modeSwitching||state.paused||state.microphone);pauseMicrophone(activeMode==1||modeSwitching||state.paused||!state.microphone);
         if(!wanted.empty()){
             int prep=milkdropPlayerPrepareState(wanted.c_str());
             if(prep==0&&!milkdropPlayerPrepareBusy()){
@@ -813,6 +843,37 @@ int main()
             if(!gpuStormReady)reportFailure("STORM SKY INIT FAILED - OTHER PRESETS AVAILABLE");
         }
         scene->Begin();
+        drawUiAmbientBackground(scene);
+        const bool streamView=activeMode==1&&!chooseMode&&!modeSwitching;
+        if(streamView){
+            if(!streamingUi.artFullscreen){const auto viewport=streamVisualizerViewport(streamingUi.fullscreen||streamingUi.panelMode==3);int x=viewport.x,y=viewport.y,w=viewport.w,h=viewport.h;scene->RenderViewport(x,y,w,h);if(streamingUi.panelMode!=0)drawVisualizer(scene,state);else if(currentUiSettings().backgroundGradient())drawUiAmbientBackground(scene);else scene->FrameBufferFill(currentUiSettings().retroOriginal()?Color{0,0,0}:Color{4,10,16});scene->RenderViewport();
+                if(streamingUi.panelMode==2||streamingUi.panelMode==3){if(!streamShadeTexture){unsigned char black[]={0,0,0,255};streamShadeTexture=scene->createTexture(1,1,black,false);}GpuScene::Sprite shade{(float)x,(float)y,(float)w,(float)h,0,0,1,1,1-streamingUi.visualOpacity/100.f};scene->drawSprites(streamShadeTexture,&shade,1,false);}
+            }
+            if(streamModel.current.id.empty()&&!streamingUi.fullscreen){
+                if(!streamEmptyAttempted){streamEmptyAttempted=true;int iw=0,ih=0,channels=0;std::vector<char>iconBytes;std::string iconError;bool cached=readMilkdropFile("/app0/assets/branding/hypnotic-stream-purple.png",iconBytes,2*1024*1024,iconError);unsigned char*pixels=cached?stbi_load_from_memory((const unsigned char*)iconBytes.data(),(int)iconBytes.size(),&iw,&ih,&channels,4):nullptr;if(pixels){if(iw==512&&ih==512)streamEmptyTexture=scene->createTexture(iw,ih,pixels,false);stbi_image_free(pixels);}}
+                if(streamEmptyTexture&&currentUiSettings().layout==0&&streamingUi.panelMode!=3){float x=streamingUi.artFullscreen?420:80,y=streamingUi.artFullscreen?0:170,size=streamingUi.artFullscreen?1080:448;GpuScene::Sprite image{x,y,size,size,0,0,1,1,1};scene->drawSprites(streamEmptyTexture,&image,1,false);}
+            }
+            if(streamModel.extras&&!streamModel.extras->cover.empty()&&streamModel.extras->id!=streamCoverId){const auto&e=*streamModel.extras;bool ready;if(!streamCoverTexture){streamCoverTexture=scene->createTexture(e.width,e.height,e.cover.data(),false);ready=streamCoverTexture!=0;}else ready=scene->updateTextureRegion(streamCoverTexture,0,0,e.width,e.height,e.cover.data());if(ready)streamCoverId=e.id;}
+            if(!streamingUi.fullscreen&&currentUiSettings().layout==0&&streamingUi.panelMode!=3&&streamCoverTexture&&streamModel.extras&&streamModel.extras->id==streamCoverId){float x=streamingUi.artFullscreen?420:80,y=streamingUi.artFullscreen?0:170,size=streamingUi.artFullscreen?1080:448;GpuScene::Sprite image{x,y,size,size,0,0,1,1,1};scene->drawSprites(streamCoverTexture,&image,1,false);}
+            scene->SetUiArtwork(streamCoverTexture&&streamModel.extras&&streamModel.extras->id==streamCoverId?streamCoverTexture:streamModel.current.id.empty()?streamEmptyTexture:0);
+            uiScene.BeginUi();int hudFocus=streamingUi.focusRow==3?streamingUi.focusColumn:-1;if((streamingUi.fullscreen||streamingUi.artFullscreen)&&!state.hud.visible(uiNow,false))hudFocus=-1;
+            // Shared menus own their header; retain only the playback HUD behind them.
+            const bool sharedMenu=state.appSettingsOpen||musicSearch.open||state.visualizerMenuOpen||state.matrixSettingsOpen||state.builtinSettingsOpen;
+            if(sharedMenu&&!musicSearch.open)drawStreamingHud(&uiScene,streamingUi,streamModel,state.preset==11?milkdropBrowser.activeName():presetNames[state.preset],visualizerLibrary.appearance.audio,-1,presetCycle.enabled,presetCycle.seconds);
+            else if(!sharedMenu)drawStreamingUi(&uiScene,streamingUi,streamModel,state.preset==11?milkdropBrowser.activeName():presetNames[state.preset],visualizerLibrary.appearance.audio,hudFocus,presetCycle.enabled,presetCycle.seconds,streamEmptyTexture!=0,uiNow,(streamingUi.fullscreen||streamingUi.artFullscreen)&&state.hud.visible(uiNow,false));
+            if(state.appSettingsOpen&&state.appIconOpen)drawHomeIconMenu(&uiScene,homeIconMenu);
+            else if(state.appSettingsOpen&&state.appMicTestOpen)drawMicTest(&uiScene,microphoneStatus(),microphoneDetails(),microphonePeak());
+            else if(state.appSettingsOpen&&state.appEqOpen)drawAudioEqualizer(&uiScene,visualizerLibrary.appearance,state.appEqRow);
+            else if(state.appSettingsOpen)drawAppSettings(&uiScene,visualizerLibrary.appearance,state.appSettingsRow,visualizerLibrary.renderHD,state.appCreditsOpen,state.sensitivity,state.appSettingsTab,state.diagnostics);
+            else if(musicSearch.open)drawMusicMenu(&uiScene,state);
+            else if(state.visualizerMenuOpen)drawVisualizerMenu(&uiScene,state);
+            else if(state.matrixSettingsOpen)drawMatrixSettings(&uiScene,state);
+            else if(state.builtinSettingsOpen)drawBuiltinSettings(&uiScene,state.builtinSettingsPreset,state.builtinSettingsRow,state.sandVariation,state.sensitivity,state.palette,cubeOrbitSettings,state.scopeMidSide,state.scopeTrail,state.stormRain);
+            if(state.volumeOpen)drawVolumePopover(&uiScene,visualizerLibrary.appearance.audio);
+            if(presetCycle.menuOpen)drawPresetCycleMenu(&uiScene,presetCycle.draftEnabled,presetCycle.draftSeconds,presetCycle.row);
+            if(visualizerLibrary.appearance.stats)performance.Draw(&uiScene,32);
+        }else if(chooseMode||modeSwitching){uiScene.BeginUi();if(modeSwitching){scene->DrawRectangle(360,400,1200,220,Color{4,10,16});uiLabel(&uiScene,targetMode==1?"Switching to Streaming...":"Returning to USB...",960,475,30,Color{160,180,190},1100,1);}else drawModeChoice(&uiScene,modeSelection,preferencesLoaded);}
+        else {
         drawVisualizer(scene, state);
         if(state.preset==8 && !state.menuOpen && !state.visualizerMenuOpen && sceKernelGetProcessTime()<state.stormHintUntil)
             drawStatusText(scene,state.stormRain?"\x85 RAIN ON - X PAUSE - \x80\x81 SENSITIVITY"
@@ -829,21 +890,22 @@ int main()
             char hint[96];snprintf(hint,sizeof(hint),"SAND %s - \x82\x83 VARIATION",names[state.sandVariation]);
             drawStatusText(scene,hint,980);
         }
-        uiScene.BeginUi();
+        scene->SetUiArtwork(0);uiScene.BeginUi();
         // Ordinary UI stays clear of developer credentials and timing details.
-        if(state.appSettingsOpen&&state.appMicTestOpen)drawMicTest(&uiScene,microphoneStatus(),microphoneDetails(),microphonePeak());
+        if(state.appSettingsOpen&&state.appIconOpen)drawHomeIconMenu(&uiScene,homeIconMenu);
+            else if(state.appSettingsOpen&&state.appMicTestOpen)drawMicTest(&uiScene,microphoneStatus(),microphoneDetails(),microphonePeak());
         else if(state.appSettingsOpen&&state.appEqOpen)drawAudioEqualizer(&uiScene,visualizerLibrary.appearance,state.appEqRow);
         else if(state.appSettingsOpen)drawAppSettings(&uiScene,visualizerLibrary.appearance,state.appSettingsRow,visualizerLibrary.renderHD,state.appCreditsOpen,state.sensitivity,state.appSettingsTab,state.diagnostics);
         else if(state.menuOpen)drawMusicMenu(&uiScene,state);
         else if(state.visualizerMenuOpen)drawVisualizerMenu(&uiScene,state);
         else if(state.matrixSettingsOpen)drawMatrixSettings(&uiScene,state);
-        else if(state.builtinSettingsOpen)drawBuiltinSettings(&uiScene,state.builtinSettingsPreset,state.builtinSettingsRow,state.sandVariation,state.sensitivity,state.palette,cubeOrbitSettings,state.scopeMidSide,state.scopeTrail);
+        else if(state.builtinSettingsOpen)drawBuiltinSettings(&uiScene,state.builtinSettingsPreset,state.builtinSettingsRow,state.sandVariation,state.sensitivity,state.palette,cubeOrbitSettings,state.scopeMidSide,state.scopeTrail,state.stormRain);
         const bool micFullscreen=state.microphone&&!state.menuOpen&&!state.visualizerMenuOpen&&!state.matrixSettingsOpen&&!state.builtinSettingsOpen&&!state.appSettingsOpen&&!musicSearch.open&&!presetCycle.menuOpen;
         if(state.diagnostics&&!micFullscreen){
             char label[112];snprintf(label,sizeof(label),"DEBUG %s - R3 TOGGLE - SAME PRESET STATE",state.preset==11?(milkdropBridgeTiming.mode?(milkdropPlayerReadbackReady()?"BOOSTED":"BOOSTED / DMA FALLBACK"):"REFERENCE"):"BUILT-IN");drawStatusText(scene,label,32);performance.Draw(&uiScene,68);
             snprintf(label,sizeof(label),"RENDER %u X %u - NEXT LAUNCH %s - \x85 QUALITY",milkdropPlayerWidth(),milkdropPlayerHeight(),visualizerLibrary.renderHD?"1080P":"288P");drawStatusText(scene,label,112);
         }
-        const bool hudVisible=!state.microphone&&!state.matrixSettingsOpen&&!state.builtinSettingsOpen&&!state.appSettingsOpen&&(state.volumeOpen||presetCycle.menuOpen||state.menuOpen||state.visualizerMenuOpen||state.hud.visible(sceKernelGetProcessTime(),state.paused));
+        const bool hudVisible=!state.microphone&&!musicSearch.open&&!state.matrixSettingsOpen&&!state.builtinSettingsOpen&&!state.appSettingsOpen&&(state.volumeOpen||presetCycle.menuOpen||state.menuOpen||state.visualizerMenuOpen||state.hud.visible(sceKernelGetProcessTime(),state.paused));
         if(hudVisible){
             const int active=usbActiveTrack();const char *track=active>=0?usbTrackName(active):"NO TRACK SELECTED";
             const char *visualizer=state.preset==11?milkdropBrowser.activeName():presetNames[state.preset];
@@ -853,6 +915,11 @@ int main()
             if(presetCycle.menuOpen)drawPresetCycleMenu(&uiScene,presetCycle.draftEnabled,presetCycle.draftSeconds,presetCycle.row);
         }
         if(visualizerLibrary.appearance.stats&&!state.diagnostics&&!micFullscreen)performance.Draw(&uiScene,32);
+        } // Legacy UI remains the 0.84 rendering path.
+        if(state.appSettingsOpen&&state.appIconOpen&&!homeIconMenu.rgba.empty()){
+            if(homeIconRevision!=homeIconMenu.revision){bool ready;if(!homeIconTexture){homeIconTexture=scene->createTexture(512,512,homeIconMenu.rgba.data(),false);ready=homeIconTexture!=0;}else ready=scene->updateTextureRegion(homeIconTexture,0,0,512,512,homeIconMenu.rgba.data());if(ready)homeIconRevision=homeIconMenu.revision;}
+            if(homeIconTexture&&homeIconRevision==homeIconMenu.revision){GpuScene::Sprite preview{1280,300,384,384,0,0,1,1,1};scene->drawSprites(homeIconTexture,&preview,1,false);}
+        }
         if(!scene->Present()) return 1;
         performance.Presented();
         if(milkdropMeasured){const uint64_t done=sceKernelGetProcessTime();uint64_t times[]={milkdropStage[1]-milkdropStage[0],milkdropStage[2]-milkdropStage[1],milkdropStage[3]-milkdropStage[2],milkdropStage[4]-milkdropStage[3],milkdropStage[5]-milkdropStage[4],done-milkdropStage[5],done-milkdropStage[0]};milkdropBridgeTiming.add(times);if(milkdropBridgeTiming.due(done))milkdropBridgeTiming.report(done);}

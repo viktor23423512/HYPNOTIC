@@ -1,0 +1,1048 @@
+{
+  "version": "1.08",
+  "files": [
+    {
+      "path": "graphics/app_keyboard.h",
+      "development_sha256": "5ed99d4aa4284e03d1c8a3e3b7f649c528a777082cc075355b70788fc2b83e2c",
+      "export_sha256": "e809770975ffa3b9a5f7b5e64c18ccf505c6ff481835851b0c8f692fa873d414",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/app_settings_model.h",
+      "development_sha256": "5cbd8867b6ab64a5dcd3938a6ba17f5eb379244eddca202f50d4ea93cbc00eee",
+      "export_sha256": "e426711fcc2458e048d6c2aaae5cf6c01c75ced91baa244f1a1f374daf0f8a86",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/app_text_routing.hpp",
+      "development_sha256": "419d0842ae95179ba56a2dbb5e9c266c362070bc6870a84ad221305fe053613b",
+      "export_sha256": "f064e40471bba567e4dfb8ea1afc67ca6ced6fbf287b156a64aa7686ea5b5d2b",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/audio.cpp",
+      "development_sha256": "fe030d97046fb3de09ff831cdc1449c3a507e63818350fb646089b38b0d5ec14",
+      "export_sha256": "9ce07453c911988416f2f318e2f2b3af6c480a355baaca0519267b059337f092",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/audio.h",
+      "development_sha256": "b1d9c06ed404d3cbc27d3a97b630da5b7b73cf6cfa80aa78fd676a3eb83f7935",
+      "export_sha256": "b1d9c06ed404d3cbc27d3a97b630da5b7b73cf6cfa80aa78fd676a3eb83f7935",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/audio_decoder.cpp",
+      "development_sha256": "2696300b11d3a7146e24933a228394302c173a7538fad0ab6f07a5dbaef32296",
+      "export_sha256": "2696300b11d3a7146e24933a228394302c173a7538fad0ab6f07a5dbaef32296",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/audio_decoder.h",
+      "development_sha256": "222ff810fb04b8fbf1ae810add19fcd37d6a29001b2dcb6d326db0aaa7ff18ab",
+      "export_sha256": "222ff810fb04b8fbf1ae810add19fcd37d6a29001b2dcb6d326db0aaa7ff18ab",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/audio_input_api.h",
+      "development_sha256": "4d419d9b69ae7757b9b71802c35b200a92cc1ea71af95ae161a57d10f971be09",
+      "export_sha256": "43335bcb833c1dd02aef8084b455f8258db30d8a86d7bbc36c2f928f08a92fd4",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/audio_output_processor.h",
+      "development_sha256": "1c5a0269794392de6f3c78912f713a975a189707b7355bc1b8a0a7fb5d3dac4a",
+      "export_sha256": "1c5a0269794392de6f3c78912f713a975a189707b7355bc1b8a0a7fb5d3dac4a",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/audio_output_settings.h",
+      "development_sha256": "8482d47f94d9666e2373de0b348470e84b98e0f3db9cb9ddbead99787379b4de",
+      "export_sha256": "8482d47f94d9666e2373de0b348470e84b98e0f3db9cb9ddbead99787379b4de",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/audio_spectrum.h",
+      "development_sha256": "db500aa489c26322992b8cafe241436c8ca2e6dcd3a5a6682f76e07db4907837",
+      "export_sha256": "db500aa489c26322992b8cafe241436c8ca2e6dcd3a5a6682f76e07db4907837",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/audio_stereo_scope.h",
+      "development_sha256": "73537e1c18c28a8929140bdde778aefe446f6a1a18fd9c71494eb649b6d4590d",
+      "export_sha256": "73537e1c18c28a8929140bdde778aefe446f6a1a18fd9c71494eb649b6d4590d",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/audio_waveform.h",
+      "development_sha256": "7a0946db824ef1fc8d2c98cf496c4c07050860eeffa7937f8ecac39a5b0bbbe5",
+      "export_sha256": "f9a56478a13ca58d9e33cb1b117d68ef81f67b9d9fa905291edd42b1e922266e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/build.bat",
+      "development_sha256": "651c807f48a7f83b4080c5a742abbb289c7c66996d2c7ec46400d3295d402dd2",
+      "export_sha256": "b3803a5ef566d035fe465f32385f702cd684ddbdf2ed075cbc6e6b57bfcdb93e",
+      "packaging_changes": [
+        "relocate common build paths; respect supplied OO_PS4_TOOLCHAIN",
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/build_gpu_diagnostic.bat",
+      "development_sha256": "3e0b57bb298b1f0605b3cc3cf52c317a3958dc592ad4c116d275fc160370bf7d",
+      "export_sha256": "8d6201cba31f63ec19a00a5013dbe6141bebf1dbd943e88b715dd787cb4cccb9",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/builtin_settings.h",
+      "development_sha256": "01669cd47776b56c148a7c8092b1658fa23e3e733a5746769caef581873f1f1c",
+      "export_sha256": "f98eac8b4c9184926695eeba956580e916e110d66cc0f25f3fffb9f238c35dd0",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/builtin_settings_model.h",
+      "development_sha256": "5ba479b1e445d4708974f6365c30c36d7bc5263862ba8d80acb3624277bd366f",
+      "export_sha256": "3c848af1bee756475e057b344f0e9112da9b0d4376280196016abeac2735f02e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/cube_orbit.h",
+      "development_sha256": "1f93ce48941e0fe363a10094922eb644deda7257be6031191281ae4f6c40df8d",
+      "export_sha256": "e1ce73b062ef304e2e23d44e2d5c0bdb273fa29c9e9c86bb7feb40c7cf7f137e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/cymatics_model.h",
+      "development_sha256": "2dd574ad638eb92c1980c652f3ad62c24694452892d4ac0c270b92eb2c70195f",
+      "export_sha256": "2dd574ad638eb92c1980c652f3ad62c24694452892d4ac0c270b92eb2c70195f",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/filesystem_access.cpp",
+      "development_sha256": "20439e460d1f36599280418513cbd045c3aea7e96f18d939e35adf39fe6c0827",
+      "export_sha256": "a13f07f4eed19ff31dbf044f5c3dc9c3d6467013d06ccaa9accd0c1ebbf8d7d7",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/filesystem_access.h",
+      "development_sha256": "3f3bee2772a4c3aba591055704640ec23d86cbfde809a78fc6c03446091a4949",
+      "export_sha256": "078a78263e5cf7e5de96a4f21b10bedaf43b9e2fa613d669851289e5da38aeb8",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/fractal_bloom_model.h",
+      "development_sha256": "5aac5aa52e5521ba59bbe35348e3adbca3742a0dfdb1fc3dd088ec5acd82ea2c",
+      "export_sha256": "5aac5aa52e5521ba59bbe35348e3adbca3742a0dfdb1fc3dd088ec5acd82ea2c",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/fractal_dive_model.h",
+      "development_sha256": "74f28f0dbad3e97902729262af88c49ee12183ef31a1983877734d62334b199c",
+      "export_sha256": "74f28f0dbad3e97902729262af88c49ee12183ef31a1983877734d62334b199c",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_cube_orbit.h",
+      "development_sha256": "e7d2614a8c80ddaf7f707244c35cb332a5f51ef2b8acc3114a5d8a59842aab92",
+      "export_sha256": "787905aaabdc4066e2954852cd721b37f191a36623d991ebe9e8ac1c017e1505",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/gpu_cymatics.h",
+      "development_sha256": "ae7a362dba72b17c5a933f37bc2fd84b8d9d3e8542cce5b144d7febde9acdb3e",
+      "export_sha256": "ae7a362dba72b17c5a933f37bc2fd84b8d9d3e8542cce5b144d7febde9acdb3e",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_diagnostic.cpp",
+      "development_sha256": "d17b42e4e7b921d0b366c6d5c23b45032016a9198a4a3f27573e066d39a7632b",
+      "export_sha256": "c3d065cf50f7c3080a4b9959b31c85b2d4a73c76a62524ce19c26dc3e59ae9c6",
+      "packaging_changes": [
+        "relocate shared OpenOrbis includes to common/",
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/gpu_fractal_bloom.h",
+      "development_sha256": "e4403aabc0017b55103698b0b1be09efed9854c220c49ec76a64f1f519fce84e",
+      "export_sha256": "e4403aabc0017b55103698b0b1be09efed9854c220c49ec76a64f1f519fce84e",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_fractal_dive.h",
+      "development_sha256": "f25758d52d91f3173ae6ea56635b54d6b95c23f6c501479f0fb7d81473da6284",
+      "export_sha256": "f25758d52d91f3173ae6ea56635b54d6b95c23f6c501479f0fb7d81473da6284",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_kaleidoscope.h",
+      "development_sha256": "b3ec2d9276b41cb371cd9474826960cee801402039030728b62df815df231b0f",
+      "export_sha256": "b3ec2d9276b41cb371cd9474826960cee801402039030728b62df815df231b0f",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_liquid_aura.h",
+      "development_sha256": "b12c0656021979e3492ddebb40f289af5f230f349099c218ecbc6d2615530d9c",
+      "export_sha256": "b12c0656021979e3492ddebb40f289af5f230f349099c218ecbc6d2615530d9c",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_matrix_eq.h",
+      "development_sha256": "868febd796319bf4aa42a1e0098e1aee1ba5678a248678e8d68a180dc33ef727",
+      "export_sha256": "868febd796319bf4aa42a1e0098e1aee1ba5678a248678e8d68a180dc33ef727",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_scene.cpp",
+      "development_sha256": "a7654b960ae2d8947cff3ef3aa6d5be57b2e0827623f463b50d909580660634d",
+      "export_sha256": "43d1756fec2a32a04a8fc857d05cdc59188fe262ed780b335f24336b0fd8eb40",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/gpu_scene.h",
+      "development_sha256": "b07fa6b7ba9760c211296be5a55914e92111d9978a5835bf37f7893c471a5fb1",
+      "export_sha256": "4775f24b8bfc0ca74d8b2964062f17bb89f3acfb0b99e6c712d0d06f15d5c90e",
+      "packaging_changes": [
+        "relocate shared OpenOrbis includes to common/",
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/gpu_storm.h",
+      "development_sha256": "ea69cc77b7b2efac5f91b24a85a3103d014c8cbbdbf67d80f3112e442f26a280",
+      "export_sha256": "ea69cc77b7b2efac5f91b24a85a3103d014c8cbbdbf67d80f3112e442f26a280",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_wormhole.h",
+      "development_sha256": "cdfd2fca3772b2a7aaa2c9cba2936f0f3ce0a377abc270bfd22c318013f5af31",
+      "export_sha256": "4cad03ebdb690c2472b954002628a5e2c0cd0130d425d381229bf8790abf3f45",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/gpu_xy_scope.h",
+      "development_sha256": "4363b31407047686087a1aabfe6922b4bb061818827a5c18f2652ea5ef91eb00",
+      "export_sha256": "4363b31407047686087a1aabfe6922b4bb061818827a5c18f2652ea5ef91eb00",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/home_icon.cpp",
+      "development_sha256": "2600fa69489c32cad1c3320c664a4f0927dfe2cbd942d1a9fe29828d2813a5a1",
+      "export_sha256": "308e9b7c4cbb6f38e59faf8c7d6edeee1484d580a5cb7de4268c5e7786e671e8",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/home_icon.h",
+      "development_sha256": "f63d457d278c6c0bb02cb345a8ba861e3089f2bfeb6e6860d32ca60aff798a86",
+      "export_sha256": "4b824c12e1fa4313e079a3657d17a9df7180962bbb02bb8585d9a439dec4e829",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/home_icon_menu.h",
+      "development_sha256": "a2e845ae0345bdcc3b119765614269ec167a04c998e64b15230f83a34eb44805",
+      "export_sha256": "600ba0f8c469c7e8bbc58b7b9699f220cad4bef20284cabf4cdac397d0146e10",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/hud_icons.h",
+      "development_sha256": "afa3f16cec5aef8f249824e9d4583e6e397eb8906f03e40dc23671b3daf62a0d",
+      "export_sha256": "d57700b657a2e74b0e066770797af9cb165f07eea24ce67b5f98311ca621a858",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/keyboard_diagnostic.h",
+      "development_sha256": "0a225a3e4aa92d01517b86d5f00f6443131aacef432c193bec89977625e722b4",
+      "export_sha256": "f617b7a6d64607c7b9aee06d882e7fabcb799eb6708ccf15c3129a1f3ebd4c7e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/main.cpp",
+      "development_sha256": "95586a7174205b21024205013050a791ca18e5925c2020c2c713ae9caae57ab4",
+      "export_sha256": "571cc7d4c8cb09e47ea9520ff31e95d2372198239c20570fd6593935b3da89aa",
+      "packaging_changes": [
+        "relocate shared OpenOrbis includes to common/",
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/matrix_eq_model.h",
+      "development_sha256": "2174993eba8f9a3f07cd228e77a63298fdaac45198afbbd7297ef2be2950b464",
+      "export_sha256": "2174993eba8f9a3f07cd228e77a63298fdaac45198afbbd7297ef2be2950b464",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/matrix_katakana.h",
+      "development_sha256": "852020893dbb716eeb61aee1c956dd39129cb41107c1216c546dd7aa7444efca",
+      "export_sha256": "849fb3dde8a11820e86264c05f21f3c1db66a419bb572b7c35ec27ec98246c22",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/menu_repeat.h",
+      "development_sha256": "a1bbf2088ba6093752143f3fe7d98605d862e3029e20a8aca5402b7d7e58d783",
+      "export_sha256": "7cf1f9c5fea429eb07696cb795cb2ba74265fa901820b55896cfc8e9ccb095e8",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/microphone.cpp",
+      "development_sha256": "91b009365828037a56ddf788935cb89fac49675322fd0c687b17f8e5d58d2311",
+      "export_sha256": "c4e148671928afd16afba779b33d747ad8a58a67335766d842ff8c3c7e949e29",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/microphone.h",
+      "development_sha256": "dc7d2e33b8c92e23fb3b2c151765b1793bf7d593f0e22c601675f240b7ad8aaa",
+      "export_sha256": "148669781f12a089c2c42eede8c3bc4cb9ab0e7164dee18e9a5cb0e9bbbf1b83",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/mic_open_policy.h",
+      "development_sha256": "e31383f3c59b657814236907fd03281216276fcac1672feb61d53660f3462432",
+      "export_sha256": "e31383f3c59b657814236907fd03281216276fcac1672feb61d53660f3462432",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/milkdrop_asset_inventory.h",
+      "development_sha256": "ae776b3683563fc137887edfd0967bed9f40b23b40e9f1a5c7bc26c755d0e443",
+      "export_sha256": "b3ee746a66ee846243b3a9bc20b9167c1134f3825fcffebcb964c590106855bd",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_backend.cpp",
+      "development_sha256": "91fa4b3e57b63f7089555d9964ddaaeab49c5bb710d670c2baee759b44033b26",
+      "export_sha256": "67593916553293564231c7b382fee750bc9adda15d6c4c48da2aae175f0ff343",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_bridge_timing.h",
+      "development_sha256": "462aeb56988f8efb350d345efbbfa70b1dafacd7a30bf561fe216a0abc86968f",
+      "export_sha256": "1f80080d9717b3574354face80afe10baa870cfb6233263977b06a577cfb8322",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_browser.h",
+      "development_sha256": "ece26231e75493b83beeb47e2907ab0e51139a0eb8f2968385c4c2fe3d86e52d",
+      "export_sha256": "0e5a96c6ae0b2e7654b765d67aa62fcd4740d02227813d778f859288cdfcd713",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_catalog.h",
+      "development_sha256": "87b2a8d4fbe12018888b9620732a72e1cfe5db08fb11fde610030240ecf03b35",
+      "export_sha256": "acbfee16f2d0e61925ada09d6fbaff1406824bb0d6fcedc7527a2f7a311c4e8b",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_common_shader.cpp",
+      "development_sha256": "43638557a04289fe981be92bbb8e0762815074e3d7279fa943cae974efd54c85",
+      "export_sha256": "cef76816e81235867e4f8de22ab28345d80867424699b8a463654d2f5a90f016",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_file_io.cpp",
+      "development_sha256": "00156d446f9a3323d5ee4c2c6636f7b2d364bb86ce8f87f420a233821a5ba0d6",
+      "export_sha256": "2d5c945f7789d82a6fddef18d2cb6f62dad8533eddcd03321bb62b7056899be0",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_file_io.h",
+      "development_sha256": "b63cb0def9b770d2bc8f6a40a4cc440382bc256d42229991647b9bba164a7265",
+      "export_sha256": "667a8351cdd5ee1743dfb71edf6f79cdd83123db190ccd2e77c91e5b42d5820c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_hlsl_adapter.cpp",
+      "development_sha256": "f651c64f9cd23f9dbdf6bc53e7c546eae2716499fc1118980c56a1369176ff15",
+      "export_sha256": "5072008a656cd44fba00fa6c2ddf8fa6650505040d2618a5bc0d5415fd90d71e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_player.h",
+      "development_sha256": "1dc58c0e2f32e8a531c14a4f46f9c54c540d13c57728f7486d93e2bf0a24e24b",
+      "export_sha256": "b801ff3ee3f0b50e6ec5043cbfda4c89d5fa7b0c6f74f1aecd59a32442f1e06b",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_preset_equations.cpp",
+      "development_sha256": "baa6ac2299f18cabe6a34aed00c3b2379b08c79bd4784d11765989729837913e",
+      "export_sha256": "37af57136b31e5e2cd8245fdea849e43c2648e80e98abae08265d5fe3ac677df",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_projectm_parser.cpp",
+      "development_sha256": "54d77b7aa96a7a8f46d555859baa6857c6765dcd3ce52bdcd37ee90c89e4debc",
+      "export_sha256": "f69f5e93fb7feff147594d1c2c27650a7822e52fcf897621755c28e10110193f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_texture_image.cpp",
+      "development_sha256": "29fd0733fc924b4871f8a52f82a9f112e611388cfe697e16c9077f09e71b3b19",
+      "export_sha256": "51eecaec3be13e03e578f97d2b27fbd8c4015269d0df5b16290265046053acb2",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/modern_ui.h",
+      "development_sha256": "adc2ef1d67a804f82e3389f6bc5770afaa7b1015eca5d20c64e85260db761c29",
+      "export_sha256": "ddff2c4868c80c814e596f63a53841267d8b8c696994820da3d237313077d379",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/music_folder_browser.h",
+      "development_sha256": "872df8609e2884da7cefe53846efa4e8ae4056488da87989f68273eb9d486bf9",
+      "export_sha256": "7f29592d826afaa362b0f2bb3d3e80d9e4a5a4aee1d54900c94c51657fd00eba",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/music_menu.h",
+      "development_sha256": "9e59a0a3d5ac817e79b3de014ade7a215791e7eb890d6f85e912b3e3180d1ed6",
+      "export_sha256": "02659360f184a2aa9064bcb2b32e4400c89489620a706a8aa2b993610861b225",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/music_navigation.h",
+      "development_sha256": "a305a1e31862743319a2740ac3ce2c4a292070174d705e148428ba05b9e6a956",
+      "export_sha256": "8231b22d8e71e726cb95834c9f21c2f5dd255845821c1bd43d767f588312d6c4",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/music_search_input.h",
+      "development_sha256": "b3b6f845c038fb0a26e2f840247a760e6e9a3c043fff6f24de610e4605954ec0",
+      "export_sha256": "62293f8386fd455a95b653745ff94b110bf9cb4df7ccab03989662e28616b085",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/native_text_codec.h",
+      "development_sha256": "c908e2842696c74575489765243a7982d5103b904ed56d25bcdf482e6037ac17",
+      "export_sha256": "fafc1ce90309e998d9c93fe4b58d4798c83e61b24bfc45ba2846e6d6da5b15f3",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/native_text_entry.cpp",
+      "development_sha256": "8ad7470eb2c10a75913a6e8c263ea8c7787471565b729eee9ad55757912e8a47",
+      "export_sha256": "eacab817de5e0a4185dc52e2f41ae8ca4c0b964e235e8725ef2fdce0c214187e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/native_text_entry.h",
+      "development_sha256": "1ae19262cfe94c77bbe97337219e1811132e89d58d4b4ac9edacbbcfd9b9e5db",
+      "export_sha256": "4175cb076329eb719ddbc8e98f3887c165f0f5b2eeb37963c849ba9a1afdfe59",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/native_text_routing.hpp",
+      "development_sha256": "fd7d7bd4d2fcce50afd30abe9f25bbb54d838a937a355b7db4cc4487f6620cd6",
+      "export_sha256": "b4db72047e7385967cb829296308f22504ff48b73327db24ae5e795df4a2546e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/pause_fade.h",
+      "development_sha256": "50bbe4b5a730ad20fae9c812f866a0db9c7116bde8b252a1cbcf481a9a1dbfb7",
+      "export_sha256": "378cefa1dc34c5bba4b8eaaa35f7a806dd49dfea1c4b154f0e1db9185ca2372e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/pcm_resampler.h",
+      "development_sha256": "e9f5db266def1a749facf39e49c550048869c3a44ad9a3dd129a66a98d7ecf2b",
+      "export_sha256": "30777c71b1dc53fa642ceb3642dd46ee60c85be6f03e9e1ed6b439c6872a3d7f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/performance_overlay.h",
+      "development_sha256": "c759645a4d572dbef134bf3b8a3850b8bc4ea0c8b0a2500db227a87b2b398a85",
+      "export_sha256": "5998be26af6398f721f844cbc15eaaa30063e67385dd33662ea431ae03631f0d",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/playback_position.h",
+      "development_sha256": "b51dbada891f168e2fb801690c241c30ab7792872e7789d13f6e9ce94e14001a",
+      "export_sha256": "3b2a0b3c74e0a75e219885e6958b3f92aef440f537f53bbce4c4cdeeca5a7b4c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/player_hud.h",
+      "development_sha256": "4880116044fc2fe1a6551f391af11cd28bcdc16fca4976c96f19ac88be904ade",
+      "export_sha256": "7eb42d69affb838be9936416906e04f2f69a04ef6d0869fcc9e0f1191c4b7748",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/preset_cycle.h",
+      "development_sha256": "2aa7bdde9da5fda80edaf421175b02a9704191308d169ded1af5498ed0b94a34",
+      "export_sha256": "0aa550a8b43db2bf85ea271d99c18ceca96aa0d63418694ad13a0d7d1b783d1f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/radial_preset.h",
+      "development_sha256": "843da4e1a4eb164a9d869c437415eade18c59d0d2690e9d4f4748d0b9a38dd9a",
+      "export_sha256": "585c21aef21d25a12da423580896b4c85649b233207beda119329a9930ae6ad1",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/settings_menu.h",
+      "development_sha256": "7faf381a9776f2882be1ca8bfad3885c433b3e5afe9ec46d0d1b3c71829105c6",
+      "export_sha256": "047dbab07ebe43d2543ae654b4416171f7d53d2e489b19ede4c17602d1eabd6c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/status_text.h",
+      "development_sha256": "75fbcf64cbdf1723c1c533fb3661ab0f5ef5cfe27b4c9f26853c1dee6b2f29ef",
+      "export_sha256": "64952e4deb79ac6d19a3cf38a4db913ba8fa533f7c4f2389033ba2a938a58a22",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/storm_model.h",
+      "development_sha256": "bbb73173e8528f4dcf9e90b126f32f3909da4c6bd21afb13f68a957d244cc497",
+      "export_sha256": "bbb73173e8528f4dcf9e90b126f32f3909da4c6bd21afb13f68a957d244cc497",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/streaming_ui.h",
+      "development_sha256": "d9039611e7f3da6090b7505b568393aeecce4d029c3f52a16f111a4732cff730",
+      "export_sha256": "8a639df494c697b778e40b46db9c5797b87fd67671d2cc6fc79242db5fbdf3d0",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_audio_bridge.cpp",
+      "development_sha256": "9a8ae1b327a380b68b22c022d9d97d3facc114c741f1d3b92deb7630ddea0f29",
+      "export_sha256": "d1f646afbec88356de003571840f1eb45a3b47735cabc8d2c9111e75250b393c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_audio_bridge.h",
+      "development_sha256": "78fc271d8d55664c70b8e0c69d3bcc8b10a749dabe71c7a78923231d2b5e963e",
+      "export_sha256": "2ae0829d8a7e23f7b026faf78bb864d6aa98501c82b695c1aec5be3159a9a1dc",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_backend.cpp",
+      "development_sha256": "04afb753396e8df8af400e9159b0d63fbc0f9bfc24fcf8e421eab5509deea3d5",
+      "export_sha256": "016f4019f94f37cf9f3c5faade3f3cefd161966e6aacf17943e368b4cff717f1",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_controls_impl.hpp",
+      "development_sha256": "daf584eede2877c24989e6e08f92e7c155a9995eb7948d4c96bee554861ad6a7",
+      "export_sha256": "0aa438a6a8fe227822764c437782961fdca38d681e2ae6ed8cb176d392b78fef",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_icons.h",
+      "development_sha256": "dca638f507970177c3aad5f23f4fc99d927da777bf2cd200241b0ea84e8a5d3c",
+      "export_sha256": "2d2cf526e359d0707953fbe9d82ac83b71f267e0db7f449028942223274260a7",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_lyrics.h",
+      "development_sha256": "6daa78117f6477c2cf12d62ae0fa911ec899af2f5462a11f0da27d33de02b919",
+      "export_sha256": "e9ff9267bb11372d0181d5c916ca61fbf1b23ca0e0482fadb7534a5ddcc89120",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_lyric_note.h",
+      "development_sha256": "2ff5512fd200434f36edf847d680f76b24135db6f2a77b5b9f03e88691cacf9f",
+      "export_sha256": "0e86f5d9b7605f75bfde9654380fcf78d4220c5934477762f0166b77c49aa3a6",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_player_state.h",
+      "development_sha256": "897e4f01e5ec37284fea8d5cd07fd7bbc5b7cd22abb630b70b9d1c09b38cad58",
+      "export_sha256": "00f01df56072168906dfc52f2258b0c49c129b352f72c39347da6143900fc1fb",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_viewport.h",
+      "development_sha256": "a29dd4948bb72ae96c9d5f8293c3ae8c132b4de5bc1bb84fdd4f4e123eeb0447",
+      "export_sha256": "b794bce5e0f5ca4925737bbb0c71139d687ac94e3f4af799cd913f7d42d5c682",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/texture_mapping.h",
+      "development_sha256": "39595849f1b17b5c79d1a1647683953013bb1c3cec0d413e50bc2198333aa9ba",
+      "export_sha256": "39595849f1b17b5c79d1a1647683953013bb1c3cec0d413e50bc2198333aa9ba",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/touchpad_routing.h",
+      "development_sha256": "22ce06cc6aee4482900b61125aef3cfa0c8eb0154d505c9a95b7e22a4ddf445d",
+      "export_sha256": "3295b3991f71bc5e1f96a839efa716589a905515921fc49f75e12db64fb0d8c0",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/track_library.h",
+      "development_sha256": "863389d21b01194fc5888d8ff248599bf7bd0666fe17b585a18b030213522cbd",
+      "export_sha256": "6492632591ace727e1b2026543a6179f66bafb5999f53e491a9d2be532bb12b5",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/track_sequence.h",
+      "development_sha256": "b7b0f98f78f4f34c4f52b4d415e3a0040cbd4162f2d8a2a36ceb941123ee9037",
+      "export_sha256": "8c5b2d67cf16bd86edb25376c9973ab1037e2da36e223d4bbc4f0c047bbbb302",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/trigger_scrub.h",
+      "development_sha256": "02b5fa9741df2111cbf37f94abb380342fb3f173b6c821ad8d2ec4f41f40be8c",
+      "export_sha256": "e2803cee4000d066d728fd2ac936febd680ed9511a8e20938509100eecf605d2",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/ui_font.h",
+      "development_sha256": "e98153980ba8512af19e0533b35fb96f23b55bc4c15d2185cff3abe06eeadbab",
+      "export_sha256": "4e5d3c8863eca3f2df7fa91ff2d1f883cfcf5e09f2a689913ea11de4336d265e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/ui_font_data.h",
+      "development_sha256": "05598ba84c7ab210bbf5ee6d24a0893f7e63618b9d5c943f04e60bb472a2a4de",
+      "export_sha256": "05598ba84c7ab210bbf5ee6d24a0893f7e63618b9d5c943f04e60bb472a2a4de",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/ui_gradient.h",
+      "development_sha256": "740cc52790bb1ac913ed4a57344d570476388544277be7462a1652a672f5ac3a",
+      "export_sha256": "207791895b2114ec0ee204cb9756fde77f12fc901399be6508b7ba64abcfc227",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/ui_preferences.cpp",
+      "development_sha256": "c0671df6a4829bb7224143e29178a34b0346b68637c9b9bae9eb6a9044b04c68",
+      "export_sha256": "3900c9b0c41c6af53740a112e293e9a5dafcc6b8d2765ae96aef4e0f935491ee",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/ui_preferences.h",
+      "development_sha256": "9d54af1b847c9dff25d24d6639a6c6888cd6e164aab0fa246f199257a2043397",
+      "export_sha256": "eea784e29301cadb8c233b75413307bb68824bf44901d84f7c864c51496d1e2c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/ui_settings.h",
+      "development_sha256": "2d8860cb1ee80660d864776a99f38b982db75fe871c55da94a3f1539c1b6988e",
+      "export_sha256": "4b25f574c24ff8e73071295b5cd436409f269669a5189b15547de8b0bd33a012",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/ui_style.h",
+      "development_sha256": "7a6305bfa5b295646e0f2aaa3075c281ff318bc5af180f6974d87d25625e3cd5",
+      "export_sha256": "ef4ae7e821c9578fe9884d0046381a12ef3ec16689ea7b62cff54727c8e37f6f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/usb_folder_library.h",
+      "development_sha256": "b5285c57b558409c2c1144bef4343039b46d14cc48aad3317920aaa2d11ace4c",
+      "export_sha256": "9fb1e569a2bb07331f3cadc9a154fb838869d92e43cf06a8b1eec17a8d307407",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/usb_music_scan.h",
+      "development_sha256": "eefb562433de307666e0b0e64a46c8242401eaa952d0fa67c1bd3b7199382833",
+      "export_sha256": "e348da9db9beb4b2431c10ff5d049b93bd06c2e0503617e595c80cfe7d4c18f5",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/visualizer_library.h",
+      "development_sha256": "035dccebc250e2564fcb9572c23534afa8b5d06ae9d0e76a196269a55d45ebd6",
+      "export_sha256": "cc63677a4814af3539ce99214eb8b321ecda0cbfa972287dc22295e3726ba277",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/visualizer_menu.h",
+      "development_sha256": "e1ade0e9ab6e0b66d49e4f4caa3ff5ee82dd524f3b285e0728801700442685b0",
+      "export_sha256": "a6c093ba21bbcd919527bb356743bebcc79c6a5c4d9db7d5416b4460195a7058",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/wormhole_preset.h",
+      "development_sha256": "cd48f0ae8036af3f662fffa48855e055ce0dc7e40ab53cd627aec73fbc5ba13b",
+      "export_sha256": "c7ca384ad9f3d2e7793bcbe3e36cb0d49ee52d39de5002a0400eef9215ab40ca",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/fonts/AtkinsonHyperlegible-OFL.txt",
+      "development_sha256": "f32d22b3908fcad2c86a74000614ec22e6a7f66ea7e867e616026a27aebdc143",
+      "export_sha256": "f32d22b3908fcad2c86a74000614ec22e6a7f66ea7e867e616026a27aebdc143",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/fonts/AtkinsonHyperlegible.ttf",
+      "development_sha256": "7fb917c89019896d0b52ee84b7cbb3304c18cb90b19a62f5e32712bd23e97669",
+      "export_sha256": "7fb917c89019896d0b52ee84b7cbb3304c18cb90b19a62f5e32712bd23e97669",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/fonts/JetBrainsMono-OFL.txt",
+      "development_sha256": "a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697",
+      "export_sha256": "a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/fonts/JetBrainsMono.ttf",
+      "development_sha256": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1",
+      "export_sha256": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/fonts/Rajdhani-OFL.txt",
+      "development_sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
+      "export_sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/fonts/Rajdhani.ttf",
+      "development_sha256": "6e1fc228a8318251a6e569502ec57bac1e4656c582f92f59ccecc4688e039b98",
+      "export_sha256": "6e1fc228a8318251a6e569502ec57bac1e4656c582f92f59ccecc4688e039b98",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/fonts/README.md",
+      "development_sha256": "786c032e862c5e05b371d9b4a894b743752e571621d05df870f2b4262710f1da",
+      "export_sha256": "786c032e862c5e05b371d9b4a894b743752e571621d05df870f2b4262710f1da",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/shaders/fractal_filled.frag",
+      "development_sha256": "c170861bef1ae602d7bfa5a4e034b44ec5d0fbd83bd45a9d404472bfba655bde",
+      "export_sha256": "c170861bef1ae602d7bfa5a4e034b44ec5d0fbd83bd45a9d404472bfba655bde",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/shaders/fractal_fullscreen.vert",
+      "development_sha256": "5ee60b09349c29a3eaf702752e987ace0f0bf06beecc1155d29e893a510dffeb",
+      "export_sha256": "5ee60b09349c29a3eaf702752e987ace0f0bf06beecc1155d29e893a510dffeb",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/shaders/nebula_preview.frag",
+      "development_sha256": "722d0b84466a1296517ce5e78b03fdddf6bdc083859901aa6653ff5596682425",
+      "export_sha256": "722d0b84466a1296517ce5e78b03fdddf6bdc083859901aa6653ff5596682425",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/stream/aac_ts.h",
+      "development_sha256": "bedc1b0718f92133187f87e5e58d550a24e73f8b51b78a1363a87f0297659090",
+      "export_sha256": "9880740ad723c13f362cb12fdc91c10977d6483ad75d04a333b13d54072b2737",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/artwork_fit.h",
+      "development_sha256": "3e854168cbfcac74f24aab368ae7614d42c2cd4d34b79c2daa57423239f2a529",
+      "export_sha256": "543b657a595446cbde9f9189d92e6310fa1487a2ce5ac874069bbe589ddf03df",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/artwork_policy.h",
+      "development_sha256": "b11082b4c2179b1093c555d31211ab4d58d310f426c9b1a256c115551ae0ecf1",
+      "export_sha256": "f87002a94d095936b2ee46f048f375136443a2f0afea9c17eb4a1f3712533a39",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/avplayer_abi.h",
+      "development_sha256": "c8bed0fa80393515ca6d9ab8496c419d063a9a3b068a93d0e8d7fc04731bc036",
+      "export_sha256": "4e9ca9434586efdff61fb8b6065db4313d8d615b394473d238fc6130729d805e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/backend.h",
+      "development_sha256": "9c7dc08be4e198393687cc77a0d2cdcd8a20a0e6cb6a60ef4113196e2c563a13",
+      "export_sha256": "faf6e1c888eb19d6993c696aa9f69aea49b63564c961e23ccd0e43b54357fa6b",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/backend_impl.hpp",
+      "development_sha256": "6caf5fe74eafc59d2da1b996e88d6385f1f91238c32ca3ee92c703c87f4030b9",
+      "export_sha256": "088fac39533ed8f4f53e8d139fc7d2398cf640023841260ddefad6c1c0d6cd7a",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/hls_bridge.h",
+      "development_sha256": "372648af2f66711b647a67866873a44b542062d069c8610cbd33b5e22b79c688",
+      "export_sha256": "75dd5f0ea39df5e51095b53e6aa3dd7fe17470c522e209b55f5f38ae04db511c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/json.hpp",
+      "development_sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6",
+      "export_sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/stream/metadata.hpp",
+      "development_sha256": "705af36386ec58108638ff83dbd714478403f61636b6c0d1a3c5996786e9a506",
+      "export_sha256": "a28865b44e4906f20190d197dc5d6059286c377c1c265f8ec114fdd18bbc9a79",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/mp3_hls.h",
+      "development_sha256": "a03b13ce7cf09e99b87e902f373c785fa221122bdd401defe0060a7f21e79f04",
+      "export_sha256": "1138352fc078ff90901df952426e8812070c52281133b359c80a9ddf4ac05287",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/NOTICE.md",
+      "development_sha256": "42ac9e364767df2cc8396860e091d762c7aa0946b4c49b6a4a27a2bc53544d76",
+      "export_sha256": "613f453ff7546c31f1672565462fecd2362a3a4ff6d122b44a9bb6f4e2f2c4bf",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/pcm_stream.h",
+      "development_sha256": "2afe7318e7df63fe9e13e4ca180f18cbf8356875425ae0a1d00917e45e011da4",
+      "export_sha256": "2afe7318e7df63fe9e13e4ca180f18cbf8356875425ae0a1d00917e45e011da4",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/stream/search_metadata.h",
+      "development_sha256": "2706863932fc0a15bc2e03c64191bf5bdb06a80f094ea2818c0031e5cce6c316",
+      "export_sha256": "2057f38a0514d27482ddcc5deb952953ac909251beea908389d1c0d4bdfed74f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/trust_store.h",
+      "development_sha256": "d989758a0fec8404133ca6362251e9c3624b0b4f1cfdfc8a92efc7011b8f80d3",
+      "export_sha256": "3c7d2c7114abc4d88d8c17f5ef682a2d029609a9973d90cd407f91a2fc426759",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/third_party/AUDIO-LICENSES.txt",
+      "development_sha256": "3ccc840dec689b7f944149495cb4ec3f4c03f28df64f96a23d18a01b51828442",
+      "export_sha256": "15035e1a10d0e7ae06651615101904317a01859d59d408de16aa631cc872fd0f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/third_party/audio-sources.json",
+      "development_sha256": "c8ec1f104618803902a91b8e982a6427b3eb5f08629e4a4aa44aff567db7de87",
+      "export_sha256": "90f0e7917eab28d3b45d549155a2f09b0a8c1dafc1aa3701e87c2dd4af9778e8",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/third_party/dr_flac.h",
+      "development_sha256": "b8078eeb5d523502eb7964508cd7ec8450bc79d383bec90aa17fd9e2fefd9c24",
+      "export_sha256": "b8078eeb5d523502eb7964508cd7ec8450bc79d383bec90aa17fd9e2fefd9c24",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/third_party/dr_libs-commit.txt",
+      "development_sha256": "21d655547c9ce9239369da8510d143945e6e034805ee4fd0c2e82619bd0ffdd2",
+      "export_sha256": "455c2e764407d3a7459b985d978d2e2edc1663f9fa5e22d7662a41102cf4a9a7",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/third_party/dr_mp3.h",
+      "development_sha256": "f5c8020eeebb79877184432efdd2651f24869f5bb8f379d45450fd0aed1ee915",
+      "export_sha256": "f5c8020eeebb79877184432efdd2651f24869f5bb8f379d45450fd0aed1ee915",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/third_party/dr_wav.h",
+      "development_sha256": "a5a2209b04ceb9c41648cc17916b78116bcc2377ec0c63ac431d81235ddc9e89",
+      "export_sha256": "a5a2209b04ceb9c41648cc17916b78116bcc2377ec0c63ac431d81235ddc9e89",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/third_party/NotoSansJP-OFL.txt",
+      "development_sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "export_sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/third_party/OpenOrbis-LICENSE.txt",
+      "development_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "export_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/third_party/stb_vorbis.c",
+      "development_sha256": "490e8e3448d2039050083b8530c35a59c109b67407162a1eecff1ed3d50a975d",
+      "export_sha256": "490e8e3448d2039050083b8530c35a59c109b67407162a1eecff1ed3d50a975d",
+      "packaging_changes": []
+    }
+  ],
+  "excluded": "SDK and tool binaries, libjbc, sample music, community presets/textures, private logs and console data"
+}

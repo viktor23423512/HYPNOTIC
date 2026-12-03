@@ -1,7 +1,6 @@
 #include "music_search_input.h"
 #include <cassert>
 #include <cstdio>
-int main(){MusicSearchInput input;assert(strlen(input.keys())==40);input.start("existing");input.erase();assert(!strcmp(input.text,"existin"));input.clear();assert(!*input.text);input.move(-1,0);assert(input.selected==9);input.move(1,0);assert(input.selected==0);
- for(int i=0;i<4;++i)input.move(0,1);assert(input.selected==40);input.move(1,0);assert(input.selected==41);input.move(0,-1);assert(input.selected==39);input.move(0,1);assert(input.selected==41);assert(input.choose()==-1&&!input.open);
- input.start("");for(int i=0;i<100;++i)input.choose();assert(strlen(input.text)==63);for(int i=0;i<100;++i)input.erase();assert(!*input.text);input.selected=36;input.choose();assert(!strcmp(input.text," "));input.selected=40;assert(input.choose()==1&&!input.open);
- puts("PASS keyboard grid/action navigation,submit/cancel,spaces,delete/clear,63character bound");}
+int main(){MusicSearchInput k;assert(strlen(k.keys())==40);k.start("");for(int i=0;i<100;++i)k.choose();assert(strlen(k.text)==63);for(int i=0;i<100;++i)k.erase();assert(!*k.text);k.start(u8"Caf\u00e9");k.erase();assert(!strcmp(k.text,"Caf"));k.append(u8"\u0151");k.erase();assert(!strcmp(k.text,"Caf"));
+ for(int page=0;page<3;++page)for(int selected=0;selected<46;++selected){k.start("");k.page=page;k.selected=selected;for(int d:{-1,1}){MusicSearchInput n=k;n.move(d,0);assert(n.selected>=0&&n.selected<46);n=k;n.move(0,d);assert(n.selected>=0&&n.selected<46);}}
+ k.start("");k.selected=40;k.choose();assert(!strcmp(k.text," "));k.selected=41;k.choose();k.selected=10;k.choose();assert(!strcmp(k.text," Q"));k.selected=42;k.choose();assert(k.page==1);k.choose();assert(k.page==2);k.selected=0;k.choose();assert(std::string(k.text)==u8" Q\u00e1");k.selected=43;k.choose();assert(!strcmp(k.text," Q"));k.selected=44;assert(k.choose()==1&&!k.open);k.start("cancel");k.selected=45;assert(k.choose()==-1&&!k.open);puts("PASS in-app QWERTY/actions, all 138 page/key navigation states, UTF-8 deletion/capacity, space/case/symbols/accents and Done/Cancel");}

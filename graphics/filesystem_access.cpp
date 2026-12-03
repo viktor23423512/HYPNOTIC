@@ -60,6 +60,11 @@ void prepareUsbAccess()
     if (!kernelHeapPointer(elevated.rdir)) { accessResult.store(-8); return; }
     if (!kernelPrisonPointer(elevated.prison)) { accessResult.store(-9); return; }
 
+    // Filesystem elevation must not impersonate a system application. Audio
+    // decoder and native dialogs still belong to the original game identity.
+    elevated.sceProcType = original.sceProcType;
+    elevated.sonyCred = original.sonyCred;
+    elevated.sceProcCap = original.sceProcCap;
     result = jbc_set_cred(&elevated);
     libraryResult.store(result);
     if (result != 0) { accessResult.store(-4); return; }

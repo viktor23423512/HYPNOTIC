@@ -14,3 +14,11 @@ HYPNOTIC-owned code in this source snapshot is released under GNU GPL version 3 
 ## Unresolved external dependency: libjbc
 
 The development build uses bucanero/ps4-libjbc, revision 835fe016ff0ae5dd89b9249f39cc0fe093fd07dd, with local integration changes. That upstream revision contains no explicit license file. No libjbc source, binary or derived patch is included in this upload, and no GPL permission is asserted for it. Redistribution permission or a suitably licensed replacement must be resolved for a complete distributable build. Merely being publicly readable on GitHub does not resolve the missing license.
+
+
+## Streaming components in 1.08
+
+- PSTubeMusic/ViTube-Music-derived integration preserves GPL-3.0-or-later notices in `graphics/stream/NOTICE.md`.
+- shadPS4-derived AvPlayer ABI declarations retain GPL-2.0-or-later attribution.
+- nlohmann/json 3.11.3 retains its MIT notice in `graphics/stream/json.hpp` and `assets/misc/streaming/nlohmann-LICENSE.txt`.
+- The public Mozilla/curl CA Extract bundle retains MPL-2.0 notices in `assets/misc/streaming/`.
