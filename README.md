@@ -14,10 +14,11 @@ Short desktop projectM previews of included MilkDrop presets. PS4 appearance and
 
 ## App interface
 
-| Music browser | Visualizer browser |
-| :---: | :---: |
-| [![Music browser](docs/media/app-music.png)](docs/media/app-music.png) | [![Visualizer browser](docs/media/app-visualizers.png)](docs/media/app-visualizers.png) |
+| Retro · USB | Modern 1 · Original layout | Modern 2 · New layout |
+| :---: | :---: | :---: |
+| [![Retro USB music browser](docs/media/app-retro-1.06.webp)](docs/media/app-retro-1.06.webp) | [![Modern 1 Streaming interface with lyrics](docs/media/app-modern1-1.06.webp)](docs/media/app-modern1-1.06.webp) | [![Modern 2 Streaming interface with the New layout](docs/media/app-modern2-1.06.webp)](docs/media/app-modern2-1.06.webp) |
 
+Desktop renders of the **1.06 Test** interface with sample music, artwork and lyrics, using a desktop projectM preview as the visualizer background. These are not PS4 screenshots. The published 0.84 download has the earlier interface.
 
 ## Downloads
 
@@ -41,7 +42,7 @@ Development pre-releases. Download the `.pkg` from the release’s Assets sectio
 These changes are in the local test build and are not included in the published 0.84 package or source snapshot:
 
 - USB and Streaming playback modes, with a first-launch choice and a mode switch in **Settings → Music**.
-- Experimental YouTube Music and SoundCloud search, queue and saved playlists. YouTube playback has been tested; SoundCloud playback remains unresolved. No provider account login is implemented.
+- Experimental YouTube Music and SoundCloud search, queue and saved playlists. YouTube and SoundCloud playback have both been confirmed working in PS4 testing. No provider account login is implemented.
 - Lyrics, visualizer, combined and centred album-cover views in Streaming mode. Lyrics support alignment, wrapping and accented characters.
 - Retro, Modern 1 and Modern 2 themes, independent Original/New layouts, nine colours, six fonts and optional gradients. Retro keeps sharp corners and pixel icons.
 - An in-app keyboard with square keys, controller shortcuts and faster navigation. Frosted glass has been removed.

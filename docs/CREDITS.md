@@ -32,7 +32,7 @@ The following credits apply to the local Streaming development builds after 0.84
 - **Niels Lohmann and nlohmann/json contributors** — JSON parsing; version 3.11.3 retains its MIT license.
 - **Mozilla and curl CA Extract** — public certificate trust bundle, distributed under MPL-2.0. [Bundle source](https://curl.se/docs/caextract.html).
 
-The development project retains component notices in `graphics/stream/NOTICE.md` and `assets/misc/streaming/`. Native SoundCloud playback remains unresolved.
+The development project retains component notices in `graphics/stream/NOTICE.md` and `assets/misc/streaming/`.
 
 ## Licenses
 
