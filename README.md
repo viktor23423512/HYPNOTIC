@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/media/hypnotic-cyan.svg" width="160" alt="HYPNOTIC cyan waveform play icon"></p>
+
 # HYPNOTIC
 
 PS4 homebrew music player and audio visualizer.
