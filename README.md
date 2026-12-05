@@ -4,7 +4,7 @@
 
 PS4 homebrew music player and audio visualizer, with USB and Streaming playback modes.
 
-[![Download HYPNOTIC](https://img.shields.io/badge/Download-HYPNOTIC-005A9C?style=for-the-badge&logo=playstation&logoColor=white)](https://github.com/viktor23423512/HYPNOTIC/releases) [![Support HYPNOTIC on Ko-fi](https://img.shields.io/badge/Support_HYPNOTIC-Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/joomcs)
+[![Download HYPNOTIC](https://img.shields.io/badge/Download-HYPNOTIC-005A9C?style=for-the-badge&logo=playstation&logoColor=white)](https://github.com/viktor23423512/HYPNOTIC/releases) &nbsp;&nbsp; [![Support HYPNOTIC on Ko-fi](https://img.shields.io/badge/Support_HYPNOTIC-Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/joomcs)
 
 [Controls](docs/CONTROLS.md) · [Build from source](docs/BUILDING.md)
 
