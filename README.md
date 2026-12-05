@@ -6,6 +6,8 @@ PS4 homebrew music player and audio visualizer, with USB and Streaming playback 
 
 **[Download HYPNOTIC 1.08](https://github.com/viktor23423512/HYPNOTIC/releases/tag/v1.08)** · [Controls](docs/CONTROLS.md) · [Build from source](docs/BUILDING.md)
 
+[![Support HYPNOTIC on Ko-fi](https://img.shields.io/badge/Support_HYPNOTIC-Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/joomcs)
+
 ![HYPNOTIC Streaming mode with lyrics, album artwork and a visualizer](docs/media/streaming-1.08.png)
 
 ## Features
@@ -51,8 +53,6 @@ On the keyboard: **X** selects, **○** cancels, **□** deletes, **△** insert
 Desktop projectM previews of included presets; PS4 appearance and performance can differ. To import presets, put `.milk` files in `HYPNOTIC/presets` on USB, then open **Visualizers → Imported → □ Rescan**. Some presets require unsupported features or extra textures.
 
 ## Support
-
-[![Support HYPNOTIC on Ko-fi](https://img.shields.io/badge/Support_HYPNOTIC-Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/joomcs)
 
 If you enjoy HYPNOTIC, you can optionally support its development on Ko-fi. HYPNOTIC remains free and open source.
 
