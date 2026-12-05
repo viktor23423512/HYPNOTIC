@@ -1,20 +1,19 @@
-# Development plans
+# Feature roadmap
 
-These are development priorities, not promised dates.
+Planned features and improvements, with no committed release dates.
 
-## Current
+## Planned
 
-- Test 0.75's Cube Orbit EQ and Square settings menus on PS4.
-- Check the updated Music browser, HUD behavior and automatic preset changes.
-- Continue testing preset compatibility, visual fidelity, performance and app shutdown.
-- Prepare the first public package and release notes.
+- **Navidrome support:** saved server connections, album and artist browsing, song search, and streaming a personal library through HYPNOTIC's player, queue and visualizers.
+- **Library browsing:** improved album navigation and easier browsing of large music collections.
+- **USB rescan:** refresh the music library without restarting HYPNOTIC.
+- **Saved visualizer controls:** expand the per-preset settings remembered between sessions.
+- **MilkDrop support:** broader compatibility with imported presets and clearer explanations of unsupported features.
 
-## Planned polish
+## Research ideas
 
-- Improve large-library browsing and album navigation.
-- Expand saved visualizer settings.
-- Improve music rescanning without reopening the app.
-- Curate visually varied MilkDrop presets and make unsupported features easier to understand.
-- Broaden testing across PS4 models, firmware and GoldHEN versions.
+- System-wide audio visualization.
+- Background music playback through the PS4 Quick Menu.
+- Universal MilkDrop compatibility.
 
-System-wide sound capture, background playback through Sony's Quick Menu, and universal MilkDrop compatibility are research ideas, not current features.
+Research ideas are exploratory, not confirmed upcoming features.
