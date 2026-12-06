@@ -26,7 +26,11 @@ PS4 homebrew music player and audio visualizer, with USB and Streaming playback 
 
 Install the `.pkg` from the release's **Assets** on a homebrew-enabled PS4. Close HYPNOTIC before updating. For USB playback, connect your music drive before launching.
 
-1.08 is a development release. YouTube Music and SoundCloud playback have been confirmed working on PS4; the latest artwork and UI corrections still need broader testing. Provider sign-in and remote account playlists are not implemented. An intermittent console crash when closing the app remains unresolved. Compatibility with older firmware/GoldHEN versions is unverified.
+1.11 is a development release. YouTube Music and SoundCloud playback have been confirmed working on PS4, the user reported that the latest playback fixes work. Provider sign-in and remote account playlists are not implemented. An intermittent console crash when closing the app remains unresolved. Compatibility with older firmware/GoldHEN versions is unverified.
+
+## Playback order
+
+Playing a playlist or search result follows that collection without filling the manual queue. The HUD shows its source and position. Normal playback wraps at the end; the looping arrows repeat the current song indefinitely, and arrows with **1** replay it once before continuing. Manual skip advances in every mode. Shuffle visits each entry once per cycle.
 
 ## Controls
 
@@ -58,7 +62,7 @@ If you enjoy HYPNOTIC, you can optionally support its development on Ko-fi. HYPN
 
 ## Source and credits
 
-Current published source: **1.08**. [Release notes](docs/releases/v1.08.md) cover the changes since the previous GitHub release, 0.84; intervening versions were local development builds.
+Current published source: **1.11**. [Release notes](docs/releases/v1.11.md) cover playback, shuffle, repeat and navigation fixes since 1.08. Builds 1.09 and 1.10 were local development builds; their fixes are included.
 
 HYPNOTIC-owned code is released under [GPLv3](LICENSE). Third-party code, fonts, presets and textures retain their own terms; see [license scope](LICENSES/README.md). [Build instructions](docs/BUILDING.md) list the current dependency limitations. A clean-checkout build is not yet validated.
 

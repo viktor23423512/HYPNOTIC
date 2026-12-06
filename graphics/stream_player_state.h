@@ -1,5 +1,6 @@
 #pragma once
 #include "stream/backend.h"
+#include "stream_sequence.h"
 #include "ui_settings.h"
 #define JSON_NOEXCEPTION 1
 #include "stream/json.hpp"
@@ -17,18 +18,81 @@ struct StreamingUiState {
  uint64_t lyricManualUntil=0;mutable double lyricVisual=-1,lyricPreviousSeconds=-1;mutable uint64_t lyricFrameTime=0;mutable std::string lyricVisualTrack;
  int lastLyric=-1;std::string lyricTrack;
  double lyricScroll=0;int visualOpacity=28,lyricsOpacity=100,repeat=0;bool shuffle=false,fullscreen=false,artFullscreen=false,handledEnd=false;
- std::vector<StreamingTrack> searchPlayback;int searchPlaybackIndex=-1;bool fromSearch=false;
- std::vector<StreamingTrack> queue;std::map<std::string,std::vector<StreamingTrack>> playlists;uint32_t random=0x72319a;
+ enum PlaybackSource {NoPlayback,SearchResults,ManualQueue,Playlist,SingleTrack};
+ PlaybackSource playbackSource=NoPlayback;
+ std::string playbackName;
+ std::vector<StreamingTrack> playbackTracks;
+ int playbackIndex=-1;
+ StreamSequence playbackOrder;
+ uint64_t endRetryAt=0,handledEndRevision=0;
+ bool tracePlayback=false;
+ std::vector<StreamingTrack> queue;std::map<std::string,std::vector<StreamingTrack>> playlists;
  static bool same(const StreamingTrack&a,const StreamingTrack&b){return a.source==b.source&&a.id==b.id;}
- bool add(const StreamingTrack &track){if(track.id.empty()||queue.size()>=1024)return false;queue.push_back(track);return true;}
- bool play(const StreamingTrack &track){fromSearch=false;bool known=false;for(auto&t:queue)known|=same(t,track);if(!known&&queue.size()>=1024){notice="Queue is full.";return false;}if(!streamBackendPlayTrack(track)){notice="Please wait for the current request.";return false;}int at=-1;for(unsigned i=0;i<queue.size();++i)if(same(queue[i],track)){at=i;break;}if(at<0){if(!add(track))return false;at=queue.size()-1;}queueIndex=at;handledEnd=false;notice.clear();return true;}
- bool playSearch(const std::vector<StreamingTrack>&results,int at){if(at<0||at>=(int)results.size())return false;if(!streamBackendPlayTrack(results[at])){notice="Please wait for the current request.";return false;}searchPlayback=results;searchPlaybackIndex=at;fromSearch=true;handledEnd=false;notice.clear();return true;}
+ const std::vector<StreamingTrack>& activeTracks()const{return playbackSource==ManualQueue?queue:playbackTracks;}
+ int activeIndex()const{return playbackSource==ManualQueue?queueIndex:playbackIndex;}
+ void syncOrder(){auto&tracks=activeTracks();if(playbackOrder.shuffled!=shuffle||playbackOrder.order.size()!=tracks.size()){auto once=playbackOrder.once;playbackOrder.reset(tracks.size(),activeIndex(),shuffle);playbackOrder.once=once;}}
+ bool add(const StreamingTrack &track){
+  if(track.id.empty()||queue.size()>=1024)return false;
+  if(playbackSource==ManualQueue)syncOrder();
+  queue.push_back(track);if(playbackSource==ManualQueue)playbackOrder.append(queue.size()-1);return true;
+ }
+ void trace(const char*action,int next=-1,uint64_t revision=0)const{if(tracePlayback)printf("HYPNOTIC PLAYBACK %s source=%d index=%d next=%d count=%u shuffle=%u loop=%d onceUsed=%u revision=%llu\n",action,(int)playbackSource,activeIndex(),next,(unsigned)activeTracks().size(),shuffle,repeat,playbackOrder.once.used,(unsigned long long)revision);}
+ void setRepeat(int value){repeat=value;playbackOrder.once.setMode(value);trace("mode");}
+ void started(){handledEnd=false;endRetryAt=0;notice.clear();}
+ bool playCollection(const std::vector<StreamingTrack>&tracks,int at,PlaybackSource context,const std::string&name=""){
+  if(at<0||at>=(int)tracks.size())return false;
+  if(!streamBackendPlayTrack(tracks[at])){notice="Could not start playback. Try again.";return false;}
+  // Retain a snapshot: browsing another playlist/search must not redirect playback.
+  playbackTracks=tracks;playbackIndex=at;playbackSource=context;playbackName=name;
+  playbackOrder.reset(tracks.size(),at,shuffle);started();trace("select");return true;
+ }
+ bool play(const StreamingTrack&track){return playCollection(std::vector<StreamingTrack>{track},0,SingleTrack);}
+ bool playSearch(const std::vector<StreamingTrack>&results,int at){return playCollection(results,at,SearchResults,query);}
+ bool playPlaylist(const std::string&name,int at){auto it=playlists.find(name);return it!=playlists.end()&&playCollection(it->second,at,Playlist,name);}
+ bool playQueue(int at){
+  if(at<0||at>=(int)queue.size())return false;
+  if(!streamBackendPlayTrack(queue[at])){notice="Could not start playback. Try again.";return false;}
+  playbackSource=ManualQueue;playbackName.clear();playbackTracks.clear();playbackIndex=-1;queueIndex=at;
+  playbackOrder.reset(queue.size(),at,shuffle);started();trace("select-queue");return true;
+ }
+ bool replay(){const auto&tracks=activeTracks();int at=activeIndex();if(at<0||at>=(int)tracks.size())return false;if(!streamBackendPlayTrack(tracks[at]))return false;playbackOrder.once.newTrack();started();trace("restart");return true;}
  static int searchPage(int selection){return std::max(0,selection)/6;}
  static int searchPages(int count){return std::max(1,(count+5)/6);}
  void pageSearch(int direction,int count){int page=std::max(0,std::min(searchPages(count)-1,searchPage(selection)+direction));selection=std::min(std::max(0,count-1),page*6+selection%6);}
- bool step(int direction,bool automatic=false){auto&sequence=fromSearch?searchPlayback:queue;int&index=fromSearch?searchPlaybackIndex:queueIndex;if(sequence.empty())return false;int next=index;if(automatic&&repeat==2){}else if(shuffle&&sequence.size()>1){random^=random<<13;random^=random>>17;random^=random<<5;next=(index+1+random%(sequence.size()-1))%sequence.size();}else{next+=direction;if(next<0||next>=(int)sequence.size()){if(automatic&&repeat==0)return false;next=(next+(int)sequence.size())%sequence.size();}}if(next<0)next=0;if(!streamBackendPlayTrack(sequence[next]))return false;index=next;notice.clear();return true;}
- void removeQueue(unsigned at){if(at>=queue.size())return;queue.erase(queue.begin()+at);if((int)at<queueIndex)--queueIndex;else if((int)at==queueIndex)queueIndex=-1;if(selection>=(int)queue.size())selection=queue.empty()?0:queue.size()-1;}
- void moveQueue(int direction){int target=selection+direction;if(selection<0||selection>=(int)queue.size()||target<0||target>=(int)queue.size())return;std::swap(queue[selection],queue[target]);if(queueIndex==selection)queueIndex=target;else if(queueIndex==target)queueIndex=selection;selection=target;}
+ bool step(int direction,bool automatic=false){
+  syncOrder();const auto&tracks=activeTracks();StreamSequence nextOrder=playbackOrder;int next=nextOrder.advance(direction,automatic,activeIndex()<0?0:repeat);
+  if(next<0||next>=(int)tracks.size()){trace("list-finished");return false;}
+  if(!streamBackendPlayTrack(tracks[next])){notice="Could not start playback. Try again.";return false;}
+  trace(automatic?"end-dispatch":"skip",next);playbackOrder=std::move(nextOrder);(playbackSource==ManualQueue?queueIndex:playbackIndex)=next;started();return true;
+ }
+ void handleEnd(const StreamingModel&m,uint64_t now){
+  if(!m.ended){handledEnd=false;return;}
+  if(handledEnd||m.busy||now<endRetryAt)return;
+  if(m.playbackRevision&&(m.endedRevision!=m.playbackRevision||m.endedRevision==handledEndRevision))return;
+  const uint64_t endedRevision=m.endedRevision;
+  syncOrder();StreamSequence candidate=playbackOrder;
+  if(candidate.advance(1,true,activeIndex()<0?0:repeat)<0){trace("end-stop",-1,endedRevision);handledEnd=true;handledEndRevision=endedRevision;return;}
+  trace("end-received",-1,endedRevision);
+  if(step(1,true)){handledEnd=true;handledEndRevision=endedRevision;}else{trace("end-retry",-1,endedRevision);endRetryAt=now+1000000;}
+ }
+ std::string playbackLabel()const{
+  if(playbackSource==NoPlayback)return "";
+  std::string label=playbackSource==ManualQueue?"Queue":playbackSource==Playlist?"Playlist: "+playbackName:playbackSource==SearchResults?"Search results":"Single track";
+  int at=activeIndex(),count=activeTracks().size();if(at>=0&&at<count)label+="  "+std::to_string(at+1)+"/"+std::to_string(count);return label;
+ }
+ void clearQueue(){queue.clear();queueIndex=-1;if(playbackSource==ManualQueue)playbackOrder.reset(0,-1,shuffle);}
+ void renamePlaylist(const std::string&before,const std::string&after){if(playbackSource==Playlist&&playbackName==before)playbackName=after;}
+ void removeQueue(unsigned at){
+  if(at>=queue.size())return;if(playbackSource==ManualQueue)syncOrder();queue.erase(queue.begin()+at);
+  if((int)at<queueIndex)--queueIndex;else if((int)at==queueIndex)queueIndex=-1;
+  if(playbackSource==ManualQueue)playbackOrder.remove(at);
+  if(selection>=(int)queue.size())selection=queue.empty()?0:queue.size()-1;
+ }
+ void moveQueue(int direction){
+  int target=selection+direction;if(selection<0||selection>=(int)queue.size()||target<0||target>=(int)queue.size())return;
+  if(playbackSource==ManualQueue)syncOrder();std::swap(queue[selection],queue[target]);if(queueIndex==selection)queueIndex=target;else if(queueIndex==target)queueIndex=selection;
+  if(playbackSource==ManualQueue)playbackOrder.reorder(selection,target,queueIndex);selection=target;
+ }
  static nlohmann::json trackJson(const StreamingTrack&t){return {{"source",t.source},{"id",t.id},{"title",t.title},{"artist",t.artist}};}
  static bool readTrack(const nlohmann::json&j,StreamingTrack&t){if(!j.is_object())return false;for(auto key:{"source","id","title","artist"})if(!j.contains(key)||!j[key].is_string()||j[key].get<std::string>().size()>1024)return false;t.source=j["source"];t.id=j["id"];t.title=j["title"];t.artist=j["artist"];return !t.id.empty()&&(t.source=="yt"||t.source=="sc");}
  bool saveLibrary(const char *path=nullptr)const{if(!path)path=libraryPath.c_str();nlohmann::json all=nlohmann::json::array();for(auto&p:playlists){nlohmann::json tracks=nlohmann::json::array();for(auto&t:p.second)tracks.push_back(trackJson(t));all.push_back({{"name",p.first},{"tracks",tracks}});}auto text=nlohmann::json{{"version",1},{"playlists",all},{"visualOpacity",visualOpacity},{"lyricsOpacity",lyricsOpacity},{"panelMode",panelMode},{"lyricAlignment",lyricAlignment},{"shuffle",shuffle},{"repeat",repeat}}.dump();if(text.size()>2*1024*1024)return false;
@@ -110,10 +174,10 @@ struct StreamingUiState {
 
  void navigateImmersive(int x,int y){
   static const int order[]={0,2,3,4,1,5,6};
-  if(focusRow==0){if(y)focusColumn=std::max(0,std::min(4,focusColumn+y));if(x>0){focusRow=1;focusColumn=0;}}
+  if(focusRow==0){if(y>0&&focusColumn==4){focusRow=3;focusColumn=0;}else if(y)focusColumn=std::max(0,std::min(4,focusColumn+y));if(x>0){focusRow=1;focusColumn=0;}}
   else if(focusRow==1){if(x<0&&focusColumn==0){focusRow=0;focusColumn=1;}else if(x)focusColumn=std::max(0,std::min(1,focusColumn+x));if(y>0){focusRow=3;focusColumn=3;}if(y<0){focusRow=0;focusColumn=0;}}
-  else if(focusRow==2){if(x>0){focusRow=3;focusColumn=0;}else if(x<0||y<0){focusRow=0;focusColumn=4;}}
-  else{focusRow=3;int at=0;while(at<6&&order[at]!=focusColumn)++at;if(x<0&&at==0){focusRow=2;focusColumn=0;}else if(x)focusColumn=order[std::max(0,std::min(6,at+x))];if(y<0){focusRow=1;focusColumn=0;}}
+  else if(focusRow==2){if(x>0){focusRow=3;focusColumn=0;}else if(x<0||y<0){focusRow=0;focusColumn=4;}else if(y>0){focusRow=3;focusColumn=0;}}
+  else{focusRow=3;int at=0;while(at<6&&order[at]!=focusColumn)++at;if(x<0&&at==0){focusRow=2;focusColumn=0;}else if(x)focusColumn=order[std::max(0,std::min(6,at+x))];if(y<0){if(focusColumn==0){focusRow=0;focusColumn=4;}else{focusRow=1;focusColumn=0;}}}
   navigationRow=-1;
  }
 

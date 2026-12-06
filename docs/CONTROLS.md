@@ -1,8 +1,12 @@
-# Controls — 1.08
+# Controls — 1.11
 
 ## Playback
 
 Use the D-pad to focus a control, X to activate it and Circle to go back. The playback HUD includes Shuffle, Repeat, Previous, Play/Pause, Next, automatic preset cycling and Volume. Grey means Off; the accent colour means On. L3 pins the HUD.
+
+Normal playback continues through and restarts the current collection. Plain looping arrows repeat the current song indefinitely; arrows with 1 replay it one additional time before continuing. Next/Previous advance in every mode, even while looping. Shuffle visits each entry once per cycle.
+
+The Streaming HUD shows the active source (playlist, queue or search results) and position. Selecting a playlist song or search result does not add it to the manual queue. Down from the New layout sidebar Settings reaches the HUD; Up returns.
 
 L1/R1 change visualizer presets during playback. L2/R2 scrub backward/forward. OPTIONS opens Settings. In the volume popup, Up/Down adjusts volume, Circle mutes/unmutes and X closes.
 

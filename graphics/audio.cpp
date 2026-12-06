@@ -37,6 +37,7 @@ static const char *formats[]={"AUDIO","WAV","MP3","FLAC","OGG VORBIS"};
 static int formatIndex(const char *name){for(int i=1;i<5;++i)if(strcmp(name,formats[i])==0)return i;return 0;}
 static std::atomic<int64_t> requestedSeek{0};
 static std::atomic<int> requestedStep{0},repeatMode{0};
+static std::atomic<unsigned> repeatRevision{0};
 static std::atomic<bool> shuffleMode{false};
 static std::atomic<uint64_t> playbackFrame{0}, playbackLength{0};
 static char diagnostic[256] = {};
@@ -182,6 +183,7 @@ static void *audioThread(void *)
     {
         if(!waitForLegacyOutput(port)){status.store(OutputError);return NULL;}
         int selected=requestedTrack.exchange(-1);const int step=requestedStep.exchange(0);
+        sequence.observeRepeat(repeatRevision.load());if(selected>=0)sequence.once.newTrack();
         if(selected<0 && step)selected=sequence.advance(library,activeTrack.load(),step,shuffleMode.load(),repeatMode.load(),false);
         if(selected<0)selected=automaticTrack;automaticTrack=-1;
         int64_t initialSeek=0;
@@ -276,7 +278,8 @@ static void *audioThread(void *)
         publishScope(nullptr,0);
         if (status.load() == OutputError) { sceAudioOutClose(port);streamingUsbPortHandle(-1);streamingUsbPortOwned(false);return NULL; }
         if (remaining == 0 && status.load() == Playing) { playbackFrame.store(length); status.store(Finished);
-            automaticTrack=sequence.advance(library,selected,1,shuffleMode.load(),repeatMode.load(),true);
+            sequence.observeRepeat(repeatRevision.load());automaticTrack=sequence.advance(library,selected,1,shuffleMode.load(),repeatMode.load(),true);
+            printf("HYPNOTIC PLAYBACK USB END track=%d next=%d loop=%d onceUsed=%u\n",selected,automaticTrack,repeatMode.load(),sequence.once.used);
         }
         // Stay alive after completion/errors: another menu choice starts again.
     }
@@ -374,5 +377,5 @@ void stepUsbTrack(int direction){if(direction && usbActiveTrack()>=0){requestedS
 bool usbShuffle(){return shuffleMode.load();}
 void toggleUsbShuffle(){shuffleMode.store(!shuffleMode.load());printf("HYPNOTIC TRANSPORT SHUFFLE %u\n",shuffleMode.load());}
 int usbRepeat(){return repeatMode.load();}
-void cycleUsbRepeat(){repeatMode.store((repeatMode.load()+1)%3);printf("HYPNOTIC TRANSPORT REPEAT %d\n",repeatMode.load());}
+void cycleUsbRepeat(){repeatMode.store((repeatMode.load()+1)%3);repeatRevision.fetch_add(1);printf("HYPNOTIC TRANSPORT REPEAT %d\n",repeatMode.load());}
 bool usbAudioFinished(){return status.load()==Finished;}

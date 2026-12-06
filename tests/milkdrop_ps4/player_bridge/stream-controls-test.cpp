@@ -297,7 +297,7 @@ void updateControls(int pad, VisualizerState &state, uint32_t &previousButtons)
 static StreamingModel fakeStream;static int searches=0,streamPlays=0,streamSeeks=0;static std::string searched;
 StreamingModel streamBackendSnapshot(){return fakeStream;}
 bool streamBackendSearch(const std::string&q,int){++searches;searched=q;return true;}
-bool streamBackendPlayTrack(const StreamingTrack&t){fakeStream.current=t;fakeStream.playing=true;fakeStream.paused=false;++streamPlays;return true;}
+bool streamBackendPlayTrack(const StreamingTrack&t){fakeStream.current=t;fakeStream.playing=true;fakeStream.paused=false;fakeStream.ended=false;++fakeStream.playbackRevision;fakeStream.endedRevision=0;fakeStream.busy=false;++streamPlays;return true;}
 bool streamBackendPause(){fakeStream.paused=!fakeStream.paused;return true;}
 bool streamBackendStop(){fakeStream.playing=false;return true;}
 bool streamBackendSeek(int d){streamSeeks+=abs(d);return true;}
@@ -343,5 +343,44 @@ int main(){SetErrorMode(SEM_FAILCRITICALERRORS|SEM_NOGPFAULTERRORBOX);Visualizer
   else if(preset!=11){assert(state.builtinSettingsOpen&&state.builtinSettingsPreset==preset);if(preset==7||preset==0||preset==1||preset==2||preset==3){int before=state.palette;press(ORBIS_PAD_BUTTON_RIGHT);assert(state.palette==(before+1)%4);press(ORBIS_PAD_BUTTON_DOWN);int gain=state.sensitivity;press(ORBIS_PAD_BUTTON_RIGHT);assert(state.sensitivity==std::min(6,gain+1));}if(preset==8){bool rain=state.stormRain;press(ORBIS_PAD_BUTTON_RIGHT);assert(state.stormRain!=rain);}press(ORBIS_PAD_BUTTON_CIRCLE);assert(!state.builtinSettingsOpen);}
   else{assert(!state.builtinSettingsOpen&&!state.matrixSettingsOpen&&streamingUi.dialog==StreamingUiState::DisplayOptions&&!streamingUi.notice.empty());press(ORBIS_PAD_BUTTON_CIRCLE);}
  }
+
+ // Actual controller routes keep playlist/search playback separate from explicit queue actions.
+ state.appSettingsOpen=state.visualizerMenuOpen=state.builtinSettingsOpen=state.matrixSettingsOpen=state.volumeOpen=false;
+ streamingUi=StreamingUiState{};streamingUi.libraryPath="tests/milkdrop_ps4/player_bridge/app-keyboard-fixture.json";
+ streamingUi.playlists["Controller playlist"]={track,second,third};streamingUi.playlistName="Controller playlist";
+ streamingUi.queue={third};streamingUi.dialog=StreamingUiState::PlaylistTracks;streamingUi.selection=0;
+ press(ORBIS_PAD_BUTTON_CROSS);assert(streamingUi.playbackSource==StreamingUiState::Playlist&&streamingUi.queue.size()==1&&fakeStream.current.id==track.id);
+ streamingUi.focusRow=3;streamingUi.focusColumn=4;press(ORBIS_PAD_BUTTON_CROSS);assert(fakeStream.current.id==second.id);
+ fakeStream.ended=true;fakeStream.endedRevision=fakeStream.playbackRevision;fakeStream.playing=false;streamingUi.handleEnd(fakeStream,clockUs);assert(fakeStream.current.id==third.id);
+ streamingUi.focusColumn=1;press(ORBIS_PAD_BUTTON_CROSS);assert(streamingUi.repeat==1);
+ streamingUi.handleEnd(fakeStream,clockUs+1);fakeStream.ended=true;fakeStream.endedRevision=fakeStream.playbackRevision;fakeStream.playing=false;streamingUi.handleEnd(fakeStream,clockUs+2);assert(fakeStream.current.id==third.id);
+ press(ORBIS_PAD_BUTTON_CROSS);assert(streamingUi.repeat==2);streamingUi.handleEnd(fakeStream,clockUs+3);fakeStream.ended=true;fakeStream.endedRevision=fakeStream.playbackRevision;fakeStream.playing=false;streamingUi.handleEnd(fakeStream,clockUs+4);assert(fakeStream.current.id==third.id);
+ streamingUi.focusColumn=4;press(ORBIS_PAD_BUTTON_CROSS);assert(fakeStream.current.id==track.id);
+ streamingUi.focusColumn=0;press(ORBIS_PAD_BUTTON_CROSS);assert(streamingUi.shuffle);streamingUi.focusColumn=4;press(ORBIS_PAD_BUTTON_CROSS);assert(fakeStream.current.id!=track.id);
+ streamingUi.dialog=StreamingUiState::Queue;streamingUi.selection=0;press(ORBIS_PAD_BUTTON_CROSS);assert(streamingUi.playbackSource==StreamingUiState::ManualQueue&&streamingUi.queueIndex==0);
+ streamingUi.dialog=StreamingUiState::Search;streamingUi.selection=0;streamingUi.searchFieldFocus=false;press(ORBIS_PAD_BUTTON_SQUARE);assert(streamingUi.queue.size()==2&&streamingUi.playbackSource==StreamingUiState::ManualQueue);
+ press(ORBIS_PAD_BUTTON_CROSS);assert(streamingUi.playbackSource==StreamingUiState::SearchResults&&streamingUi.queue.size()==2);
+ fakeStream.playing=false;streamingUi.dialog=StreamingUiState::None;streamingUi.focusRow=3;streamingUi.focusColumn=3;press(ORBIS_PAD_BUTTON_CROSS);assert(streamingUi.playbackSource==StreamingUiState::SearchResults&&fakeStream.current.id==track.id);
+
+ // Exercise real D-pad and loop controls in every theme/layout/font/colour.
+ unsigned appearanceCases=0;
+ for(int style=0;style<3;++style)for(int layout=0;layout<2;++layout)for(int font=0;font<6;++font)for(int colour=0;colour<9;++colour){
+  visualizerLibrary.appearance.style=style;visualizerLibrary.appearance.layout=layout;visualizerLibrary.appearance.font=font;visualizerLibrary.appearance.theme=colour;
+  streamingUi.dialog=StreamingUiState::None;streamingUi.fullscreen=streamingUi.artFullscreen=false;streamingUi.focusRow=0;streamingUi.focusColumn=4;
+  press(ORBIS_PAD_BUTTON_DOWN);if(layout){assert(streamingUi.focusRow==3&&streamingUi.focusColumn==0);press(ORBIS_PAD_BUTTON_UP);assert(streamingUi.focusRow==0&&streamingUi.focusColumn==4);press(ORBIS_PAD_BUTTON_DOWN);}else{press(ORBIS_PAD_BUTTON_DOWN);press(ORBIS_PAD_BUTTON_DOWN);assert(streamingUi.focusRow==3);}
+  streamingUi.playlists["Modes"]={track,second,third};streamingUi.shuffle=false;streamingUi.setRepeat(0);assert(streamingUi.playPlaylist("Modes",0));
+  streamingUi.focusRow=3;streamingUi.focusColumn=1;press(ORBIS_PAD_BUTTON_CROSS);assert(streamingUi.repeat==1);
+  for(int n=0;n<9;++n){streamingUi.handleEnd(fakeStream,clockUs+n*2);fakeStream.ended=true;fakeStream.endedRevision=fakeStream.playbackRevision;fakeStream.playing=false;streamingUi.handleEnd(fakeStream,clockUs+n*2+1);assert(streamingUi.activeIndex()==0);}
+  press(ORBIS_PAD_BUTTON_CROSS);assert(streamingUi.repeat==2);assert(streamingUi.playPlaylist("Modes",0));
+  for(int n=0;n<5;++n){streamingUi.handleEnd(fakeStream,clockUs+n*2);fakeStream.ended=true;fakeStream.endedRevision=fakeStream.playbackRevision;fakeStream.playing=false;streamingUi.handleEnd(fakeStream,clockUs+n*2+1);assert(streamingUi.activeIndex()==(n+1)/2);}
+  int beforeEnd=streamPlays;streamingUi.handleEnd(fakeStream,clockUs+20);fakeStream.ended=true;fakeStream.endedRevision=fakeStream.playbackRevision;fakeStream.playing=false;streamingUi.handleEnd(fakeStream,clockUs+21);assert(streamPlays==beforeEnd+1&&streamingUi.activeIndex()==0);
+  // Manual skip works even after the replay-once budget is spent.
+  streamingUi.focusRow=3;streamingUi.focusColumn=4;press(ORBIS_PAD_BUTTON_CROSS);assert(streamingUi.activeIndex()==1);
+  // Both fullscreen layouts expose HUD and toolbar; expanded artwork uses spatial dock order.
+  streamingUi.fullscreen=true;streamingUi.focusRow=3;streamingUi.focusColumn=3;press(ORBIS_PAD_BUTTON_UP);assert(streamingUi.focusRow==1);press(ORBIS_PAD_BUTTON_DOWN);assert(streamingUi.focusRow==3);
+  streamingUi.fullscreen=false;streamingUi.artFullscreen=true;streamingUi.focusColumn=3;press(ORBIS_PAD_BUTTON_RIGHT);assert(streamingUi.focusColumn==4);press(ORBIS_PAD_BUTTON_LEFT);assert(streamingUi.focusColumn==3);
+  ++appearanceCases;
+ }
+ printf("PASS %u real-controller theme/layout/font/colour cases: sidebar-to-HUD, default list wrapping, current-song loop, exactly one replay, skip and fullscreen/artwork navigation\n",appearanceCases);
  remove(streamingUi.libraryPath.c_str());remove((streamingUi.libraryPath+".tmp").c_str());puts("PASS touchpad results/Search button, R2 submission/release guard, square-key in-app keyboard: X select, Circle cancel, UTF-8 delete, case/symbols/accents, R2 search, no button leakage into queue/play, playlist/preset text, all themes/layout/gradients, spatial New navigation, cover view, fullscreen, R3/L3, volume and scrub");
 }

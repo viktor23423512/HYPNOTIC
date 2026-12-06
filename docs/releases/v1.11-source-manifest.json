@@ -1,0 +1,1922 @@
+{
+  "version": "1.11",
+  "files": [
+    {
+      "path": "graphics/app_keyboard.h",
+      "development_sha256": "5ed99d4aa4284e03d1c8a3e3b7f649c528a777082cc075355b70788fc2b83e2c",
+      "export_sha256": "e809770975ffa3b9a5f7b5e64c18ccf505c6ff481835851b0c8f692fa873d414",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/app_settings_model.h",
+      "development_sha256": "5cbd8867b6ab64a5dcd3938a6ba17f5eb379244eddca202f50d4ea93cbc00eee",
+      "export_sha256": "e426711fcc2458e048d6c2aaae5cf6c01c75ced91baa244f1a1f374daf0f8a86",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/app_text_routing.hpp",
+      "development_sha256": "419d0842ae95179ba56a2dbb5e9c266c362070bc6870a84ad221305fe053613b",
+      "export_sha256": "f064e40471bba567e4dfb8ea1afc67ca6ced6fbf287b156a64aa7686ea5b5d2b",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/audio.cpp",
+      "development_sha256": "2de215ef7e61cc16a102469f28ac18eaedc0f5fc21c473b16e8c66c018641906",
+      "export_sha256": "b402d5060748d56c89216e84222224041e66082e41a856d12b57c17fd15745cb",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/audio.h",
+      "development_sha256": "b1d9c06ed404d3cbc27d3a97b630da5b7b73cf6cfa80aa78fd676a3eb83f7935",
+      "export_sha256": "b1d9c06ed404d3cbc27d3a97b630da5b7b73cf6cfa80aa78fd676a3eb83f7935",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/audio_decoder.cpp",
+      "development_sha256": "2696300b11d3a7146e24933a228394302c173a7538fad0ab6f07a5dbaef32296",
+      "export_sha256": "2696300b11d3a7146e24933a228394302c173a7538fad0ab6f07a5dbaef32296",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/audio_decoder.h",
+      "development_sha256": "222ff810fb04b8fbf1ae810add19fcd37d6a29001b2dcb6d326db0aaa7ff18ab",
+      "export_sha256": "222ff810fb04b8fbf1ae810add19fcd37d6a29001b2dcb6d326db0aaa7ff18ab",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/audio_input_api.h",
+      "development_sha256": "4d419d9b69ae7757b9b71802c35b200a92cc1ea71af95ae161a57d10f971be09",
+      "export_sha256": "43335bcb833c1dd02aef8084b455f8258db30d8a86d7bbc36c2f928f08a92fd4",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/audio_output_processor.h",
+      "development_sha256": "1c5a0269794392de6f3c78912f713a975a189707b7355bc1b8a0a7fb5d3dac4a",
+      "export_sha256": "1c5a0269794392de6f3c78912f713a975a189707b7355bc1b8a0a7fb5d3dac4a",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/audio_output_settings.h",
+      "development_sha256": "8482d47f94d9666e2373de0b348470e84b98e0f3db9cb9ddbead99787379b4de",
+      "export_sha256": "8482d47f94d9666e2373de0b348470e84b98e0f3db9cb9ddbead99787379b4de",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/audio_spectrum.h",
+      "development_sha256": "db500aa489c26322992b8cafe241436c8ca2e6dcd3a5a6682f76e07db4907837",
+      "export_sha256": "db500aa489c26322992b8cafe241436c8ca2e6dcd3a5a6682f76e07db4907837",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/audio_stereo_scope.h",
+      "development_sha256": "73537e1c18c28a8929140bdde778aefe446f6a1a18fd9c71494eb649b6d4590d",
+      "export_sha256": "73537e1c18c28a8929140bdde778aefe446f6a1a18fd9c71494eb649b6d4590d",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/audio_waveform.h",
+      "development_sha256": "7a0946db824ef1fc8d2c98cf496c4c07050860eeffa7937f8ecac39a5b0bbbe5",
+      "export_sha256": "f9a56478a13ca58d9e33cb1b117d68ef81f67b9d9fa905291edd42b1e922266e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/build.bat",
+      "development_sha256": "c1f4895c7d74d3dfc0d50a4aa08effc808c103ed7a16765097fb341256545528",
+      "export_sha256": "f4b1fe0af09f00e787aa15c27a4bc3a9b9b236cc9c67fd15b612c971875a464c",
+      "packaging_changes": [
+        "respect supplied OO_PS4_TOOLCHAIN; relocate common build paths",
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/build_gpu_diagnostic.bat",
+      "development_sha256": "3e0b57bb298b1f0605b3cc3cf52c317a3958dc592ad4c116d275fc160370bf7d",
+      "export_sha256": "8d6201cba31f63ec19a00a5013dbe6141bebf1dbd943e88b715dd787cb4cccb9",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/builtin_settings.h",
+      "development_sha256": "01669cd47776b56c148a7c8092b1658fa23e3e733a5746769caef581873f1f1c",
+      "export_sha256": "f98eac8b4c9184926695eeba956580e916e110d66cc0f25f3fffb9f238c35dd0",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/builtin_settings_model.h",
+      "development_sha256": "5ba479b1e445d4708974f6365c30c36d7bc5263862ba8d80acb3624277bd366f",
+      "export_sha256": "3c848af1bee756475e057b344f0e9112da9b0d4376280196016abeac2735f02e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/cube_orbit.h",
+      "development_sha256": "1f93ce48941e0fe363a10094922eb644deda7257be6031191281ae4f6c40df8d",
+      "export_sha256": "e1ce73b062ef304e2e23d44e2d5c0bdb273fa29c9e9c86bb7feb40c7cf7f137e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/cymatics_model.h",
+      "development_sha256": "2dd574ad638eb92c1980c652f3ad62c24694452892d4ac0c270b92eb2c70195f",
+      "export_sha256": "2dd574ad638eb92c1980c652f3ad62c24694452892d4ac0c270b92eb2c70195f",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/filesystem_access.cpp",
+      "development_sha256": "20439e460d1f36599280418513cbd045c3aea7e96f18d939e35adf39fe6c0827",
+      "export_sha256": "a13f07f4eed19ff31dbf044f5c3dc9c3d6467013d06ccaa9accd0c1ebbf8d7d7",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/filesystem_access.h",
+      "development_sha256": "3f3bee2772a4c3aba591055704640ec23d86cbfde809a78fc6c03446091a4949",
+      "export_sha256": "078a78263e5cf7e5de96a4f21b10bedaf43b9e2fa613d669851289e5da38aeb8",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/fractal_bloom_model.h",
+      "development_sha256": "5aac5aa52e5521ba59bbe35348e3adbca3742a0dfdb1fc3dd088ec5acd82ea2c",
+      "export_sha256": "5aac5aa52e5521ba59bbe35348e3adbca3742a0dfdb1fc3dd088ec5acd82ea2c",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/fractal_dive_model.h",
+      "development_sha256": "74f28f0dbad3e97902729262af88c49ee12183ef31a1983877734d62334b199c",
+      "export_sha256": "74f28f0dbad3e97902729262af88c49ee12183ef31a1983877734d62334b199c",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_cube_orbit.h",
+      "development_sha256": "e7d2614a8c80ddaf7f707244c35cb332a5f51ef2b8acc3114a5d8a59842aab92",
+      "export_sha256": "787905aaabdc4066e2954852cd721b37f191a36623d991ebe9e8ac1c017e1505",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/gpu_cymatics.h",
+      "development_sha256": "ae7a362dba72b17c5a933f37bc2fd84b8d9d3e8542cce5b144d7febde9acdb3e",
+      "export_sha256": "ae7a362dba72b17c5a933f37bc2fd84b8d9d3e8542cce5b144d7febde9acdb3e",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_diagnostic.cpp",
+      "development_sha256": "d17b42e4e7b921d0b366c6d5c23b45032016a9198a4a3f27573e066d39a7632b",
+      "export_sha256": "c3d065cf50f7c3080a4b9959b31c85b2d4a73c76a62524ce19c26dc3e59ae9c6",
+      "packaging_changes": [
+        "relocate shared OpenOrbis includes to common/",
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/gpu_fractal_bloom.h",
+      "development_sha256": "e4403aabc0017b55103698b0b1be09efed9854c220c49ec76a64f1f519fce84e",
+      "export_sha256": "e4403aabc0017b55103698b0b1be09efed9854c220c49ec76a64f1f519fce84e",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_fractal_dive.h",
+      "development_sha256": "f25758d52d91f3173ae6ea56635b54d6b95c23f6c501479f0fb7d81473da6284",
+      "export_sha256": "f25758d52d91f3173ae6ea56635b54d6b95c23f6c501479f0fb7d81473da6284",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_kaleidoscope.h",
+      "development_sha256": "b3ec2d9276b41cb371cd9474826960cee801402039030728b62df815df231b0f",
+      "export_sha256": "b3ec2d9276b41cb371cd9474826960cee801402039030728b62df815df231b0f",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_liquid_aura.h",
+      "development_sha256": "b12c0656021979e3492ddebb40f289af5f230f349099c218ecbc6d2615530d9c",
+      "export_sha256": "b12c0656021979e3492ddebb40f289af5f230f349099c218ecbc6d2615530d9c",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_matrix_eq.h",
+      "development_sha256": "868febd796319bf4aa42a1e0098e1aee1ba5678a248678e8d68a180dc33ef727",
+      "export_sha256": "868febd796319bf4aa42a1e0098e1aee1ba5678a248678e8d68a180dc33ef727",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_scene.cpp",
+      "development_sha256": "a7654b960ae2d8947cff3ef3aa6d5be57b2e0827623f463b50d909580660634d",
+      "export_sha256": "43d1756fec2a32a04a8fc857d05cdc59188fe262ed780b335f24336b0fd8eb40",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/gpu_scene.h",
+      "development_sha256": "b07fa6b7ba9760c211296be5a55914e92111d9978a5835bf37f7893c471a5fb1",
+      "export_sha256": "4775f24b8bfc0ca74d8b2964062f17bb89f3acfb0b99e6c712d0d06f15d5c90e",
+      "packaging_changes": [
+        "relocate shared OpenOrbis includes to common/",
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/gpu_storm.h",
+      "development_sha256": "ea69cc77b7b2efac5f91b24a85a3103d014c8cbbdbf67d80f3112e442f26a280",
+      "export_sha256": "ea69cc77b7b2efac5f91b24a85a3103d014c8cbbdbf67d80f3112e442f26a280",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/gpu_wormhole.h",
+      "development_sha256": "cdfd2fca3772b2a7aaa2c9cba2936f0f3ce0a377abc270bfd22c318013f5af31",
+      "export_sha256": "4cad03ebdb690c2472b954002628a5e2c0cd0130d425d381229bf8790abf3f45",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/gpu_xy_scope.h",
+      "development_sha256": "4363b31407047686087a1aabfe6922b4bb061818827a5c18f2652ea5ef91eb00",
+      "export_sha256": "4363b31407047686087a1aabfe6922b4bb061818827a5c18f2652ea5ef91eb00",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/home_icon.cpp",
+      "development_sha256": "2600fa69489c32cad1c3320c664a4f0927dfe2cbd942d1a9fe29828d2813a5a1",
+      "export_sha256": "308e9b7c4cbb6f38e59faf8c7d6edeee1484d580a5cb7de4268c5e7786e671e8",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/home_icon.h",
+      "development_sha256": "f63d457d278c6c0bb02cb345a8ba861e3089f2bfeb6e6860d32ca60aff798a86",
+      "export_sha256": "4b824c12e1fa4313e079a3657d17a9df7180962bbb02bb8585d9a439dec4e829",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/home_icon_menu.h",
+      "development_sha256": "a2e845ae0345bdcc3b119765614269ec167a04c998e64b15230f83a34eb44805",
+      "export_sha256": "600ba0f8c469c7e8bbc58b7b9699f220cad4bef20284cabf4cdac397d0146e10",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/hud_icons.h",
+      "development_sha256": "afa3f16cec5aef8f249824e9d4583e6e397eb8906f03e40dc23671b3daf62a0d",
+      "export_sha256": "d57700b657a2e74b0e066770797af9cb165f07eea24ce67b5f98311ca621a858",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/keyboard_diagnostic.h",
+      "development_sha256": "0a225a3e4aa92d01517b86d5f00f6443131aacef432c193bec89977625e722b4",
+      "export_sha256": "f617b7a6d64607c7b9aee06d882e7fabcb799eb6708ccf15c3129a1f3ebd4c7e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/main.cpp",
+      "development_sha256": "799377df9f7aa8dc77c071a42fa0c51df9a13ed55e2bff5b65a1ab00784f042a",
+      "export_sha256": "ea4c57ac542bd407a912d2b14250d9e8bcb23fd8fc21249313b9a0deb1639dd8",
+      "packaging_changes": [
+        "relocate shared OpenOrbis includes to common/",
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/matrix_eq_model.h",
+      "development_sha256": "2174993eba8f9a3f07cd228e77a63298fdaac45198afbbd7297ef2be2950b464",
+      "export_sha256": "2174993eba8f9a3f07cd228e77a63298fdaac45198afbbd7297ef2be2950b464",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/matrix_katakana.h",
+      "development_sha256": "852020893dbb716eeb61aee1c956dd39129cb41107c1216c546dd7aa7444efca",
+      "export_sha256": "849fb3dde8a11820e86264c05f21f3c1db66a419bb572b7c35ec27ec98246c22",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/menu_repeat.h",
+      "development_sha256": "a1bbf2088ba6093752143f3fe7d98605d862e3029e20a8aca5402b7d7e58d783",
+      "export_sha256": "7cf1f9c5fea429eb07696cb795cb2ba74265fa901820b55896cfc8e9ccb095e8",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/mic_open_policy.h",
+      "development_sha256": "e31383f3c59b657814236907fd03281216276fcac1672feb61d53660f3462432",
+      "export_sha256": "e31383f3c59b657814236907fd03281216276fcac1672feb61d53660f3462432",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/microphone.cpp",
+      "development_sha256": "91b009365828037a56ddf788935cb89fac49675322fd0c687b17f8e5d58d2311",
+      "export_sha256": "c4e148671928afd16afba779b33d747ad8a58a67335766d842ff8c3c7e949e29",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/microphone.h",
+      "development_sha256": "dc7d2e33b8c92e23fb3b2c151765b1793bf7d593f0e22c601675f240b7ad8aaa",
+      "export_sha256": "148669781f12a089c2c42eede8c3bc4cb9ab0e7164dee18e9a5cb0e9bbbf1b83",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_asset_inventory.h",
+      "development_sha256": "ae776b3683563fc137887edfd0967bed9f40b23b40e9f1a5c7bc26c755d0e443",
+      "export_sha256": "b3ee746a66ee846243b3a9bc20b9167c1134f3825fcffebcb964c590106855bd",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_backend.cpp",
+      "development_sha256": "91fa4b3e57b63f7089555d9964ddaaeab49c5bb710d670c2baee759b44033b26",
+      "export_sha256": "67593916553293564231c7b382fee750bc9adda15d6c4c48da2aae175f0ff343",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_bridge_timing.h",
+      "development_sha256": "462aeb56988f8efb350d345efbbfa70b1dafacd7a30bf561fe216a0abc86968f",
+      "export_sha256": "1f80080d9717b3574354face80afe10baa870cfb6233263977b06a577cfb8322",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_browser.h",
+      "development_sha256": "ece26231e75493b83beeb47e2907ab0e51139a0eb8f2968385c4c2fe3d86e52d",
+      "export_sha256": "0e5a96c6ae0b2e7654b765d67aa62fcd4740d02227813d778f859288cdfcd713",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_catalog.h",
+      "development_sha256": "87b2a8d4fbe12018888b9620732a72e1cfe5db08fb11fde610030240ecf03b35",
+      "export_sha256": "acbfee16f2d0e61925ada09d6fbaff1406824bb0d6fcedc7527a2f7a311c4e8b",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_common_shader.cpp",
+      "development_sha256": "43638557a04289fe981be92bbb8e0762815074e3d7279fa943cae974efd54c85",
+      "export_sha256": "cef76816e81235867e4f8de22ab28345d80867424699b8a463654d2f5a90f016",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_file_io.cpp",
+      "development_sha256": "00156d446f9a3323d5ee4c2c6636f7b2d364bb86ce8f87f420a233821a5ba0d6",
+      "export_sha256": "2d5c945f7789d82a6fddef18d2cb6f62dad8533eddcd03321bb62b7056899be0",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_file_io.h",
+      "development_sha256": "b63cb0def9b770d2bc8f6a40a4cc440382bc256d42229991647b9bba164a7265",
+      "export_sha256": "667a8351cdd5ee1743dfb71edf6f79cdd83123db190ccd2e77c91e5b42d5820c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_hlsl_adapter.cpp",
+      "development_sha256": "f651c64f9cd23f9dbdf6bc53e7c546eae2716499fc1118980c56a1369176ff15",
+      "export_sha256": "5072008a656cd44fba00fa6c2ddf8fa6650505040d2618a5bc0d5415fd90d71e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_player.h",
+      "development_sha256": "1dc58c0e2f32e8a531c14a4f46f9c54c540d13c57728f7486d93e2bf0a24e24b",
+      "export_sha256": "b801ff3ee3f0b50e6ec5043cbfda4c89d5fa7b0c6f74f1aecd59a32442f1e06b",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_preset_equations.cpp",
+      "development_sha256": "baa6ac2299f18cabe6a34aed00c3b2379b08c79bd4784d11765989729837913e",
+      "export_sha256": "37af57136b31e5e2cd8245fdea849e43c2648e80e98abae08265d5fe3ac677df",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_projectm_parser.cpp",
+      "development_sha256": "54d77b7aa96a7a8f46d555859baa6857c6765dcd3ce52bdcd37ee90c89e4debc",
+      "export_sha256": "f69f5e93fb7feff147594d1c2c27650a7822e52fcf897621755c28e10110193f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/milkdrop_texture_image.cpp",
+      "development_sha256": "29fd0733fc924b4871f8a52f82a9f112e611388cfe697e16c9077f09e71b3b19",
+      "export_sha256": "51eecaec3be13e03e578f97d2b27fbd8c4015269d0df5b16290265046053acb2",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/modern_ui.h",
+      "development_sha256": "adc2ef1d67a804f82e3389f6bc5770afaa7b1015eca5d20c64e85260db761c29",
+      "export_sha256": "ddff2c4868c80c814e596f63a53841267d8b8c696994820da3d237313077d379",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/music_folder_browser.h",
+      "development_sha256": "872df8609e2884da7cefe53846efa4e8ae4056488da87989f68273eb9d486bf9",
+      "export_sha256": "7f29592d826afaa362b0f2bb3d3e80d9e4a5a4aee1d54900c94c51657fd00eba",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/music_menu.h",
+      "development_sha256": "9e59a0a3d5ac817e79b3de014ade7a215791e7eb890d6f85e912b3e3180d1ed6",
+      "export_sha256": "02659360f184a2aa9064bcb2b32e4400c89489620a706a8aa2b993610861b225",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/music_navigation.h",
+      "development_sha256": "a305a1e31862743319a2740ac3ce2c4a292070174d705e148428ba05b9e6a956",
+      "export_sha256": "8231b22d8e71e726cb95834c9f21c2f5dd255845821c1bd43d767f588312d6c4",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/music_search_input.h",
+      "development_sha256": "b3b6f845c038fb0a26e2f840247a760e6e9a3c043fff6f24de610e4605954ec0",
+      "export_sha256": "62293f8386fd455a95b653745ff94b110bf9cb4df7ccab03989662e28616b085",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/native_text_codec.h",
+      "development_sha256": "c908e2842696c74575489765243a7982d5103b904ed56d25bcdf482e6037ac17",
+      "export_sha256": "fafc1ce90309e998d9c93fe4b58d4798c83e61b24bfc45ba2846e6d6da5b15f3",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/native_text_entry.cpp",
+      "development_sha256": "8ad7470eb2c10a75913a6e8c263ea8c7787471565b729eee9ad55757912e8a47",
+      "export_sha256": "eacab817de5e0a4185dc52e2f41ae8ca4c0b964e235e8725ef2fdce0c214187e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/native_text_entry.h",
+      "development_sha256": "1ae19262cfe94c77bbe97337219e1811132e89d58d4b4ac9edacbbcfd9b9e5db",
+      "export_sha256": "4175cb076329eb719ddbc8e98f3887c165f0f5b2eeb37963c849ba9a1afdfe59",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/native_text_routing.hpp",
+      "development_sha256": "fd7d7bd4d2fcce50afd30abe9f25bbb54d838a937a355b7db4cc4487f6620cd6",
+      "export_sha256": "b4db72047e7385967cb829296308f22504ff48b73327db24ae5e795df4a2546e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/pause_fade.h",
+      "development_sha256": "50bbe4b5a730ad20fae9c812f866a0db9c7116bde8b252a1cbcf481a9a1dbfb7",
+      "export_sha256": "378cefa1dc34c5bba4b8eaaa35f7a806dd49dfea1c4b154f0e1db9185ca2372e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/pcm_resampler.h",
+      "development_sha256": "e9f5db266def1a749facf39e49c550048869c3a44ad9a3dd129a66a98d7ecf2b",
+      "export_sha256": "30777c71b1dc53fa642ceb3642dd46ee60c85be6f03e9e1ed6b439c6872a3d7f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/performance_overlay.h",
+      "development_sha256": "c759645a4d572dbef134bf3b8a3850b8bc4ea0c8b0a2500db227a87b2b398a85",
+      "export_sha256": "5998be26af6398f721f844cbc15eaaa30063e67385dd33662ea431ae03631f0d",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/playback_position.h",
+      "development_sha256": "b51dbada891f168e2fb801690c241c30ab7792872e7789d13f6e9ce94e14001a",
+      "export_sha256": "3b2a0b3c74e0a75e219885e6958b3f92aef440f537f53bbce4c4cdeeca5a7b4c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/player_hud.h",
+      "development_sha256": "4c070962931850dd17b4a81f25f95237a98d83843425295e5936c9986f13a0d8",
+      "export_sha256": "9234c35d1027c4b179f3ae8c2f6b148abdf9e9ec8294d2cf3baf1247b00dc226",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/preset_cycle.h",
+      "development_sha256": "2aa7bdde9da5fda80edaf421175b02a9704191308d169ded1af5498ed0b94a34",
+      "export_sha256": "0aa550a8b43db2bf85ea271d99c18ceca96aa0d63418694ad13a0d7d1b783d1f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/radial_preset.h",
+      "development_sha256": "843da4e1a4eb164a9d869c437415eade18c59d0d2690e9d4f4748d0b9a38dd9a",
+      "export_sha256": "585c21aef21d25a12da423580896b4c85649b233207beda119329a9930ae6ad1",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/repeat_once.h",
+      "development_sha256": "7b584fb92ee241cf19f4727f43279bc292ad9f55d5ff1dcfff14c47acc9ee001",
+      "export_sha256": "eca5ac011f960619803c415dd1712a55622965c2e715d1b5d96f374edfc2a0af",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/settings_menu.h",
+      "development_sha256": "7faf381a9776f2882be1ca8bfad3885c433b3e5afe9ec46d0d1b3c71829105c6",
+      "export_sha256": "047dbab07ebe43d2543ae654b4416171f7d53d2e489b19ede4c17602d1eabd6c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/status_text.h",
+      "development_sha256": "75fbcf64cbdf1723c1c533fb3661ab0f5ef5cfe27b4c9f26853c1dee6b2f29ef",
+      "export_sha256": "64952e4deb79ac6d19a3cf38a4db913ba8fa533f7c4f2389033ba2a938a58a22",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/storm_model.h",
+      "development_sha256": "bbb73173e8528f4dcf9e90b126f32f3909da4c6bd21afb13f68a957d244cc497",
+      "export_sha256": "bbb73173e8528f4dcf9e90b126f32f3909da4c6bd21afb13f68a957d244cc497",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/stream/aac_ts.h",
+      "development_sha256": "bedc1b0718f92133187f87e5e58d550a24e73f8b51b78a1363a87f0297659090",
+      "export_sha256": "9880740ad723c13f362cb12fdc91c10977d6483ad75d04a333b13d54072b2737",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/artwork_fit.h",
+      "development_sha256": "3e854168cbfcac74f24aab368ae7614d42c2cd4d34b79c2daa57423239f2a529",
+      "export_sha256": "543b657a595446cbde9f9189d92e6310fa1487a2ce5ac874069bbe589ddf03df",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/artwork_policy.h",
+      "development_sha256": "b11082b4c2179b1093c555d31211ab4d58d310f426c9b1a256c115551ae0ecf1",
+      "export_sha256": "f87002a94d095936b2ee46f048f375136443a2f0afea9c17eb4a1f3712533a39",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/avplayer_abi.h",
+      "development_sha256": "c8bed0fa80393515ca6d9ab8496c419d063a9a3b068a93d0e8d7fc04731bc036",
+      "export_sha256": "4e9ca9434586efdff61fb8b6065db4313d8d615b394473d238fc6130729d805e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/backend.h",
+      "development_sha256": "3bfdeb06594dbd249c70dbe757ac24f1fb0c9a0fb1f9e61adf0b0a84ea8aa3c0",
+      "export_sha256": "c6d3584e2f0ba10122391c837e556f4432d410b3dee5bc3333f31632c75b6cbe",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/backend_impl.hpp",
+      "development_sha256": "7421e72afc8bac1915bcd3c8ed3e69e40cf556237f12c2d4c0e9b3b06ecbe227",
+      "export_sha256": "16cd3f47c190a185d05d21b26c7a1e9298c52bca116b9f05505dca06dec309db",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/hls_bridge.h",
+      "development_sha256": "372648af2f66711b647a67866873a44b542062d069c8610cbd33b5e22b79c688",
+      "export_sha256": "75dd5f0ea39df5e51095b53e6aa3dd7fe17470c522e209b55f5f38ae04db511c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/json.hpp",
+      "development_sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6",
+      "export_sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/stream/metadata.hpp",
+      "development_sha256": "705af36386ec58108638ff83dbd714478403f61636b6c0d1a3c5996786e9a506",
+      "export_sha256": "a28865b44e4906f20190d197dc5d6059286c377c1c265f8ec114fdd18bbc9a79",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/mp3_hls.h",
+      "development_sha256": "a03b13ce7cf09e99b87e902f373c785fa221122bdd401defe0060a7f21e79f04",
+      "export_sha256": "1138352fc078ff90901df952426e8812070c52281133b359c80a9ddf4ac05287",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/pcm_stream.h",
+      "development_sha256": "2afe7318e7df63fe9e13e4ca180f18cbf8356875425ae0a1d00917e45e011da4",
+      "export_sha256": "2afe7318e7df63fe9e13e4ca180f18cbf8356875425ae0a1d00917e45e011da4",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/stream/search_metadata.h",
+      "development_sha256": "2706863932fc0a15bc2e03c64191bf5bdb06a80f094ea2818c0031e5cce6c316",
+      "export_sha256": "2057f38a0514d27482ddcc5deb952953ac909251beea908389d1c0d4bdfed74f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream/trust_store.h",
+      "development_sha256": "d989758a0fec8404133ca6362251e9c3624b0b4f1cfdfc8a92efc7011b8f80d3",
+      "export_sha256": "3c7d2c7114abc4d88d8c17f5ef682a2d029609a9973d90cd407f91a2fc426759",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_audio_bridge.cpp",
+      "development_sha256": "9a8ae1b327a380b68b22c022d9d97d3facc114c741f1d3b92deb7630ddea0f29",
+      "export_sha256": "d1f646afbec88356de003571840f1eb45a3b47735cabc8d2c9111e75250b393c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_audio_bridge.h",
+      "development_sha256": "78fc271d8d55664c70b8e0c69d3bcc8b10a749dabe71c7a78923231d2b5e963e",
+      "export_sha256": "2ae0829d8a7e23f7b026faf78bb864d6aa98501c82b695c1aec5be3159a9a1dc",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_backend.cpp",
+      "development_sha256": "04afb753396e8df8af400e9159b0d63fbc0f9bfc24fcf8e421eab5509deea3d5",
+      "export_sha256": "016f4019f94f37cf9f3c5faade3f3cefd161966e6aacf17943e368b4cff717f1",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_controls_impl.hpp",
+      "development_sha256": "11bbbb41d64fbcb23fad0fb75ae2cb7a44c42acc0212d327a691dbe0a8c183e8",
+      "export_sha256": "b0aa48a46759ae464adad72dbc2767b69ecf4b375cef7720b6450a37627073ec",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_end_policy.h",
+      "development_sha256": "3d33cde0ad0b312ed83934efb3b79c6c8d9497f5477652f950e21e49023723d2",
+      "export_sha256": "b4495bb61418b7bb431d67063e319804eb7bc3676ea8144dd11ee8366ce7e3b1",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_icons.h",
+      "development_sha256": "dca638f507970177c3aad5f23f4fc99d927da777bf2cd200241b0ea84e8a5d3c",
+      "export_sha256": "2d2cf526e359d0707953fbe9d82ac83b71f267e0db7f449028942223274260a7",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_lyric_note.h",
+      "development_sha256": "2ff5512fd200434f36edf847d680f76b24135db6f2a77b5b9f03e88691cacf9f",
+      "export_sha256": "0e86f5d9b7605f75bfde9654380fcf78d4220c5934477762f0166b77c49aa3a6",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_lyrics.h",
+      "development_sha256": "6daa78117f6477c2cf12d62ae0fa911ec899af2f5462a11f0da27d33de02b919",
+      "export_sha256": "e9ff9267bb11372d0181d5c916ca61fbf1b23ca0e0482fadb7534a5ddcc89120",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_player_state.h",
+      "development_sha256": "feb53a04ab97c69ef32de231bb329e3f7fe347ff7ece0ac2a1c4e01d0049a2e8",
+      "export_sha256": "e5c78748714d64b881017c85024b1d90a1718bfc604c9133ae532b259cf2b62b",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_sequence.h",
+      "development_sha256": "3837770d617833c2383505e875ef6e53728a9fb0462ea93d0709457cf509b556",
+      "export_sha256": "f592075e5b9dbd9c78e037be568985f3ad4747285a9360106a43596f2192ea14",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/stream_viewport.h",
+      "development_sha256": "a29dd4948bb72ae96c9d5f8293c3ae8c132b4de5bc1bb84fdd4f4e123eeb0447",
+      "export_sha256": "b794bce5e0f5ca4925737bbb0c71139d687ac94e3f4af799cd913f7d42d5c682",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/streaming_ui.h",
+      "development_sha256": "6d737b3f531e177d51bbdadf60e5eab7938d9e49ded826db43bdf2d3c383a913",
+      "export_sha256": "29d224da9e7cc1f23bf863d1e442d522796723fb0e27597c1d489f6007ae39d5",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/texture_mapping.h",
+      "development_sha256": "39595849f1b17b5c79d1a1647683953013bb1c3cec0d413e50bc2198333aa9ba",
+      "export_sha256": "39595849f1b17b5c79d1a1647683953013bb1c3cec0d413e50bc2198333aa9ba",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/third_party/dr_flac.h",
+      "development_sha256": "b8078eeb5d523502eb7964508cd7ec8450bc79d383bec90aa17fd9e2fefd9c24",
+      "export_sha256": "b8078eeb5d523502eb7964508cd7ec8450bc79d383bec90aa17fd9e2fefd9c24",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/third_party/dr_mp3.h",
+      "development_sha256": "f5c8020eeebb79877184432efdd2651f24869f5bb8f379d45450fd0aed1ee915",
+      "export_sha256": "f5c8020eeebb79877184432efdd2651f24869f5bb8f379d45450fd0aed1ee915",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/third_party/dr_wav.h",
+      "development_sha256": "a5a2209b04ceb9c41648cc17916b78116bcc2377ec0c63ac431d81235ddc9e89",
+      "export_sha256": "a5a2209b04ceb9c41648cc17916b78116bcc2377ec0c63ac431d81235ddc9e89",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/third_party/stb_vorbis.c",
+      "development_sha256": "490e8e3448d2039050083b8530c35a59c109b67407162a1eecff1ed3d50a975d",
+      "export_sha256": "490e8e3448d2039050083b8530c35a59c109b67407162a1eecff1ed3d50a975d",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/touchpad_routing.h",
+      "development_sha256": "22ce06cc6aee4482900b61125aef3cfa0c8eb0154d505c9a95b7e22a4ddf445d",
+      "export_sha256": "3295b3991f71bc5e1f96a839efa716589a905515921fc49f75e12db64fb0d8c0",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/track_library.h",
+      "development_sha256": "863389d21b01194fc5888d8ff248599bf7bd0666fe17b585a18b030213522cbd",
+      "export_sha256": "6492632591ace727e1b2026543a6179f66bafb5999f53e491a9d2be532bb12b5",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/track_sequence.h",
+      "development_sha256": "eff89334621843046371c7cf6fbb4b09fc8b6329c84a66204d7b3cf89549f9b6",
+      "export_sha256": "f382b711d109171f4ece26b8dd6963d2c0ad83e0b88550bb2572e98f759b2d58",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/trigger_scrub.h",
+      "development_sha256": "02b5fa9741df2111cbf37f94abb380342fb3f173b6c821ad8d2ec4f41f40be8c",
+      "export_sha256": "e2803cee4000d066d728fd2ac936febd680ed9511a8e20938509100eecf605d2",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/ui_font.h",
+      "development_sha256": "e98153980ba8512af19e0533b35fb96f23b55bc4c15d2185cff3abe06eeadbab",
+      "export_sha256": "4e5d3c8863eca3f2df7fa91ff2d1f883cfcf5e09f2a689913ea11de4336d265e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/ui_font_data.h",
+      "development_sha256": "05598ba84c7ab210bbf5ee6d24a0893f7e63618b9d5c943f04e60bb472a2a4de",
+      "export_sha256": "05598ba84c7ab210bbf5ee6d24a0893f7e63618b9d5c943f04e60bb472a2a4de",
+      "packaging_changes": []
+    },
+    {
+      "path": "graphics/ui_gradient.h",
+      "development_sha256": "740cc52790bb1ac913ed4a57344d570476388544277be7462a1652a672f5ac3a",
+      "export_sha256": "207791895b2114ec0ee204cb9756fde77f12fc901399be6508b7ba64abcfc227",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/ui_preferences.cpp",
+      "development_sha256": "c0671df6a4829bb7224143e29178a34b0346b68637c9b9bae9eb6a9044b04c68",
+      "export_sha256": "3900c9b0c41c6af53740a112e293e9a5dafcc6b8d2765ae96aef4e0f935491ee",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/ui_preferences.h",
+      "development_sha256": "9d54af1b847c9dff25d24d6639a6c6888cd6e164aab0fa246f199257a2043397",
+      "export_sha256": "eea784e29301cadb8c233b75413307bb68824bf44901d84f7c864c51496d1e2c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/ui_settings.h",
+      "development_sha256": "2d8860cb1ee80660d864776a99f38b982db75fe871c55da94a3f1539c1b6988e",
+      "export_sha256": "4b25f574c24ff8e73071295b5cd436409f269669a5189b15547de8b0bd33a012",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/ui_style.h",
+      "development_sha256": "7a6305bfa5b295646e0f2aaa3075c281ff318bc5af180f6974d87d25625e3cd5",
+      "export_sha256": "ef4ae7e821c9578fe9884d0046381a12ef3ec16689ea7b62cff54727c8e37f6f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/usb_folder_library.h",
+      "development_sha256": "b5285c57b558409c2c1144bef4343039b46d14cc48aad3317920aaa2d11ace4c",
+      "export_sha256": "9fb1e569a2bb07331f3cadc9a154fb838869d92e43cf06a8b1eec17a8d307407",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/usb_music_scan.h",
+      "development_sha256": "eefb562433de307666e0b0e64a46c8242401eaa952d0fa67c1bd3b7199382833",
+      "export_sha256": "e348da9db9beb4b2431c10ff5d049b93bd06c2e0503617e595c80cfe7d4c18f5",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/visualizer_library.h",
+      "development_sha256": "035dccebc250e2564fcb9572c23534afa8b5d06ae9d0e76a196269a55d45ebd6",
+      "export_sha256": "cc63677a4814af3539ce99214eb8b321ecda0cbfa972287dc22295e3726ba277",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/visualizer_menu.h",
+      "development_sha256": "e1ade0e9ab6e0b66d49e4f4caa3ff5ee82dd524f3b285e0728801700442685b0",
+      "export_sha256": "a6c093ba21bbcd919527bb356743bebcc79c6a5c4d9db7d5416b4460195a7058",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "graphics/wormhole_preset.h",
+      "development_sha256": "cd48f0ae8036af3f662fffa48855e055ce0dc7e40ab53cd627aec73fbc5ba13b",
+      "export_sha256": "c7ca384ad9f3d2e7793bcbe3e36cb0d49ee52d39de5002a0400eef9215ab40ca",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/community-reference/Constants.hpp",
+      "development_sha256": "76f2d31f6940950f6c752ab54dc0bb641fcc2a726915ee24faf00c587e6f3ae6",
+      "export_sha256": "8e628aec88db2044306f6f69c59d4f219b269fce4e17b8c3f5e66760f0a71877",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/community-reference/PerFrameContext.hpp",
+      "development_sha256": "1a487203c8e7648422a121c73c5acfd94958f869c0f809dd46a3236512e4c44e",
+      "export_sha256": "784cf208598086372043922c4351343e8173a5ad4d7b0e7775ae3ad146bb16f7",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/community-reference/PresetState.hpp",
+      "development_sha256": "ae7cfc275ea0b0b91d3496d707a456f29232d0ca00a53349c9f42bf65ef1b153",
+      "export_sha256": "289afc0b6ee9e43e135e847a900676ef42f6d10fe5b6941c975ffde6b9029352",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/audio_reactivity.hpp",
+      "development_sha256": "73e395a18de56b2ca8820113985223ea9edde4c9badd3a7c2d6c864305d3e2ea",
+      "export_sha256": "5e88881e11701fd6d6ff7822f06645a0b4434e9e27bb89e6af731a39fed1028e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/blur_config.hpp",
+      "development_sha256": "643d330154bdaebe35093cb334ecdffc874bc361939f70566ba926cfc5fff944",
+      "export_sha256": "3935dd501041bcf155c326b61a3261807634d03a603b37b4b3296bed2f9d598d",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/bounded_shader_loops.hpp",
+      "development_sha256": "5c6946c378dcd6ff8cfc7e089abe1f21a7ef7b7169bb6b9c39684794af0d8a82",
+      "export_sha256": "df6fb6052ea6f9e7579f2e453676ab0fec83702f6297fedaa59cbe85d2f29bf7",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/common_blur_shaders.hpp",
+      "development_sha256": "cd505b584c34dfdd5961224f4215b5c31e144ef7a3470b998e401017052baa89",
+      "export_sha256": "deb1b34de02f7eb4406ae22e9ad0a6c40a1f5a675fd130a8dd681d23229cab64",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/common_gpu.hpp",
+      "development_sha256": "d955a9ea46ba1f3239a9daabb55d9c0a21ff64b2a3d07ac53bce43ce7faf88e4",
+      "export_sha256": "561ccef5036ba53474d229786dc7b14a6f9f0e6c752467af4d1ebbef427ca40f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/common_shader.cpp",
+      "development_sha256": "3df50c2e3c2b9f19c0854215cfaf3fc3d59e43dc0c312613f074abf43a4d8be8",
+      "export_sha256": "23d975189101f2a379fd16586e9b61f978af94316c98bf239a126cb40522b09a",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/common_shader.hpp",
+      "development_sha256": "153044ad753dcf4c95943b49b76d7948ef7e0cac1d34687c235200660a9a3d14",
+      "export_sha256": "355f63eb5c8ba2456fda57e3766e15c54d8490549c7f2c441e2eed2d8609dd5d",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/community_bank.hpp",
+      "development_sha256": "74cf41785bc575b3c742ce240c019ae85fd031f81507a8164790ce5f2e7930c0",
+      "export_sha256": "8a7df5ee77304f18afbd303b6ece8a5d362fc0873a5e57f9f05651dabe4b9f17",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/curated_tour.hpp",
+      "development_sha256": "e622d650b65f8c4d22d822804e95d253227bcc4179dc6324ea6fc98686439ee9",
+      "export_sha256": "fc8d0c9410a230245f9f756d56c4a939b0398a8813dcdfc9123be66f9adf95e6",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/custom_shapes.hpp",
+      "development_sha256": "1fd8abc4f84b47ab58dd56603ac509b08e1250c85cf068fb9c28fc7bcb0ae501",
+      "export_sha256": "4edac4500e78c2bebb3aca1d7f9e648acd3897d57c39064f08567b7b5e9b2109",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/custom_waves.hpp",
+      "development_sha256": "4d69067445c6e44026381b4f293faf4a016347e206b0f89737aa8138f2a048b5",
+      "export_sha256": "a868de2ec3e0c50d48a8f76765074a66c51bf89a20d169a7df158905a634d9ae",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/engine_inputs.hpp",
+      "development_sha256": "9f579da608ed10595cdd35fb4b9e4d0d3ad0186407b31a66ddac4e0191f0bc14",
+      "export_sha256": "3a5fdc5b45da3eb293fceb1eb3f8fcc09a9fffc93b8b196629dce9885ac1a516",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/equation_budget.hpp",
+      "development_sha256": "47336a9a574da803d0b21829679b12f37d57f9f7a84a7eed8a89a93f3176bec2",
+      "export_sha256": "0bfcb6000011d58b24ead12c7dd7b4b326d9c617d1430089fc7ea628aabb320b",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/feedback_shader.h",
+      "development_sha256": "7913197e711a863a9543d79c91093ede676d880c6ac18c3921d210172bc3373c",
+      "export_sha256": "abcdbd5d9f013dc023085d75ad9a5689c9136d1fdf2a9058b40a2ebbc0eebf27",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/geometry_preset.hpp",
+      "development_sha256": "89d1b62a456a4580797fa68b8e1048a9c9748c7acfd997ca5d22f7dfdb3d4026",
+      "export_sha256": "92681788ba19aea6d57bdd42a9be3f33ea346f8fa8301122af99c317e9932a49",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/geometry_renderer.hpp",
+      "development_sha256": "4acc4dda729135158d8337c290fe83aed547fa680c05fe4c354d89d5e55ca0d0",
+      "export_sha256": "f1c333774a43f482a10ccbc0271ac13227928a86f7c071b4169b33c682a4e2f4",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/glsl_text_compiler.h",
+      "development_sha256": "b13185fadf861e53844b81d0e38bfbc65e01f34ac80df32bd25f282856d02b01",
+      "export_sha256": "b13185fadf861e53844b81d0e38bfbc65e01f34ac80df32bd25f282856d02b01",
+      "packaging_changes": []
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/graphics.cpp",
+      "development_sha256": "1f9f53cddcb6edc7662b8910e122ecb79c1aaad9160f3132288efb6d33f64049",
+      "export_sha256": "0428aa1ab8eeb56ef97a14718f6e6401b1b8e1d0f4b8aeb6895e2a5ca981cf7c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/graphics.h",
+      "development_sha256": "760cee104919a73225a40007d6d8c39769771a237b78f8752961e1ae9e159cc2",
+      "export_sha256": "c141761f7130e02651bf398ea3b4e38808d598c1d9a5aafedb75fd6f14f1b753",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/hlsl_adapter.cpp",
+      "development_sha256": "1cec6f009308fbdd27d3f19e91d53a4827c6613c144e640838b72ca58dac9023",
+      "export_sha256": "6b58f3652f73670a7a211a86e82d38928c24209ef1210fa9de9cf8ec435da19d",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/hlsl_adapter.hpp",
+      "development_sha256": "51dfef4a052f65919c14a17140c98db1c427896ab8b9f71382fc843db7506664",
+      "export_sha256": "46d5e882ec284d23419aad3ad0493a0f2be0fcbb44887f76aa7a1ff8bc97923e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/hue_field.hpp",
+      "development_sha256": "7a62123dfdfc9bb747b8a4c754e4e1f6d0808290831469e7a4f40c6ed7e9f344",
+      "export_sha256": "e730532bea853387164a7b8f0a02f490308741026df6736b65db1bba72dc9660",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/import_access.cpp",
+      "development_sha256": "e14972abef5f928737270d366d90c1b1190e89b27d2b8f1778fadaa72f14d5f9",
+      "export_sha256": "8af49d05b8cead14366396eabc8ca60dab2c7625cae16191d9e6a89b3f6a49f4",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/import_profile.hpp",
+      "development_sha256": "93016ba454bfaa80ab365c2384a373d2a97038e1d43a10868c54bfc7412d26a8",
+      "export_sha256": "88c67b8f7e3bb64373d090f0b051780ef2383c266a603a3cf6f2d84c2d2120d8",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/legacy_final_gpu.hpp",
+      "development_sha256": "d2090b10858ee4efa8b93b6ae339ce3102c9698d8094ca66f6e3cdeaa8249e12",
+      "export_sha256": "906c4b85272f4c8fca60967f2a730873c89ce16b65b09949497bbb4f31fc5d93",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/legacy_final_math.hpp",
+      "development_sha256": "3f4b9e3550e9fe57ad37df508e2cd0205c385edd42ea437beebbdabdaedc73f7",
+      "export_sha256": "b02cd069dbc4d5a78b03770b8deb7f8418ce7f29dfcf1fcbe078c6adc932569b",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/legacy_final_shader.hpp",
+      "development_sha256": "b4167028ae8535b2d92ab907373edbca8572e0fe4b8ef5c520e194462c606361",
+      "export_sha256": "7782d29dc98c78b386e8dcc7424908df4c1f6987e16baaf3751f990801087041",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/legacy_shake.hpp",
+      "development_sha256": "9aa106459f34e68781e831c3705fbd9b5d7248b7f57dc8d654025cde9ab1862a",
+      "export_sha256": "bb7ac4dd01ace8561d68569165685d2fbbe3526294853b303815dc2783a9793a",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/log.h",
+      "development_sha256": "a6ebb2470fc561adcad41001fb09f7f09ffbf0b9636c837b18c867bc607bc257",
+      "export_sha256": "a6ebb2470fc561adcad41001fb09f7f09ffbf0b9636c837b18c867bc607bc257",
+      "packaging_changes": []
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/main.cpp",
+      "development_sha256": "d588ada6f0c30966cfaec442fb42619bd89618b14eeec924e015fb0369a6d75b",
+      "export_sha256": "220de64d621d099169500c0cdc857278556986552cd2879249019004406bbe38",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/milkdrop_noise.hpp",
+      "development_sha256": "7bdae68f8dbdd900e0799884f564012ba733029cc81b9e0e567575c914b0b31d",
+      "export_sha256": "d5709db4e58eb7ac81ceb43246d2b58f2d916ba8f1c1846379bf6eab492541a8",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/native_audio.hpp",
+      "development_sha256": "fec17b1497a6c54243c3814af77bcc39a776b2d13c922faecc57af3cb29109f7",
+      "export_sha256": "a5cb71e97e154d4a0db9760118ae905dac7a0c42cf5a17c59a64839cf7a05275",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/native_composite.hpp",
+      "development_sha256": "868901e81d66d6573c2e1cda6f7dc901f5df92355ae2e5344b9ba05d6207d964",
+      "export_sha256": "0476ee4d7d2eff0dafd4e95c1886a773133dc4d2b13dee6a504233b7ff5c0aae",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/native_present.hpp",
+      "development_sha256": "6c568a47824ca98f68baf76559db2713aca9e80b1640b49402e231ff3ccb6420",
+      "export_sha256": "c71d25fc793001f3b10ad6b790772d0d1cb9b237cc6fcca683db8e35482ec75e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/performance_probe.hpp",
+      "development_sha256": "3a6e435bfe1bb0d16ec7ad406849417d2bc70dfe644ac2c3a72030184c9c48f7",
+      "export_sha256": "82a3d9f7caa6fbccc91ec69a1af7f083695e0f339480409f819da79c09034288",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/preset_equations.cpp",
+      "development_sha256": "8956bc40ff214b743d698787c1fc70d7d1c9db05136cfb1074fef408292cd20d",
+      "export_sha256": "8d088e102da8b9487b42845e6bc67fab91411dcf09aa878c87efd627890f06c2",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/preset_equations.hpp",
+      "development_sha256": "9d740a0a4ba495ab5f7b70cdc0511b6fb912e205a02f7b35e4c555ff552b338b",
+      "export_sha256": "30f2faa9aea1e3450ae3345bcf598c0032aa702e44ab3a07b5a3636270c4efb2",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/preset_folder.hpp",
+      "development_sha256": "ebf05ce8616916b9962218b7b791574e5689800b97989caeb0a730b8995d0bc2",
+      "export_sha256": "bca4893450f5c43a3bb4348bfb99d34837aeb9c7f67f4afad22c8a123e4d415e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/preset_layers.hpp",
+      "development_sha256": "50025fd900434a4b6111b991e21be9a0899005859ef4eb753a2d365c6801ca58",
+      "export_sha256": "0600f0b38e3fed22928a2e9e1550cab5382d869242900c8d66cd0b8acd90e45b",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/preset_memory.hpp",
+      "development_sha256": "a8594f065d16ed956b99f920a624f5d9334042abff0b7cbfcb0f960f101f2a2a",
+      "export_sha256": "a2a47bc96fd49efc0e24da97c1123d33b1d0bd17f694b5b28b64e398d70ff2d5",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/preset_safety.hpp",
+      "development_sha256": "65d94cdac2543d075f148a64cba4291cb8134d0a77bfbc15ca269fdf6ee220b1",
+      "export_sha256": "4d03fb96eb67ad87544817f9298975b682eb780c97e987f133a6b827227c119c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/projectm_parser.cpp",
+      "development_sha256": "512af55d0d4ebd2b93d5f93da7de6cf87a652360e2ae2a6c33b265d912050141",
+      "export_sha256": "d3ee2680b555454e56260c1a7c190d984e064bdbe628b3db44aad89a3544a11f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/raw_spectrum.hpp",
+      "development_sha256": "38f556e25b2b93dc2100904b3e1e3de30e090826ab46fc76f17c11f88f42d4e8",
+      "export_sha256": "03722245aedf2039c7fc9e3d4e53989bc7b446fa06ddfab52a6fe00714f16741",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/recoverable_shader.hpp",
+      "development_sha256": "4a4a97a32caf27104f6deeae6f3d65c922bf17651cef93eee8a136d9f5a7dae4",
+      "export_sha256": "1d31f80ab9d78f6bdb89a9d4532f14ba26c8462b7016f6476d0f32144c8b8e44",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/resource_shader.h",
+      "development_sha256": "ef6b417d14d2a2f3a1444bba628d48bff63d943704d72ea17cc5708a804d728d",
+      "export_sha256": "d784db9ccb667c790fd02b1d06b1af0c8954ffc46c68ed7b7f915b3aa98ae57a",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/shader_preprocess.hpp",
+      "development_sha256": "5e981cd03a67d194ece778fd484ec0597f9f723edbae06b20afc4aab0ec000ac",
+      "export_sha256": "bb3962ac0ef5ca6af82497ce790d5998f908b829db5113b5f5540e47970ec0f2",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/shader_text.h",
+      "development_sha256": "6b3ec99ddf4046a7c34e01cd3de40c44d569b00557274fe3396e9354b3607efc",
+      "export_sha256": "cbcaa47f53c1666cffaffd33510e8f3151143ffd990f97e943a7eb3797000008",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/shared_audio_decoder.cpp",
+      "development_sha256": "b7fa8447ac121d0a6c8f0fd9a8dd7c559dd3f7ac22c8d3efa86ee9f2032b9d7e",
+      "export_sha256": "e73e7597e35355f8c456835c6129b52954c0c503b2ba52f939fb2faf13d7f8e5",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/solid_fragment.h",
+      "development_sha256": "8af4c13a527952a9e3e61058c7e4a292f4f90290f0f2de3c064c52ecd55a2c05",
+      "export_sha256": "4a4f711480fc682cd82f612a22f082541b5f5193a99751677ff0900df5c350b2",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/spatial_warp.hpp",
+      "development_sha256": "051070f66e794f0c0fde624a2d38fc112bd574dda1c8140cb29a96510236da62",
+      "export_sha256": "676a4d1074027388c76080b498c984bd40e40fb7f6f5ba65ebac488f76ddeee8",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/spirv_fixtures.h",
+      "development_sha256": "de1046055e591163204f9d70ffb6ef25948ec70f018410b26bf69e01ced91302",
+      "export_sha256": "0e91d1b3c120ae52b52d111ad554f241936c6561ec64981726ed0723e3089d53",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/standard_wave_math.hpp",
+      "development_sha256": "3a6ab0e992b576ab72e67665913613d2956b4c72ffe4cbd821a0a3105c2ef2f8",
+      "export_sha256": "a2e403e576816e1dc3ba4e546489af4b1f33f6cac3ef8003f7f8e9fd8edbe3e3",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/status_text.h",
+      "development_sha256": "fb0a764e187d985267f1d0f8a8edd8e0f28566a4da0e18be66278a582e58de75",
+      "export_sha256": "9b6e06c2500d618905e9dd7d97cb7b9a6345da10a80ea04f5d4547ed509378fb",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/texture_gpu.hpp",
+      "development_sha256": "9020fe055182d3a20852d3287ad6c2caf1fc8947d8f45db0e7a75ceaae15bb32",
+      "export_sha256": "d0638ce60381ef23eb5d175cc6aaf5b328661ba330b125ea8d19f0e112131fab",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/texture_image.cpp",
+      "development_sha256": "994844c24c5dbce897441b35aeeb5a0ea73f5eea08255a17a5d048c919550373",
+      "export_sha256": "b1383878b85118590ef697154a173f6af62d95c6f6bb84f597e1890b7a8c9060",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/texture_image.hpp",
+      "development_sha256": "6c5a8f591c770846e4fdf5050b7ff0681b7479cab3e37a99d20c60d7df29a494",
+      "export_sha256": "6c5a8f591c770846e4fdf5050b7ff0681b7479cab3e37a99d20c60d7df29a494",
+      "packaging_changes": []
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/textured_shapes_gpu.hpp",
+      "development_sha256": "c170e2aed94365aa079937cc2f272011d4654b7b40c58d850a5ea7aa337d2b62",
+      "export_sha256": "25a4ac14ded89e55eba65ce8f83cc6c14fa01c2efe7dcb44a7af904b522d00d6",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/native_graphics/transform_limits.hpp",
+      "development_sha256": "0c7c4306a688fd28223102cb72e2b769ed17dcfb69f63c1039070596c202c4b2",
+      "export_sha256": "2457bbae09c020648679456b90c790b71b1f374aa85119ee2981c63618461cbd",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/app-keyboard-controls-test.cpp",
+      "development_sha256": "fffcb0c1e3ca992695b7b9a3f241e8614342031d6b1b920c667095f7d937fe4d",
+      "export_sha256": "bf7e893eedd70f6f6a2932952afbcde761d073d7a2dd52e1f0fdf2e3c8a14879",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/appearance-layout-test.cpp",
+      "development_sha256": "f97e35a3170482b25d256d929af765721d8f2adba6915b4547942e1f17120d5d",
+      "export_sha256": "7bca7de75e43d2149bb6a25cf37f1daa34b77178da0bf32ed618689103c8872d",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/artwork-quality-test.cpp",
+      "development_sha256": "b0cb3791663c0cc60b377a9955bad25956ff217cae59f729b2849a750e0b27e4",
+      "export_sha256": "f33f5fa3a5ff3a16ad289dcf0997109bbcab7a62a00642c4d81386bff89df3d9",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/audio-output-test.cpp",
+      "development_sha256": "02e75ad6041e1bc5e5d1bda405f8cb224f567325306933916f1b0fc20d6672cb",
+      "export_sha256": "08a428274a45fcc133a993e055f49c140cadad8176c787df9ed2f3280d403d35",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/backend.cpp",
+      "development_sha256": "d42e7cc04ecee8b2894af57b630c1d8a5fcb0a1dab4cff2000549244c2f5e944",
+      "export_sha256": "2438cd375d89634ddb8dfe163fdea4f226fc5a5416482d81e5b7edfc3216113a",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/bridge-timing-test.cpp",
+      "development_sha256": "831ee6aef6bce08916cc811bcb151888e473802442089a5cba8f0575fd8ec04d",
+      "export_sha256": "73ff824d7bb5b26b7f324859d4c6c8609dbbed3c136c035da66fff2ee215e326",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/browser-test.cpp",
+      "development_sha256": "b9ca7571764195ea975a286c128af8ac93b4563e30268546093e31a6252618ae",
+      "export_sha256": "526dc5376cd3ca098ad5efd41f4a983c1eb58023654dc2830ae42b64028ed0c0",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/controls-routing-test.cpp",
+      "development_sha256": "43e115feb59d7bf1b77b3d2dd1b387650305c4c2f81f9131534723076c0ee7d0",
+      "export_sha256": "adf9984af5b149903f518253a4757f9cc5433748e5479aab04fe7a5d1e89fd52",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/cube-orbit-test.cpp",
+      "development_sha256": "8210727b9166e961ee56c349bbefad9eb50f41f7d539728be1e9e21aec51bf50",
+      "export_sha256": "ce175608add5ac425e2418854a43dd3cb12660e7dbf0b01802ad5cbcebff0ba7",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/driver-preload-test.cpp",
+      "development_sha256": "15061facf071cc0bf36f22fde1aca48bb0cd148d09df3f4b140e69585a550603",
+      "export_sha256": "b397425b9e31e75b958ab678220a5493f48d268dd62ab6b5f97494685a433bfc",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/driver-preload-under-test.hpp",
+      "development_sha256": "b93e99f28e93dc09c64a53a5e2aa69b0a9f255b4d4716af8e235db20a2c2c86c",
+      "export_sha256": "70ccf4e1cb87be395bcb535a2534e2178badef0afc6d85ad022dc03bc98846bb",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/file-io-cache-test.cpp",
+      "development_sha256": "250ea4e52cf2288f8902fef92f28e69ddb3a6e3e7d12f614e0994c3fe480d305",
+      "export_sha256": "316fad98bf0337c1512a9a753562238ee2ead1379c2f96964607062fed233a8a",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/file-io-test.cpp",
+      "development_sha256": "340c11a23537075ac4318658b289f66e7cec09a38d6e6f5d6f7041b3d046f90f",
+      "export_sha256": "37c0276e326cf899833f19d5c1546034f35606c45c44cc331fa58edfff5aa2a0",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/hd-copy-test.cpp",
+      "development_sha256": "468e55b93081f9e9ea65fd6fdbd956cae6072e4bbd95765dd2773876fe14a0c2",
+      "export_sha256": "b78135f397289cab70807589e5a855921dc3aa72c19ebddea103c2a3851a5023",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/hud-label-test.cpp",
+      "development_sha256": "abb7678c0e9448d0096d0ab63bcc2c6b8b8946142262f9bbf2ed0053c37c438a",
+      "export_sha256": "cdcabf3d42ceb15bc235598cefac6bbd65776a6378776b10462fdadeebb27428",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/keyboard-speed-test.cpp",
+      "development_sha256": "533de56642509324c5632a559fe93aaef6f93fb5b74b758818e3ae1752702e71",
+      "export_sha256": "74e6011332c47909b1e17fdfc372dcd86b8ecb55097809d58bf246e2e2ae5b59",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/music-folders-test.cpp",
+      "development_sha256": "9ca3e3ab217d0711cef0a571336458010f571d93d093ca474ce9e10c7a191405",
+      "export_sha256": "c7fa4412e7fad34705dfc7d14e33e04c36bba8728ed58a96f3f500a2d9443e14",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/music-menu-under-test.hpp",
+      "development_sha256": "76c5ba3526841fc24c8c6c7aafc68e85c3b2e3c2a26b465942ca82d326f98d87",
+      "export_sha256": "667f6172a6fef6a83ea2c2b63011f770a8a2fee0a00d9006330e1f69deee2a84",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/music-navigation-test.cpp",
+      "development_sha256": "23b3104794ef2fd2b60afaf7fa060681e3691a6874c04e7e33a2e649e11fa644",
+      "export_sha256": "af873c49053e3005fb239a67738ed1a3eeb42fc79d8b887274d7da4e40fb594e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/music-search-input-test.cpp",
+      "development_sha256": "e3b3b51839cb941cd89d459f8ed93ad4c3829826dd6f78b8be92c7f3c7955164",
+      "export_sha256": "742e86911e171f1e906d01f55508c930de6ba02b847ce12d680fbc55ab6a6074",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/native-timing-test.cpp",
+      "development_sha256": "2d71fda95c561b468197e464f758c68515a57430b461f14ca589b68c6c070899",
+      "export_sha256": "2c050b9de2dfae92cd1e0f5d537c23acfe9e95da070594cdf8372535367906a4",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/parser-file-test.cpp",
+      "development_sha256": "a08ce293b49121f2a836fc1cb15b3aa876dfa520f7dc95900391682bc4783b11",
+      "export_sha256": "67cbdf9c9df0d6333c28332a7f3468abe7f0068d0a68f912440141c974436cf8",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/player_backend_impl.hpp",
+      "development_sha256": "5dfdeaab13a3295282328472e9116541d317aba50d3538ccd52dfb5c95d477f6",
+      "export_sha256": "9ffdc68166fd7eeefdd1687dda72e0b8da0130de34fe43f77588c7d5bad07d5c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/player_common_gpu.hpp",
+      "development_sha256": "9bee91cdd0f0c43bd68a118213d4157fa6f9551bf63631ddb83a301c828885fb",
+      "export_sha256": "aefa9d26205aa745e07396626735eadd0c676253256a729b9810d211fa445191",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/player_feedback_shader.h",
+      "development_sha256": "f3a244100876d063458c7b37e7d708b5d6a57d36427670fcbde23f80c6ff1fd3",
+      "export_sha256": "30cbf44d789727465a625868ae9dee32cb8f7f8fbb89003a953c2c0230fa5d72",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/player_hd.hpp",
+      "development_sha256": "648a3a63070836ad9e146c4eb58343312126ff6992b9d6032f7111031766795a",
+      "export_sha256": "fe138853aa285cb19dba278038cef876d970debd30bc3a53c1117f42b79da250",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/player_native_timing.hpp",
+      "development_sha256": "5b782a9a05dcb56b01927ea2b4e9a5960ce7e94fd4315be25e89bbd6f0f0f8a1",
+      "export_sha256": "fd708998c068d817d187f435af14751ca06f446d48262b0d87b8bcbd501e0f3f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/player_prepare.hpp",
+      "development_sha256": "2fd8a06135e7282a19aeec1665e9de45838d50d704dbf360ba6a447f0a5af058",
+      "export_sha256": "d3d8095711c6ed51447ca50f637b03aac2572682b915d136a4e637fa37534de8",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/player_readback.hpp",
+      "development_sha256": "949450e73edc9b94d8eaa7f6fe469913441bf1d776db2598cab70b65c09786fc",
+      "export_sha256": "7bbdd528ecca7e0b6834ad069d645d8eb255688b4e72bc231de84f4bb681e222",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/player_shapes.hpp",
+      "development_sha256": "dd1a44a8cf47b5aa4a0941e9f3fb5a84c123a45c62554f65ad8b236541e4772e",
+      "export_sha256": "4a4b87e979adc4d357e3ed1a25210f4c3b0c54b8609c84d938868f44a179c5a8",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/player_spatial_warp.hpp",
+      "development_sha256": "d6dc76a589b112f7291bca89e4d72c4c4eee65d2b0f13bdd8a32d80769ec2609",
+      "export_sha256": "49d2ed0ec026523c2375e442007ffc1e67ce671a65f3d4ddd57659572e8dc57a",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/player_triangle_batch.hpp",
+      "development_sha256": "b653c736ea83f5b5211f507ed8ca558bc2e8a60994ef9cc271cc93c3e0e2c2c2",
+      "export_sha256": "afa01efac6d3af0c2bce5e6915466055a8cc81c2cfd98a6eabf1bf93da33a41d",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/player_uniforms.hpp",
+      "development_sha256": "56430d98c1af64e20e0fe3451889049111620ede5ac6694df4dc99dc7f67fd85",
+      "export_sha256": "9e4c92b2e1d3fad4174791800f77a94cbc57d9a15c4c66c53b2bf7e19d85de67",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/player_wave_check.hpp",
+      "development_sha256": "8dd35dd652c7ab2a07977f7efa65e0b9f170244ba0fd789fc93af15b4268de7d",
+      "export_sha256": "adaa7173ac5de3f6c7f5c87f8cda7699ee6af8cc3a2f22a75ec2d5bfdc86a5e7",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/player_wave_pair.hpp",
+      "development_sha256": "fe96edede29fe8d558aa5f9294dba16333e66672447750f8ef7e5ef88f104cc4",
+      "export_sha256": "77cb0799371abec14de5f574208320323b3fc66bf24fb737387a23bfb0104ae0",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/prepare-worker-test.cpp",
+      "development_sha256": "31b1c85335baa213c5e3687b12e7d87400a97ec6d154c9ec23c36cd6de4a8128",
+      "export_sha256": "e53b5d982d6448d18e4d4c85ec403e8ba2384f95b227e8e039734d2c61303aac",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/preset-cycle-test.cpp",
+      "development_sha256": "6432edddcbbb1bc041bb51df3898e971e6dd523f77c1050db7a97da18f5c7369",
+      "export_sha256": "d191ad53a71dd632f3b093cfcf68b8572223433c4eb45e240a3c9c1d081febf5",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/preset-cycle-timer-test.cpp",
+      "development_sha256": "b28c393c59ced272f502265ccf63921f4eb54e1d701e6101c387d7af8cb62e36",
+      "export_sha256": "7edbd4dfd1d6ec115a3e6a24f01a922f8fdd27381176ece74a8bafea8393cea1",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/projectm_parser_file_io.cpp",
+      "development_sha256": "633fe775460af4ca1c20573b83b952c96ef641fd102c7237b1ff2d93369c2acb",
+      "export_sha256": "84317f2e26249ea587fe6595a88dcbdaab391571e6ab3c372dbc36f493260ab5",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/readback-test.cpp",
+      "development_sha256": "4399d353db956578691ffb4f2b8a3d65f3a7a1a2e5ba304faf5838f1ce41762b",
+      "export_sha256": "e0d3369ffa7be44f32224039d024fd0490272b1c4f758c628af6d7e3efed5cec",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/stream-controls-test.cpp",
+      "development_sha256": "cb07ddd5c7d177e1df6910e5b6fdafc3ae85f502ebe41074926ddd2e55cd1eb3",
+      "export_sha256": "a5719fd2e668be01d1fb99d2f55bc03b8e7a71e30f8eb74aa41707535042e06d",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/stream-lyrics-test.cpp",
+      "development_sha256": "48c7087b6811ddbd70c78c9aa834d36dee7d4e9e6fda49f14ba3d4ff700529c7",
+      "export_sha256": "5d0b7f7f330d332477d9c088968a4a61df0e097e0f9464e22d64ab7d91c4e126",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/stream-metadata-test.cpp",
+      "development_sha256": "73fb2c5a220fe2d07c09203fa0fc763a30f901b7d7f688e09e05e30ebd72e433",
+      "export_sha256": "967629014d4735dbeb7485842b17a599235227e4e4d99f411c0639144a90da0f",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/stream-mode-test.cpp",
+      "development_sha256": "14b6b4994f0188c6ca46020d720bbbc51e4891152e117515e7374de3c6bf80e6",
+      "export_sha256": "07a977d91361e6290c0806a6a7150be13fc2a2e70dca313214a8d42cdf810e82",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/stream-playback-test.cpp",
+      "development_sha256": "943a9902d8a41d04dd96e3c9c35b74fb345d20bf4264c56e87404f9b44c184a0",
+      "export_sha256": "65960d38ea8947c709b9ddf68468bd2394b6eac5310bb746a7b2052fe243e8b2",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/stream-request-test.cpp",
+      "development_sha256": "f04da2ce88d14119c0b059b51827decae35a48c152b328a14ca85db74d229871",
+      "export_sha256": "3393b508d8dd4e85220766a993a4888672d8cd4deaac7480dde66487988ace8e",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/stream-source-label-test.cpp",
+      "development_sha256": "e8aec90e59db96cdd0e10a525b00db2579b688b6744f584e20e21fb04c35ed7c",
+      "export_sha256": "ea3adc8fdf747d6a2344e46105158bcf226dceabfa933438ea336d64c0628010",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/touchpad-routing-test.cpp",
+      "development_sha256": "002734890a04f6bbbea8b03961635731ac5eb1a4b01941cab1d67fff45ea0c39",
+      "export_sha256": "4a7c35e366739321443bffd52be7fd441a45a57b70c23a15b5a3756b4bc23693",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/transport-test.cpp",
+      "development_sha256": "054f30bd255058a6320635eaec7d424b5827b04e7e851986167a133ded547559",
+      "export_sha256": "0378d64a414081dd1a7514f884083881dfe082c2fccf688099396bfec00788b7",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/triangle-batch-test.cpp",
+      "development_sha256": "806d42dc61476e90496c4329417943cbee2719eb8a985ff7aef587d8fcb2a8db",
+      "export_sha256": "5dccae538ac1d007be89c93c1c866425adb414e3f65248b7d76e52642064da02",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/ui-gradient-test.cpp",
+      "development_sha256": "4b7fbdb8338c635b3f6dff8d363dccc8fc6bcd2affba8c4c8fed515d9cba3a12",
+      "export_sha256": "fd2794a1201ad429f5e42d8cdfa9877afc027f2d83bbad4f5276443e0329f829",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/ui-settings-test.cpp",
+      "development_sha256": "8fce232dce0e768c60765137e9a54549f67a5632499330ba15fbc8e6d0a3084f",
+      "export_sha256": "e64ab584a9cfab2bef29161934fd9764f77e469b143357b5f75a5600b7b81420",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/uniforms-original-under-test.hpp",
+      "development_sha256": "f5bc7eb2daae1743c312750de8133efaceb8c5261377cbabe0516f5f1ac94047",
+      "export_sha256": "b762ef22d0738701de552a37419c21b6ae3455bfb37ce8063eaaa6574b4675de",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/uniforms-test.cpp",
+      "development_sha256": "7c5c3065dafbdc7819e16ebc98f018d9ffa60f8b85d83fa467a8f91069333d6d",
+      "export_sha256": "38dc2c3160ee7671041e6fe80019c4587111466def34f64c029a7534508632bf",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/upload-test.cpp",
+      "development_sha256": "cb64eb7640df9295c9492e51ebf98acd768c4b7eb193f1e5d3f976c0b6769e7d",
+      "export_sha256": "fea8b9ec485141f294cb38cc089045b98a52143afc524948c973224bc3e904a0",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/visualizer-library-test.cpp",
+      "development_sha256": "c5803440354c8f222b2e8a9ad57c8e3150a43830384f59cff27ce2d0fefa6008",
+      "export_sha256": "04af3a9ce1ef5a7fa2682ad3b6fe2a2d931fcdbdde66c10acfea16a97135d91c",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/warp-amplitude-test.cpp",
+      "development_sha256": "8581c39414a4a7f20692ea341a52cfc34b90f48dd15d8d698c4985057c5aa368",
+      "export_sha256": "93c2d5cd9cb71b66edabf1f1b5fd3329851fdae233120fa1f0a8ad936753585d",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/wave-draw-original-under-test.hpp",
+      "development_sha256": "5c258831174580362abcd668bb1a8a8371cc7c1988a1c9741711a297b2789ec3",
+      "export_sha256": "414e9fcd07e0ca7847d6d3a473f88b735429ba7c914d2bf2c1303910b96c0366",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    },
+    {
+      "path": "tests/milkdrop_ps4/player_bridge/wave-pair-test.cpp",
+      "development_sha256": "a87689c9bc6af3bf65db65b4dc0f3f17f0f7523c565a9bebda99a455de8b52f2",
+      "export_sha256": "19d0ccdb7630fb23c29d742c69b0fee0369cd1595fd3ff499dcfdb4e07d31e00",
+      "packaging_changes": [
+        "normalize text line endings to LF"
+      ]
+    }
+  ],
+  "excluded": "SDK and tool binaries, libjbc, sample music, community presets/textures, private logs and console data"
+}

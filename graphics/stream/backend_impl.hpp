@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "backend.h"
+#include "../stream_end_policy.h"
 #include <orbis/Audiodec.h>
 #include <stb/stb_image.h>
 #include "avplayer_abi.h"
@@ -29,7 +30,7 @@
 using J=nlohmann::json;
 namespace {
 std::atomic<bool> outputReleased{true};
-std::mutex guard;StreamingModel model;std::thread worker;std::atomic<bool> quit(false),stopRequested(false),suspended(false);std::atomic<int> activeRequest(-1),backgroundRequest(-1),avEvent(0);
+std::mutex guard;StreamingModel model;std::thread worker;std::atomic<bool> quit(false),stopRequested(false),suspended(false);std::atomic<bool> avFailed(false);std::atomic<int> activeRequest(-1),backgroundRequest(-1),avEvent(0);
 unsigned playbackSerial=0;
 struct Command {unsigned serial=0;int type=0,arg=0;std::string query;StreamingTrack track;} command;
 FILE* logFile=nullptr;
@@ -120,14 +121,14 @@ int avLog(void*,const char* format,va_list args){
  if(!strstr(message,"http")&&!strstr(message,"token")&&!strstr(message,"Authorization"))printf("PSTM AV: %s\n",message);
  return result;
 }
-void event(void*,uint32_t e,int32_t code,void*){avEvent.store((int)e);logCode("AvPlayer event",e);logCode("AvPlayer event result",code);}
+void event(void*,uint32_t e,int32_t code,void*){avEvent.store((int)e);if(code<0)avFailed=true;logCode("AvPlayer event",e);logCode("AvPlayer event result",code);}
 class Audio {
- void* av=nullptr;int port=-1,user;bool ownsPort=true;std::string source;PcmStream pcm;HlsBridge bridge;StreamMp3Hls software;uint64_t start=0,lastData=0,lastSeek=0;int64_t pendingSeek=-1;bool hadData=false;bool audioInitialized=false;
+ void* av=nullptr;int port=-1,user;bool ownsPort=true;std::string source;PcmStream pcm;HlsBridge bridge;StreamMp3Hls software;uint64_t start=0,lastData=0,lastSeek=0;int64_t pendingSeek=-1;bool hadData=false;bool audioInitialized=false;unsigned serial=0;
 public:
  explicit Audio(int userId):user(userId){}
  ~Audio(){stop();}
- void stop(){pendingSeek=-1;software.stop();if(av){sceAvPlayerStop(av);sceAvPlayerClose(av);av=nullptr;}if(port>=0){sceAudioOutOutput(port,nullptr);if(ownsPort)sceAudioOutClose(port);port=-1;}outputReleased.store(true,std::memory_order_release);bridge.stop();pcm.reset();streamResetAudio();hadData=false;std::lock_guard<std::mutex> lock(guard);model.playing=false;model.paused=false;model.ended=false;model.seconds=0;}
- bool play(Http& http,const StreamingTrack& track,const std::string& url){stop();int ret=sceSysmoduleLoadModule(ORBIS_SYSMODULE_AV_PLAYER);logCode("Load AvPlayer",ret);if(streamingSharedPort()<0&&!audioInitialized){ret=sceAudioOutInit();logCode("Audio init",ret);audioInitialized=true;}logCode("Audio user",user);
+ void stop(){pendingSeek=-1;software.stop();if(av){sceAvPlayerStop(av);sceAvPlayerClose(av);av=nullptr;}if(port>=0){sceAudioOutOutput(port,nullptr);if(ownsPort)sceAudioOutClose(port);port=-1;}outputReleased.store(true,std::memory_order_release);bridge.stop();pcm.reset();streamResetAudio();hadData=false;std::lock_guard<std::mutex> lock(guard);model.playing=false;model.paused=false;model.ended=false;model.endedRevision=0;model.seconds=0;serial=0;}
+ bool play(Http& http,const StreamingTrack& track,const std::string& url,unsigned requestSerial){stop();serial=requestSerial;int ret=sceSysmoduleLoadModule(ORBIS_SYSMODULE_AV_PLAYER);logCode("Load AvPlayer",ret);if(streamingSharedPort()<0&&!audioInitialized){ret=sceAudioOutInit();logCode("Audio init",ret);audioInitialized=true;}logCode("Audio user",user);
   port=streamingSharedPort();ownsPort=port<0;if(ownsPort)port=sceAudioOutOpen(user,ORBIS_AUDIO_OUT_PORT_TYPE_MAIN,0,1024,48000,ORBIS_AUDIO_OUT_PARAM_FORMAT_S16_STEREO);logCode("Audio open user",port);
   // Retain the bounded SYSTEM route used by the existing native player.
   if(port<0&&user!=ORBIS_USER_SERVICE_USER_ID_SYSTEM){port=sceAudioOutOpen(ORBIS_USER_SERVICE_USER_ID_SYSTEM,ORBIS_AUDIO_OUT_PORT_TYPE_MAIN,0,1024,48000,ORBIS_AUDIO_OUT_PARAM_FORMAT_S16_STEREO);logCode("Audio open SYSTEM fallback",port);}
@@ -139,13 +140,13 @@ public:
   logCode("AvPlayer log callback",sceAvPlayerSetLogCallback(avLog,nullptr));
   AvInit init={};init.memory={nullptr,avAlloc,avFree,avTexture,avTextureFree};init.event={nullptr,event};init.debug=2;init.priority=160;init.videoBuffers=5;init.autoStart=true;init.language="eng";av=sceAvPlayerInit(&init);if(!av){status("AvPlayer init returned no handle");stop();return false;}
   AvPost post={};post.demuxVideoBufferSize=4*1024*1024;post.http=http.ctx;post.ssl=http.ssl;ret=sceAvPlayerPostInit(av,&post);logCode("AvPlayer PostInit",ret);if(ret<0){status(codeText("Media HTTP context",ret));stop();return false;}
-  if(!bridge.start(http,url,source)){stop();return false;}AvSource src={};src.uri.name=source.c_str();src.uri.length=source.size();src.type=8;ret=sceAvPlayerAddSourceEx(av,0,&src);logCode("AvPlayer AddSourceEx",ret);if(ret<0){status(codeText("Open HLS stream",ret));stop();return false;}start=lastData=sceKernelGetProcessTime();avEvent=0;
+  if(!bridge.start(http,url,source)){stop();return false;}avFailed=false;avEvent=0;AvSource src={};src.uri.name=source.c_str();src.uri.length=source.size();src.type=8;ret=sceAvPlayerAddSourceEx(av,0,&src);logCode("AvPlayer AddSourceEx",ret);if(ret<0){status(codeText("Open HLS stream",ret));stop();return false;}start=lastData=sceKernelGetProcessTime();
   std::lock_guard<std::mutex> lock(guard);model.current=track;model.extras.reset();++extrasRequested;model.seconds=0;model.pcmFrames=0;model.playing=true;model.paused=false;model.status="Buffering native HLS...";model.busy=false;return true;
  }
  void pause(){if(software.active()){std::lock_guard<std::mutex>l(guard);model.paused=!model.paused;return;}if(!av)return;bool paused;{std::lock_guard<std::mutex> lock(guard);paused=model.paused;}int ret=paused?sceAvPlayerResume(av):sceAvPlayerPause(av);if(ret<0){status(codeText("Pause/resume",ret));return;}std::lock_guard<std::mutex> lock(guard);model.paused=!paused;model.status=paused?"Playing (native audio)":"Paused";lastData=sceKernelGetProcessTime();}
  void seek(int delta){if(software.active()){std::string error;if(!software.seek(software.seconds()+delta,error))status(error);pcm.reset();return;}if(!av)return;int64_t base=pendingSeek>=0?pendingSeek:(int64_t)sceAvPlayerCurrentTime(av);pendingSeek=std::max<int64_t>(0,base+(int64_t)delta*1000);lastSeek=sceKernelGetProcessTime();std::lock_guard<std::mutex>l(guard);if(model.current.duration>0)pendingSeek=std::min<int64_t>(pendingSeek,(int64_t)(model.current.duration*1000));model.seconds=pendingSeek/1000.;}
 
- void tick(){if(software.active()){{std::lock_guard<std::mutex>l(guard);if(model.paused)return;}short samples[2048];std::string error;unsigned count=software.read(samples,1024,error),produced=0;if(!count){double seconds=software.seconds();stop();std::lock_guard<std::mutex>l(guard);model.seconds=seconds;model.ended=error.empty();model.status=error.empty()?"Finished":error;return;}
+ void tick(){if(software.active()){{std::lock_guard<std::mutex>l(guard);if(model.paused)return;}short samples[2048];std::string error;unsigned count=software.read(samples,1024,error),produced=0;if(!count){double seconds=software.seconds();unsigned completed=serial;stop();std::lock_guard<std::mutex>l(guard);if(streamFinishRequest(model.playbackRevision,completed)){model.seconds=seconds;model.ended=error.empty();model.endedRevision=model.ended?completed:0;model.status=error.empty()?"Finished":error;logCode("SoundCloud completed revision",completed);}return;}
   auto sink=[](void*object,const short*input)->bool{auto self=(Audio*)object;short processed[2048];streamProcessAudio(input,processed);int result=sceAudioOutOutput(self->port,processed);if(result<0)logCode("SoundCloud PCM output",result);return result>=0;};if(!pcm.feed(samples,count,software.channels(),software.rate(),sink,this,produced)){status("SoundCloud PCM output failed");stop();return;}if(!hadData){logCode("SoundCloud decoded PCM frames",produced);hadData=true;}std::lock_guard<std::mutex>l(guard);model.seconds=software.seconds();model.pcmFrames+=produced;return;}
  if(!av)return;if(pendingSeek>=0&&sceKernelGetProcessTime()-lastSeek>=300000){int ret=sceAvPlayerJumpToTime(av,(uint64_t)pendingSeek);logCode("Coalesced seek",ret);if(ret>=0){pendingSeek=-1;pcm.reset();lastData=sceKernelGetProcessTime();}else lastSeek=sceKernelGetProcessTime();}{std::lock_guard<std::mutex> lock(guard);if(model.paused)return;}AvFrame frame={};if(sceAvPlayerGetAudioData(av,&frame)){
    auto& a=frame.details.audio;if(!frame.data||(a.channels!=1&&a.channels!=2)||a.rate<8000||a.rate>96000||!a.size||a.size>1024*1024||a.size%(2*a.channels)){status("Unsupported native PCM frame layout");stop();return;}
@@ -153,20 +154,20 @@ public:
    auto sink=[](void* object,const short* samples)->bool{auto self=(Audio*)object;alignas(16) short processed[2048];streamProcessAudio(samples,processed);int ret=sceAudioOutOutput(self->port,processed);if(ret<0)logCode("PCM output",ret);return ret>=0;};
    if(!pcm.feed(input,frames,a.channels,a.rate,sink,this,produced)){status("Native PCM output failed; see native.log");stop();return;}
    hadData=true;lastData=sceKernelGetProcessTime();std::lock_guard<std::mutex> lock(guard);model.pcmFrames+=produced;model.seconds=pendingSeek>=0?pendingSeek/1000.:(double)sceAvPlayerCurrentTime(av)/1000;model.status="Playing (native PCM decoded)";
-  }else{double finish=0;{std::lock_guard<std::mutex> l(guard);if(hadData&&!sceAvPlayerIsActive(av)&&(avEvent.load()==1||(model.current.duration>0&&model.seconds+3>=model.current.duration)))finish=model.current.duration>0?model.current.duration:model.seconds;}if(finish>0){stop();std::lock_guard<std::mutex> l(guard);model.ended=true;model.seconds=finish;model.status="Finished";return;}auto now=sceKernelGetProcessTime();if((!hadData&&now-start>25000000)||(hadData&&now-lastData>12000000)){status(hadData?"Stream ended or stalled; select a track to retry":"No PCM from native HLS decoder (25s). Check native.log");logCode("No PCM timeout / last event",avEvent.load());stop();}}
+  }else{auto now=sceKernelGetProcessTime();bool ended=false;double finish=0;{std::lock_guard<std::mutex> l(guard);ended=streamNativeFinished(hadData,model.paused,sceAvPlayerIsActive(av),avFailed.load(),pendingSeek,now-lastData);if(ended)finish=std::max(model.seconds,(double)sceAvPlayerCurrentTime(av)/1000.);}if(ended){unsigned completed=serial;stop();std::lock_guard<std::mutex> l(guard);if(streamFinishRequest(model.playbackRevision,completed)){model.ended=true;model.endedRevision=completed;model.seconds=finish;model.status="Finished";logCode("Native completed revision",completed);}return;}if((!hadData&&now-start>25000000)||(hadData&&now-lastData>12000000)){status(hadData?"Stream ended or stalled; select a track to retry":"No PCM from native HLS decoder (25s). Check native.log");logCode("No PCM timeout / last event",avEvent.load());stop();}}
  }
 };
 void run(int user){uint32_t sdk=0;auto sdkQuery=reinterpret_cast<int(*)(uint32_t*)>(&sceKernelGetCompiledSdkVersion);logCode("Compiled SDK query",sdkQuery(&sdk));logCode("Compiled SDK",sdk);Http http;if(!http.init()){std::lock_guard<std::mutex> lock(guard);model.busy=false;return;}{std::lock_guard<std::mutex> lock(guard);model.network=true;model.status="Ready. Square searches; Triangle edits the query.";}Audio audio(user);
  while(!quit){Command c;if(stopRequested.exchange(false)){audio.stop();{std::lock_guard<std::mutex> lock(guard);if(!command.type)model.busy=false;}}{std::lock_guard<std::mutex> lock(guard);c=command;command={};}
   if(c.type==1){scheduleStreamSearch(c.query,c.arg);}
 
-  else if(c.type==2||c.type==6){StreamingTrack track=c.track;bool valid=c.type==6&&!track.id.empty();{std::lock_guard<std::mutex> lock(guard);if(c.type==2&&c.arg>=0&&(unsigned)c.arg<model.tracks.size()){track=model.tracks[c.arg];valid=true;}}if(valid){audio.stop();if(!track.available)status("This result is restricted or preview-only");else{status("Resolving "+track.title+"...",true);std::string url,error;bool okay=track.source=="yt"?ytResolve(http,track,url,error):scResolve(http,track,url,error);bool current;{std::lock_guard<std::mutex> l(guard);current=c.serial==playbackSerial;}if(current){if(okay&&!quit&&!suspended){audio.play(http,track,url);{std::lock_guard<std::mutex> l(guard);current=c.serial==playbackSerial;}if(!current)audio.stop();}else status(error.empty()?"Playback cancelled":error);}}}else status("Select a search result first");}
+  else if(c.type==2||c.type==6){StreamingTrack track=c.track;bool valid=c.type==6&&!track.id.empty();{std::lock_guard<std::mutex> lock(guard);if(c.type==2&&c.arg>=0&&(unsigned)c.arg<model.tracks.size()){track=model.tracks[c.arg];valid=true;}}if(valid){audio.stop();if(!track.available)status("This result is restricted or preview-only");else{status("Resolving "+track.title+"...",true);std::string url,error;bool okay=track.source=="yt"?ytResolve(http,track,url,error):scResolve(http,track,url,error);bool current;{std::lock_guard<std::mutex> l(guard);current=c.serial==playbackSerial;}if(current){if(okay&&!quit&&!suspended){audio.play(http,track,url,c.serial);{std::lock_guard<std::mutex> l(guard);current=c.serial==playbackSerial;}if(!current)audio.stop();}else status(error.empty()?"Playback cancelled":error);}}}else status("Select a search result first");}
   else if(c.type==3)audio.pause();else if(c.type==4){audio.stop();status("Stopped");}else if(c.type==5)audio.seek(c.arg);
   audio.tick();sceKernelUsleep(1000);
  }
  audio.stop();
 }
-bool enqueue(int type,int arg=0,const std::string& query=""){std::lock_guard<std::mutex> lock(guard);if((command.type&&!(type==1&&command.type==1))||!model.network||(type==2&&model.busy))return false;suspended=false;command.type=type;if(type==2)command.serial=++playbackSerial;command.arg=arg;command.query=query;if(type==1)model.tracks.clear();if(type==1||type==2)model.busy=true;return true;}
+bool enqueue(int type,int arg=0,const std::string& query=""){std::lock_guard<std::mutex> lock(guard);if((command.type&&!(type==1&&command.type==1))||!model.network||(type==2&&model.busy))return false;suspended=false;command.type=type;if(type==2)command.serial=++playbackSerial;command.arg=arg;command.query=query;if(type==1)model.tracks.clear();if(type==1||type==2)model.busy=true;if(type==2){model.playbackRevision=command.serial;model.ended=false;model.endedRevision=0;}return true;}
 }
 bool streamBackendPreload(){
  static bool ready=false;if(ready)return true;
@@ -186,9 +187,9 @@ StreamingModel streamBackendSnapshot(){std::lock_guard<std::mutex> lock(guard);r
 bool streamBackendSearch(const std::string& query,int source){if(query.empty()||query.size()>120)return false;return enqueue(1,source,query);}
 bool streamBackendPlay(int index){return enqueue(2,index);}
 bool streamBackendPause(){return enqueue(3);}
-bool streamBackendStop(){{std::lock_guard<std::mutex> lock(guard);++playbackSerial;command={};}suspended=true;stopRequested=true;int request=activeRequest.load();if(request>=0)sceHttpAbortRequest(request);request=backgroundRequest.load();if(request>=0)sceHttpAbortRequest(request);return true;}
+bool streamBackendStop(){{std::lock_guard<std::mutex> lock(guard);model.playbackRevision=++playbackSerial;model.ended=false;model.endedRevision=0;command={};}suspended=true;stopRequested=true;int request=activeRequest.load();if(request>=0)sceHttpAbortRequest(request);request=backgroundRequest.load();if(request>=0)sceHttpAbortRequest(request);return true;}
 bool streamBackendSeek(int deltaSeconds){return enqueue(5,deltaSeconds);}
 
-bool streamBackendPlayTrack(const StreamingTrack &track){std::lock_guard<std::mutex> lock(guard);if(!model.network||track.id.empty())return false;suspended=false;command={};command.type=6;command.serial=++playbackSerial;command.track=track;model.busy=true;return true;}
+bool streamBackendPlayTrack(const StreamingTrack &track){std::lock_guard<std::mutex> lock(guard);if(!model.network||track.id.empty())return false;suspended=false;command={};command.type=6;command.serial=++playbackSerial;command.track=track;model.busy=true;model.playbackRevision=command.serial;model.ended=false;model.endedRevision=0;return true;}
 
 bool streamBackendOutputReleased(){return outputReleased.load(std::memory_order_acquire);}

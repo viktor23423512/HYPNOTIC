@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11 — changes since 1.08
+
+Fixed playback context, explicit queues, shuffle, normal collection wrapping, indefinite song looping, finite replay-once and sidebar/HUD navigation. Includes the local 1.09 and 1.10 fixes. See the [complete 1.11 release notes](docs/releases/v1.11.md).
+
 ## 1.08 — changes since 0.84
 
 Streaming playback, lyrics/artwork, independent themes/layouts, in-app keyboard and the latest UI corrections. See the [complete 1.08 release notes](docs/releases/v1.08.md).

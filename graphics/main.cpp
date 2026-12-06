@@ -88,7 +88,7 @@ static bool gpuStormReady=false,gpuStormAttempted=false;
 // Routine diagnostics go to the log without popups or artificial delays.
 static void reportStartup(const char *text)
 {
-    printf("HYPNOTIC 1.08 TEST %s\n",text);
+    printf("HYPNOTIC 1.11 TEST %s\n",text);
 }
 
 static void reportFailure(const char *text)
@@ -96,7 +96,7 @@ static void reportFailure(const char *text)
     OrbisNotificationRequest request={};
     request.type=NotificationRequest;
     request.targetId=-1;
-    snprintf(request.message,sizeof(request.message),"HYPNOTIC 1.08 TEST %s",text);
+    snprintf(request.message,sizeof(request.message),"HYPNOTIC 1.11 TEST %s",text);
     printf("%s\n",request.message);
     sceKernelSendNotificationRequest(0,&request,sizeof(request),0);
 }
@@ -735,7 +735,7 @@ int main()
         if(modeSwitching&&targetMode==1&&streamingUsbPortReleased()){if(!streamStarted){streamBackendStart(streamingUser);streamStarted=true;streamingUi.loadLibrary();}activeMode=1;modeSwitching=false;state.microphone=false;state.paused=true;state.menuOpen=state.visualizerMenuOpen=false;state.hud.reveal(uiNow);}
         StreamingModel streamModel=streamStarted?streamBackendSnapshot():StreamingModel{};
         if(modeSwitching&&targetMode==0&&streamBackendOutputReleased()&&!streamModel.playing&&!streamModel.busy){selectStreamingAudio(false);activeMode=0;modeSwitching=false;state.paused=legacyPaused;state.microphone=legacyMic;state.menuOpen=legacyMusic;state.visualizerMenuOpen=legacyVisualizers;state.hud.reveal(uiNow);}
-        if(activeMode==1&&!modeSwitching){if(streamingUi.manualLyrics&&uiNow>=streamingUi.lyricManualUntil)streamingUi.manualLyrics=false;state.paused=streamModel.paused||!streamModel.playing;state.microphone=false;std::string lyricKey=streamModel.current.source+":"+streamModel.current.id;if(lyricKey!=streamingUi.lyricTrack){streamingUi.lyricTrack=lyricKey;streamingUi.lastLyric=-1;streamingUi.lyricScroll=0;streamingUi.manualLyrics=false;}int activeLyric=streamingUi.activeLyric(streamModel);if(activeLyric>=0)streamingUi.lastLyric=activeLyric;if(streamModel.ended&&!streamingUi.handledEnd){streamingUi.handledEnd=true;streamingUi.step(1,true);}else if(!streamModel.ended)streamingUi.handledEnd=false;}
+        if(activeMode==1&&!modeSwitching){streamingUi.tracePlayback=true;if(streamingUi.manualLyrics&&uiNow>=streamingUi.lyricManualUntil)streamingUi.manualLyrics=false;state.paused=streamModel.paused||!streamModel.playing;state.microphone=false;std::string lyricKey=streamModel.current.source+":"+streamModel.current.id;if(lyricKey!=streamingUi.lyricTrack){streamingUi.lyricTrack=lyricKey;streamingUi.lastLyric=-1;streamingUi.lyricScroll=0;streamingUi.manualLyrics=false;}int activeLyric=streamingUi.activeLyric(streamModel);if(activeLyric>=0)streamingUi.lastLyric=activeLyric;streamingUi.handleEnd(streamModel,uiNow);}
 
         setAudioOutputSettings(visualizerLibrary.appearance.audio);
         if(preferencesLoaded&&visualizerLibrary.dirty&&uiNow>=visualizerLibrary.changed&&uiNow-visualizerLibrary.changed>=500000){

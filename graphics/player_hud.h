@@ -5,13 +5,21 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-struct PlayerHudData{const char *track,*visualizer;uint64_t position,total;bool shuffle;int repeat,selected;bool autoCycle=false;unsigned cycleSeconds=30;bool paused=true;int volume=100;bool muted=false;const char*artist=nullptr;bool artwork=false,songActions=false;};
+#include <string>
+struct PlayerHudData{const char *track,*visualizer;uint64_t position,total;bool shuffle;int repeat,selected;bool autoCycle=false;unsigned cycleSeconds=30;bool paused=true;int volume=100;bool muted=false;const char*artist=nullptr;bool artwork=false,songActions=false;const char*playbackSource=nullptr;};
 #include "hud_icons.h"
+inline std::string hudPlaybackInfo(const PlayerHudData&d){
+ std::string info=d.playbackSource?d.playbackSource:"";
+ if(d.selected==1){if(!info.empty())info+=" - ";info+=d.repeat==0?"Play list - wrap at end":d.repeat==1?"Loop current song":"Replay song once";}
+ return info;
+}
+
 template<class Scene>void drawDockPlayerHud(Scene*s,const PlayerHudData&d){
- const Color text{160,180,190},accent{0,200,230},dim{82,106,124};s->DrawRectangle(48,862,1824,170,Color{4,10,16});
+ const auto sourceInfo=hudPlaybackInfo(d);const Color text{160,180,190},accent{0,200,230},dim{82,106,124};s->DrawRectangle(48,862,1824,170,Color{4,10,16});
  int left=d.artwork?208:80;if(d.artwork&&!uiArtwork(s,80,884,104,104,0)){s->DrawRectangle(80,884,104,104,Color{18,35,44});uiBoxLabel(s,"HY",{80,884,104,104},24,accent,1);}
  uiBoxLabel(s,d.track,{left,883,d.artwork?352:490,43},27,text);if(d.artist)uiBoxLabel(s,d.artist,{left,931,d.artwork?352:490,32},20,text);else uiBoxLabel(s,d.visualizer,{left,931,450,32},20,text);
  if(d.artwork){if(d.songActions)s->DrawRectangle(580,908,56,48,Color{0,55,72});for(int i=0;i<3;++i)s->DrawRectangle(590+i*14,930,4,4,text);}
+ if(!sourceInfo.empty())uiBoxLabel(s,sourceInfo.c_str(),{680,874,1152,28},17,text,2);
  const int pos[]={720,1160,840,940,1040,1648,1776},kind[]={3,4,0,1,2,5,6};
  for(int i=0;i<7;++i){int x=pos[i];Color c=(i==0?!d.shuffle:i==1?!d.repeat:i==5?!d.autoCycle:false)?dim:accent;
   if(i==3&&currentUiSettings().modern()){if(d.selected==3)uiRounded(s,x-20,906,80,80,40,accent);uiRounded(s,x-17,909,74,74,37,text);uiRounded(s,x-14,912,68,68,34,Color{4,10,16});if(d.paused)hudModernPlay(s,x+2,931,accent,Color{4,10,16});else{s->DrawRectangle(x+7,931,7,30,accent);s->DrawRectangle(x+27,931,7,30,accent);}continue;}
@@ -27,8 +35,10 @@ template<class Scene>void drawDockPlayerHud(Scene*s,const PlayerHudData&d){
 }
 template<class Scene> void drawPlayerHud(Scene *s,const PlayerHudData &d){
  if(currentUiSettings().layout==1){drawDockPlayerHud(s,d);return;}
+ const auto sourceInfo=hudPlaybackInfo(d);
  if(currentUiSettings().modern()){
   const Color accent{0,200,230},muted{160,180,190},dark{0,20,26};s->DrawRectangle(88,800,1744,232,Color{4,10,16});uiLabel(s,d.track,128,824,27,muted,1000);uiLabel(s,d.visualizer,1792,828,23,muted,520,2);
+  if(!sourceInfo.empty())uiBoxLabel(s,sourceInfo.c_str(),{128,855,1664,18},14,muted);
   uint64_t position=d.position<d.total?d.position:d.total;s->DrawRectangle(128,877,1664,5,Color{20,35,44});int fill=d.total?(int)((double)position/d.total*1664):0;if(fill)s->DrawRectangle(128,877,fill,5,accent);
   char text[40];snprintf(text,sizeof(text),"%llu:%02llu",(unsigned long long)(position/60000),(unsigned long long)(position/1000%60));uiLabel(s,text,128,893,20);snprintf(text,sizeof(text),"%llu:%02llu",(unsigned long long)(d.total/60000),(unsigned long long)(d.total/1000%60));uiLabel(s,text,1792,893,20,muted,180,2);
   const int x[]={128,240,840,940,1040,1620,1740},kinds[]={3,4,0,1,2,5,6};
@@ -44,6 +54,7 @@ template<class Scene> void drawPlayerHud(Scene *s,const PlayerHudData &d){
  }
  s->DrawRectangle(48,820,1824,238,Color{4,10,16});drawStatusText(s,d.paused?"\x89":"\x88",840,80,1,Color{0,200,230});
  drawStatusText(s,d.track,840,112,52);char name[40];snprintf(name,sizeof(name),"%.38s",d.visualizer);drawStatusText(s,name,840,1856-uiTextWidth(name,38),38);
+ if(!sourceInfo.empty())uiBoxLabel(s,sourceInfo.c_str(),{112,862,1744,20},14,Color{160,180,190});
  uint64_t position=d.position<d.total?d.position:d.total;s->DrawRectangle(80,884,1760,10,Color{20,35,44});int fill=d.total?(int)((double)position/d.total*1760):0;if(fill)s->DrawRectangle(80,884,fill,10,Color{0,200,230});
  char time[32];snprintf(time,sizeof(time),"%02llu:%02llu",(unsigned long long)(position/60000),(unsigned long long)(position/1000%60));drawStatusText(s,time,906,80,16);
  snprintf(time,sizeof(time),"%02llu:%02llu",(unsigned long long)(d.total/60000),(unsigned long long)(d.total/1000%60));drawStatusText(s,time,906,1856-uiTextWidth(time,16),16);

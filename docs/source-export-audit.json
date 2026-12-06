@@ -1,22 +1,14 @@
 {
-  "snapshot": "0.84",
-  "receipt_source_files_checked": 142,
+  "snapshot": "1.11",
+  "runtime_source_files_checked": 247,
   "receipt_mismatches": [],
-  "runtime_changes": "none; export-only common include/build paths relocated",
-  "excluded": [
-    "libjbc source/patch/binary (missing license)",
-    "SDK/toolchain/module binaries",
-    "PKGs/ELFs/objects/static libraries",
-    "logs, credentials and local settings",
-    "sample music, recordings and community preset files"
-  ],
-  "build_status": "Source snapshot; clean-checkout build blocked by documented dependencies",
-  "license": "GPLv3 authorized by user; third-party exceptions retained",
-  "files": 257,
-  "content_bytes_excluding_manifests": 5778981,
+  "runtime_changes": "none; common includes/build paths relocated and line endings normalized for publication",
+  "excluded": "SDK and tool binaries, libjbc, sample music, community presets/textures, private logs and console data",
+  "build_status": "Source snapshot; clean-checkout build has the documented dependency limitations",
+  "files": 378,
   "manifest_excludes": [
     "docs/source-export-audit.json",
     "docs/source-files.json"
   ],
-  "publication_notes": "0.84 source and cumulative0.80-0.84changelog; README gallery preserved; font binaries and raster masks under OFL"
+  "ps4_test": "No independent PS4 validation claimed; user reported playback working"
 }

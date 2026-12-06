@@ -1,13 +1,223 @@
 [
   {
+    "path": ".github/FUNDING.yml",
+    "bytes": 14,
+    "sha256": "fc9b78a39f5ad28019f07d70e93ed8c78f26494213e2dfb0f50782886df616bb"
+  },
+  {
+    "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+    "bytes": 1030,
+    "sha256": "777bd3c7efb61e4c2f643b78783ed9f8e9c8fe924dc8814c68628ed5f201a912"
+  },
+  {
+    "path": ".github/ISSUE_TEMPLATE/config.yml",
+    "bytes": 27,
+    "sha256": "13064e7bea658e01e718b414fbb7b3b244f36411fe25ee2055c151f7b534547a"
+  },
+  {
+    "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+    "bytes": 396,
+    "sha256": "04aca104df139183f5b5c9e71cd840b050afd4e1548e2a27b0d2fd705c07d10a"
+  },
+  {
     "path": ".gitignore",
     "bytes": 482,
     "sha256": "a501b75af7b946926eb85f977cd12c013d6a57b4e9af2d7bdda20a14de2ce9bf"
   },
   {
+    "path": "assets/branding/hypnotic-branching-play-v2.png",
+    "bytes": 37425,
+    "sha256": "c834dc07a86441dc6a4273f37c07ae33cb3bfdd71daa3cc2ff81197e1c4a8937"
+  },
+  {
+    "path": "assets/branding/hypnotic-branching-play-v2.svg",
+    "bytes": 11006,
+    "sha256": "8896eb9ca6a104646c2151f5628620c96e7ea87bef20b7a07d60b105ef50c948"
+  },
+  {
+    "path": "assets/branding/hypnotic-branching-play.png",
+    "bytes": 34855,
+    "sha256": "531439402c9f3b16d42806f75cbabbc70ca1a3f55a247c3fba38878f5ab8e705"
+  },
+  {
+    "path": "assets/branding/hypnotic-branching-play.svg",
+    "bytes": 8730,
+    "sha256": "5fa0d930832df284a3407b1a39c50bf5d08041d4821fe8ec088c3764a71c98cf"
+  },
+  {
+    "path": "assets/branding/hypnotic-connected-play-extended.png",
+    "bytes": 21684,
+    "sha256": "e9c198961e302f3740b7993eaa73cbae06eca6d976678772c4a75b6944fd7b51"
+  },
+  {
+    "path": "assets/branding/hypnotic-connected-play-extended.svg",
+    "bytes": 2679,
+    "sha256": "ea3bb06fcb3fbd3f77733bffc2774467ffc02b7ef93ba2d2e6e9ecd228a24976"
+  },
+  {
+    "path": "assets/branding/hypnotic-connected-play.png",
+    "bytes": 21635,
+    "sha256": "2019d0987224dd4a954ec97bf4fe164620b984555e1a40b24e05d97441d4b0bb"
+  },
+  {
+    "path": "assets/branding/hypnotic-connected-play.svg",
+    "bytes": 2708,
+    "sha256": "fb4295c9a0c08f4051afaf31b609c01df532d562d022735b0034f4ebe5b83502"
+  },
+  {
+    "path": "assets/branding/hypnotic-cyan.png",
+    "bytes": 50466,
+    "sha256": "b6c22365521d3b3cf907b4c5f784fa2837f867221d95f54492e2bab2481f9049"
+  },
+  {
+    "path": "assets/branding/hypnotic-cyan.svg",
+    "bytes": 1379,
+    "sha256": "659e1e23b55b1feb1465440bb4f4ecb727943109f8a81c1e037357658f0c5f39"
+  },
+  {
+    "path": "assets/branding/hypnotic-edge-glow.png",
+    "bytes": 33506,
+    "sha256": "14263f8c636b5e209a6ea429916af0d1212a90d9b32302a97b0e05f878e3ba89"
+  },
+  {
     "path": "assets/branding/hypnotic-edge-glow.svg",
-    "bytes": 3397,
-    "sha256": "b534d50ddd1616f1279755c2d9644b2b5da9964e3853493d706f9e80ec0e04e3"
+    "bytes": 3422,
+    "sha256": "686b2ea3449feacb1e9b00a458ebe97edb02fd80265ba290fc5ac0157777f4ce"
+  },
+  {
+    "path": "assets/branding/hypnotic-flow-play.png",
+    "bytes": 22928,
+    "sha256": "56af8e7cde0095353756a7cc4e0c31ef521eda5550353bf36a0c9b45f2aea5e5"
+  },
+  {
+    "path": "assets/branding/hypnotic-flow-play.svg",
+    "bytes": 6210,
+    "sha256": "d23d75d0a81c90c12efb0e065cb3a7ffa98652feac9f67ad3f642097d18fe83e"
+  },
+  {
+    "path": "assets/branding/hypnotic-spiral-waveform.png",
+    "bytes": 50589,
+    "sha256": "40203db7ab38d7d4645e543e03438e3af333a6487e3b1eb3a7ab7637955a0de5"
+  },
+  {
+    "path": "assets/branding/hypnotic-spiral-waveform.svg",
+    "bytes": 11458,
+    "sha256": "129d16b1d21852642e3a9cf03a238d27b2a9c2126d9bf4f3bca21bd2fe18912f"
+  },
+  {
+    "path": "assets/branding/hypnotic-stream-purple.png",
+    "bytes": 63776,
+    "sha256": "dcf2ad516a2519cfcaa257bda623ddf3e5585ace2d9a01279ea63fd10200b3ec"
+  },
+  {
+    "path": "assets/branding/hypnotic-waveform-play.png",
+    "bytes": 34923,
+    "sha256": "25ad6cbe53807bb882db4075b55bed7fb86fab023b1a290d79919af9f2c01bc8"
+  },
+  {
+    "path": "assets/branding/hypnotic-waveform-play.svg",
+    "bytes": 5437,
+    "sha256": "b7b7488c03dcc8ac03db85725f12599339a923c8979d6ffff0d24bf770881452"
+  },
+  {
+    "path": "assets/branding/menu-amber.png",
+    "bytes": 48670,
+    "sha256": "ffa247656361d2b54990ddf17639cb836bba0a2639e3f10c4463797185213057"
+  },
+  {
+    "path": "assets/branding/menu-amber.svg",
+    "bytes": 1379,
+    "sha256": "d784d8be4f5f4b93b3a34702803e0858f1733c3599b4016e78af6a39ca496729"
+  },
+  {
+    "path": "assets/branding/menu-coral.png",
+    "bytes": 51712,
+    "sha256": "b846452f9f67a9802fb2cfcbe16cfded9eade2f8fadec5bda0744e1434ad25a9"
+  },
+  {
+    "path": "assets/branding/menu-coral.svg",
+    "bytes": 1379,
+    "sha256": "227fc79d9e52796d19367a806e858d8a9fedfc540d28bf001425d0b39cac8117"
+  },
+  {
+    "path": "assets/branding/menu-green.png",
+    "bytes": 48178,
+    "sha256": "80fec0ff599c639b75a0d55225154b0c64bdc55a248962f04fbc059684b7c737"
+  },
+  {
+    "path": "assets/branding/menu-green.svg",
+    "bytes": 1379,
+    "sha256": "46d73085bc10188decbfab73a86995fec36588914a157f8176a753b93686257d"
+  },
+  {
+    "path": "assets/branding/menu-icon-colours.json",
+    "bytes": 1167,
+    "sha256": "28a07e8b59dc2ce6b3c2553d326e4ba157fcb43271fa211e9e0e74fa833939b7"
+  },
+  {
+    "path": "assets/branding/menu-mint.png",
+    "bytes": 51317,
+    "sha256": "a8e3e88afdb086d2f28ef25dc68cec391d2e69cdfeb07c36b9b326fe3c74ef9a"
+  },
+  {
+    "path": "assets/branding/menu-mint.svg",
+    "bytes": 1379,
+    "sha256": "188bf1205dcf62697bf5ab1437154867b97d43656583bd7997c8f01005af98d8"
+  },
+  {
+    "path": "assets/branding/menu-monochrome.png",
+    "bytes": 54860,
+    "sha256": "63a6142a251f217db3d79842e9ba118e830c95f6c08056ae0e75dec938a1bdf7"
+  },
+  {
+    "path": "assets/branding/menu-monochrome.svg",
+    "bytes": 1379,
+    "sha256": "67860af865e3862cf8780c37d101b8cb274bf94ba6ceca827fd491d754475576"
+  },
+  {
+    "path": "assets/branding/menu-ocean.png",
+    "bytes": 50640,
+    "sha256": "7a585e46db0ca83d3e116385d3699bcd59056a391bb6a4adff65f6a9e81203b9"
+  },
+  {
+    "path": "assets/branding/menu-ocean.svg",
+    "bytes": 1379,
+    "sha256": "bda45a88598a73133dd32373c9080234d0b6857acb25e3addb8dcc987f4c0953"
+  },
+  {
+    "path": "assets/branding/menu-purple-stream.png",
+    "bytes": 63776,
+    "sha256": "dcf2ad516a2519cfcaa257bda623ddf3e5585ace2d9a01279ea63fd10200b3ec"
+  },
+  {
+    "path": "assets/branding/menu-purple.png",
+    "bytes": 54400,
+    "sha256": "b1ec4006c0721c365b66e7549f6e05d6c674339d8aadf69eddb30cc7dbd8beb0"
+  },
+  {
+    "path": "assets/branding/menu-purple.svg",
+    "bytes": 1379,
+    "sha256": "0c5b983131551127225169de4ab5b35cf671d9f934439690fe94f0ee6f1b2817"
+  },
+  {
+    "path": "assets/branding/menu-rose.png",
+    "bytes": 53028,
+    "sha256": "3fbfaa80671b555997f80b7f737bde566f4b6179ef762a17b2be41d02bb8b5cf"
+  },
+  {
+    "path": "assets/branding/menu-rose.svg",
+    "bytes": 1379,
+    "sha256": "dabcfab8e0cf316e8644b88d60c32a1551192c13e6af931fdd3b4969bf6a8986"
+  },
+  {
+    "path": "assets/branding/openorbis-original-icon0.png",
+    "bytes": 84225,
+    "sha256": "491053251b4b5f5f9bf37fcb6fb4238a1c354ef49a287ba3a2c4ddb5ca0ed138"
+  },
+  {
+    "path": "assets/branding/SELECTED_ICON.md",
+    "bytes": 667,
+    "sha256": "4e2656d2100e0818d2e1be2797117bd47e4b44d9caa736d0403a4640ccd1eb5b"
   },
   {
     "path": "assets/licenses/fonts/AtkinsonHyperlegible-OFL.txt",
@@ -55,6 +265,36 @@
     "sha256": "91323e798f8d0bb659068676dc7bce2c894b5e8cea477764f705caf4bb97e019"
   },
   {
+    "path": "assets/misc/streaming/CA_BUNDLE_SOURCE.json",
+    "bytes": 261,
+    "sha256": "4619bef9523ae0b6f6ffcaaa1cdf5caa50cfebdc52dbf1894a4822b7849bf630"
+  },
+  {
+    "path": "assets/misc/streaming/cacert.pem",
+    "bytes": 200116,
+    "sha256": "427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285"
+  },
+  {
+    "path": "assets/misc/streaming/MPL-2.0.txt",
+    "bytes": 16726,
+    "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+  },
+  {
+    "path": "assets/misc/streaming/nlohmann-LICENSE.txt",
+    "bytes": 1076,
+    "sha256": "86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14"
+  },
+  {
+    "path": "assets/misc/streaming/NOTICE.md",
+    "bytes": 1042,
+    "sha256": "fdd7e875d3f6e5c55517ec363eb68d4876babe4e782ecc1be7251f0c4dbc419d"
+  },
+  {
+    "path": "assets/misc/streaming/SOURCES.txt",
+    "bytes": 476,
+    "sha256": "91c9f6dabb8610d295dbff6916471a88a2cdcc6434df08f7536a2c013cf3481e"
+  },
+  {
     "path": "assets/misc/TEXTURE-CREDITS.txt",
     "bytes": 453,
     "sha256": "2fb0222193de3869897263dfc614996ab7b2f3346def368c2ed0bc7ee69de04a"
@@ -71,8 +311,8 @@
   },
   {
     "path": "CHANGELOG.md",
-    "bytes": 1895,
-    "sha256": "b70d31e2e7ffeb10c82b58b7855bc3305825774810c1279ab0da54fc1db2c7ce"
+    "bytes": 2389,
+    "sha256": "2b5571bd90126bf632a07901eb06a59efb44968c6f9f3371cb61049be059b03c"
   },
   {
     "path": "common/graphics.cpp",
@@ -106,13 +346,93 @@
   },
   {
     "path": "docs/BUILDING.md",
-    "bytes": 2822,
-    "sha256": "239acab364f0bc591ca0e5baae331304e0950bbef2fb07f5cdc9017d69f0e47d"
+    "bytes": 3449,
+    "sha256": "23fc0654269a53a1ea81770724ffa0393854d149636ea3ad7b76097de70defdd"
   },
   {
     "path": "docs/CONTROLS.md",
-    "bytes": 4497,
-    "sha256": "85bf5bc66e408f9e70e43678e98e9d2e4323133cac65f68f4ec03af297051b8f"
+    "bytes": 3182,
+    "sha256": "40d0df0b13c2c20f9764383301d18fa6a33df5cb50e4e122c899e66b0a829221"
+  },
+  {
+    "path": "docs/CREDITS.md",
+    "bytes": 2910,
+    "sha256": "af3ffef9199b0735a5059e0e2529e4d573a00cfe2e69f114caf1bf49b76fb5da"
+  },
+  {
+    "path": "docs/GETTING_STARTED.md",
+    "bytes": 3864,
+    "sha256": "e5207032b205738e89181d76494845e2421641520012aa553466f8d5bf2d0529"
+  },
+  {
+    "path": "docs/media/app-modern1-1.06.webp",
+    "bytes": 313168,
+    "sha256": "86285970dbbb3ff94e295ab1769004ed456ed6ae91956fb794e7a41fe767c3de"
+  },
+  {
+    "path": "docs/media/app-modern2-1.06.webp",
+    "bytes": 665104,
+    "sha256": "4dbc2ae0537d0e1e544478d9ccbee1ec4ecc7993a02eb475fd7292b3073c34d9"
+  },
+  {
+    "path": "docs/media/app-music.png",
+    "bytes": 18651,
+    "sha256": "e12f8345c75755a0fed4b06748dcd52cc2a9dfd2c1dc358e7d3048cbf85d90a9"
+  },
+  {
+    "path": "docs/media/app-retro-1.06.webp",
+    "bytes": 228000,
+    "sha256": "1c448d7b030262831526e9abe83b20f043a1d71d5555348ccae3e4824d1c893f"
+  },
+  {
+    "path": "docs/media/app-visualizers.png",
+    "bytes": 18325,
+    "sha256": "9fd0faa8bcc24b6315a6a0e6daf3d416046dba5d9b22451d55f7ab1b9f3e5044"
+  },
+  {
+    "path": "docs/media/cube-orbit.png",
+    "bytes": 18278,
+    "sha256": "06de25692ee7ac44241813f44f9861dcbff49112878413b06636b3c87d6c14ae"
+  },
+  {
+    "path": "docs/media/hypnotic-cyan.svg",
+    "bytes": 1379,
+    "sha256": "659e1e23b55b1feb1465440bb4f4ecb727943109f8a81c1e037357658f0c5f39"
+  },
+  {
+    "path": "docs/media/hypnotic.png",
+    "bytes": 33506,
+    "sha256": "14263f8c636b5e209a6ea429916af0d1212a90d9b32302a97b0e05f878e3ba89"
+  },
+  {
+    "path": "docs/media/lasershow.gif",
+    "bytes": 688098,
+    "sha256": "687ee326f34d762d026b6bad40e55e8ea06f7927e12fffd230eea38d10f57c32"
+  },
+  {
+    "path": "docs/media/machine-code.gif",
+    "bytes": 639911,
+    "sha256": "093b2d775413990a252304254027c7ef74f742cb07d875b8428bb9e6bcdf2df5"
+  },
+  {
+    "path": "docs/media/milkdrop-slideshow.gif",
+    "bytes": 784770,
+    "sha256": "0ca712b91f9610ba9601da3f07356118ce3bd95f0cb30bf53d0b47f299cb08c8"
+  },
+  {
+    "path": "docs/media/music-browser.png",
+    "bytes": 26116,
+    "sha256": "d3e8fa7855162f72413611590af11b323f41b7bcb73274eae4484b36d4ef910b"
+  },
+  {
+    "path": "docs/media/starz-in-milk.gif",
+    "bytes": 513665,
+    "sha256": "489b661655cb98b95898929d6d9aaabae02d598594c8e1fee9fa0a21cf15a25c"
+  },
+  {
+    "path": "docs/media/streaming-1.08.png",
+    "bytes": 1475755,
+    "sha256": "743e3962427635568b6ce83dbf7765d789f9c3d556f1a60b9b8e89793bce1d85"
   },
   {
     "path": "docs/preset-provenance.json",
@@ -120,14 +440,49 @@
     "sha256": "ecc22bfebbbd3e9f7127f779bde240c52e17044c5fe38943e0fd0b4b2711bd48"
   },
   {
+    "path": "docs/releases/v1.08-source-manifest.json",
+    "bytes": 45070,
+    "sha256": "e47a2b02c0ee340eb1b86d840bbb76f227281fabfb9f0d69123e1e6813a2457c"
+  },
+  {
+    "path": "docs/releases/v1.08.md",
+    "bytes": 2646,
+    "sha256": "010c663f6827cfaa0983ae9aae9a88639d3502575c4165bd804ad2857d564c9a"
+  },
+  {
+    "path": "docs/releases/v1.11-source-manifest.json",
+    "bytes": 84359,
+    "sha256": "806b6dded0704fd48c9d19f000ed363468509968a4dd17134b54dc79b606a635"
+  },
+  {
+    "path": "docs/releases/v1.11.md",
+    "bytes": 2804,
+    "sha256": "e2b764188a8293449070c878e16a865b92800a460db612dfd74cc757031dd96c"
+  },
+  {
+    "path": "docs/ROADMAP.md",
+    "bytes": 869,
+    "sha256": "a5c9d5fa324f15537bf6e5b5968d850e37f8ac6cc7cdf6078b03625ab1db5a4f"
+  },
+  {
+    "path": "graphics/app_keyboard.h",
+    "bytes": 1744,
+    "sha256": "e809770975ffa3b9a5f7b5e64c18ccf505c6ff481835851b0c8f692fa873d414"
+  },
+  {
     "path": "graphics/app_settings_model.h",
-    "bytes": 2370,
-    "sha256": "6dc996d46b9b2fa1e1f364a144d99f350fb33f0f302f827af62e8ef39a97ba37"
+    "bytes": 2932,
+    "sha256": "e426711fcc2458e048d6c2aaae5cf6c01c75ced91baa244f1a1f374daf0f8a86"
+  },
+  {
+    "path": "graphics/app_text_routing.hpp",
+    "bytes": 2463,
+    "sha256": "f064e40471bba567e4dfb8ea1afc67ca6ced6fbf287b156a64aa7686ea5b5d2b"
   },
   {
     "path": "graphics/audio.cpp",
-    "bytes": 17312,
-    "sha256": "882559cdf1449078549f2a65b78c0f0bbca574c9d8e73e283d81f423a96920a3"
+    "bytes": 18634,
+    "sha256": "b402d5060748d56c89216e84222224041e66082e41a856d12b57c17fd15745cb"
   },
   {
     "path": "graphics/audio.h",
@@ -176,8 +531,8 @@
   },
   {
     "path": "graphics/build.bat",
-    "bytes": 6791,
-    "sha256": "17cddc383c98628aea2b2ea1e758c3dcf81c7d658cba1ad1b945bf69f79910b5"
+    "bytes": 7024,
+    "sha256": "f4b1fe0af09f00e787aa15c27a4bc3a9b9b236cc9c67fd15b612c971875a464c"
   },
   {
     "path": "graphics/build_gpu_diagnostic.bat",
@@ -186,8 +541,13 @@
   },
   {
     "path": "graphics/builtin_settings.h",
-    "bytes": 2463,
-    "sha256": "d0cbae23f4ed4828396f471ac5226bcdd71dcc69187e04f826d3c61c9b7d0bba"
+    "bytes": 2800,
+    "sha256": "f98eac8b4c9184926695eeba956580e916e110d66cc0f25f3fffb9f238c35dd0"
+  },
+  {
+    "path": "graphics/builtin_settings_model.h",
+    "bytes": 468,
+    "sha256": "3c848af1bee756475e057b344f0e9112da9b0d4376280196016abeac2735f02e"
   },
   {
     "path": "graphics/cube_orbit.h",
@@ -201,8 +561,8 @@
   },
   {
     "path": "graphics/filesystem_access.cpp",
-    "bytes": 4088,
-    "sha256": "656c97db436d38dddc039eaa518cbd47fa3bfa92313319e65bb5de4a311be1ff"
+    "bytes": 4382,
+    "sha256": "a13f07f4eed19ff31dbf044f5c3dc9c3d6467013d06ccaa9accd0c1ebbf8d7d7"
   },
   {
     "path": "graphics/filesystem_access.h",
@@ -296,13 +656,13 @@
   },
   {
     "path": "graphics/gpu_scene.cpp",
-    "bytes": 16224,
-    "sha256": "494a5d58d3fae6c6d01d78ce9a2719c8d5e45516098d341fe655fe9b7d68d4fa"
+    "bytes": 18400,
+    "sha256": "43d1756fec2a32a04a8fc857d05cdc59188fe262ed780b335f24336b0fd8eb40"
   },
   {
     "path": "graphics/gpu_scene.h",
-    "bytes": 1576,
-    "sha256": "3483feb66bd1c7c2b795ace2e50b106945e048757912eb8c68c04e74f18dc363"
+    "bytes": 2084,
+    "sha256": "4775f24b8bfc0ca74d8b2964062f17bb89f3acfb0b99e6c712d0d06f15d5c90e"
   },
   {
     "path": "graphics/gpu_storm.h",
@@ -320,19 +680,39 @@
     "sha256": "4363b31407047686087a1aabfe6922b4bb061818827a5c18f2652ea5ef91eb00"
   },
   {
+    "path": "graphics/home_icon.cpp",
+    "bytes": 7014,
+    "sha256": "308e9b7c4cbb6f38e59faf8c7d6edeee1484d580a5cb7de4268c5e7786e671e8"
+  },
+  {
+    "path": "graphics/home_icon.h",
+    "bytes": 976,
+    "sha256": "4b824c12e1fa4313e079a3657d17a9df7180962bbb02bb8585d9a439dec4e829"
+  },
+  {
+    "path": "graphics/home_icon_menu.h",
+    "bytes": 1345,
+    "sha256": "600ba0f8c469c7e8bbc58b7b9699f220cad4bef20284cabf4cdac397d0146e10"
+  },
+  {
     "path": "graphics/hud_icons.h",
-    "bytes": 4021,
-    "sha256": "cdbdd1d0ef6d051dbef2d7cc54a759226c61f69beb41edf7aea7e7c456b36853"
+    "bytes": 4869,
+    "sha256": "d57700b657a2e74b0e066770797af9cb165f07eea24ce67b5f98311ca621a858"
   },
   {
     "path": "graphics/hypnotic-link.x",
-    "bytes": 2156,
-    "sha256": "764887d04f0d648e3e708bf7344b46ddf2c03a65b3c85b3c7f8dce5601f0e8ac"
+    "bytes": 2250,
+    "sha256": "3d392552215ed2edf9243be656ad4b88e9fca27aef9398b0d12ac2836d7d7e4f"
+  },
+  {
+    "path": "graphics/keyboard_diagnostic.h",
+    "bytes": 1648,
+    "sha256": "f617b7a6d64607c7b9aee06d882e7fabcb799eb6708ccf15c3129a1f3ebd4c7e"
   },
   {
     "path": "graphics/main.cpp",
-    "bytes": 52389,
-    "sha256": "f581fdf6df3fc46e218ebd9190e3df59978f04a1b6dc60f1093f02713830e473"
+    "bytes": 63083,
+    "sha256": "ea4c57ac542bd407a912d2b14250d9e8bcb23fd8fc21249313b9a0deb1639dd8"
   },
   {
     "path": "graphics/matrix_eq_model.h",
@@ -366,8 +746,8 @@
   },
   {
     "path": "graphics/milkdrop_asset_inventory.h",
-    "bytes": 10669,
-    "sha256": "909b9a85f78d26a81b78d194e77a2fb129f872722003cbc205e96b155adcf7cf"
+    "bytes": 11413,
+    "sha256": "b3ee746a66ee846243b3a9bc20b9167c1134f3825fcffebcb964c590106855bd"
   },
   {
     "path": "graphics/milkdrop_backend.cpp",
@@ -431,8 +811,8 @@
   },
   {
     "path": "graphics/modern_ui.h",
-    "bytes": 4701,
-    "sha256": "7ba9cad06f0a26eec9e32afa082b061d5f2cfcae673ef7eddfdd57dd53075279"
+    "bytes": 8395,
+    "sha256": "ddff2c4868c80c814e596f63a53841267d8b8c696994820da3d237313077d379"
   },
   {
     "path": "graphics/music_folder_browser.h",
@@ -441,8 +821,8 @@
   },
   {
     "path": "graphics/music_menu.h",
-    "bytes": 4846,
-    "sha256": "e957320cf5a9277f041a76cfc48bbc49475b69fc6430dffa65a631fe1d5ebe83"
+    "bytes": 4808,
+    "sha256": "02659360f184a2aa9064bcb2b32e4400c89489620a706a8aa2b993610861b225"
   },
   {
     "path": "graphics/music_navigation.h",
@@ -451,8 +831,28 @@
   },
   {
     "path": "graphics/music_search_input.h",
-    "bytes": 925,
-    "sha256": "8b225a6600a60d78c14c39f7ad163b84c22509d6f442caaf3c688fdacfe933fa"
+    "bytes": 2621,
+    "sha256": "62293f8386fd455a95b653745ff94b110bf9cb4df7ccab03989662e28616b085"
+  },
+  {
+    "path": "graphics/native_text_codec.h",
+    "bytes": 1553,
+    "sha256": "fafc1ce90309e998d9c93fe4b58d4798c83e61b24bfc45ba2846e6d6da5b15f3"
+  },
+  {
+    "path": "graphics/native_text_entry.cpp",
+    "bytes": 3814,
+    "sha256": "eacab817de5e0a4185dc52e2f41ae8ca4c0b964e235e8725ef2fdce0c214187e"
+  },
+  {
+    "path": "graphics/native_text_entry.h",
+    "bytes": 492,
+    "sha256": "4175cb076329eb719ddbc8e98f3887c165f0f5b2eeb37963c849ba9a1afdfe59"
+  },
+  {
+    "path": "graphics/native_text_routing.hpp",
+    "bytes": 2086,
+    "sha256": "b4db72047e7385967cb829296308f22504ff48b73327db24ae5e795df4a2546e"
   },
   {
     "path": "graphics/pause_fade.h",
@@ -476,8 +876,8 @@
   },
   {
     "path": "graphics/player_hud.h",
-    "bytes": 5279,
-    "sha256": "fda852337eee10e742763ee4b49461c3942f4d0a0c58707fc08297331667f9e0"
+    "bytes": 8884,
+    "sha256": "9234c35d1027c4b179f3ae8c2f6b148abdf9e9ec8294d2cf3baf1247b00dc226"
   },
   {
     "path": "graphics/preset_cycle.h",
@@ -490,19 +890,169 @@
     "sha256": "585c21aef21d25a12da423580896b4c85649b233207beda119329a9930ae6ad1"
   },
   {
+    "path": "graphics/repeat_once.h",
+    "bytes": 364,
+    "sha256": "eca5ac011f960619803c415dd1712a55622965c2e715d1b5d96f374edfc2a0af"
+  },
+  {
     "path": "graphics/settings_menu.h",
-    "bytes": 4679,
-    "sha256": "b66a962d0e144a4a7beddfc2e4410d875a9e57c7a048c6a5fec13ec7c89773d6"
+    "bytes": 5029,
+    "sha256": "047dbab07ebe43d2543ae654b4416171f7d53d2e489b19ede4c17602d1eabd6c"
+  },
+  {
+    "path": "graphics/shaders/fractal_filled.frag",
+    "bytes": 1812,
+    "sha256": "c170861bef1ae602d7bfa5a4e034b44ec5d0fbd83bd45a9d404472bfba655bde"
+  },
+  {
+    "path": "graphics/shaders/fractal_fullscreen.vert",
+    "bytes": 212,
+    "sha256": "5ee60b09349c29a3eaf702752e987ace0f0bf06beecc1155d29e893a510dffeb"
+  },
+  {
+    "path": "graphics/shaders/nebula_preview.frag",
+    "bytes": 2812,
+    "sha256": "722d0b84466a1296517ce5e78b03fdddf6bdc083859901aa6653ff5596682425"
   },
   {
     "path": "graphics/status_text.h",
-    "bytes": 4316,
-    "sha256": "99046e49ea8ae096f4805ba261810136494625ed07e8e032c213af1ff7cde7e2"
+    "bytes": 5143,
+    "sha256": "64952e4deb79ac6d19a3cf38a4db913ba8fa533f7c4f2389033ba2a938a58a22"
   },
   {
     "path": "graphics/storm_model.h",
     "bytes": 6035,
     "sha256": "bbb73173e8528f4dcf9e90b126f32f3909da4c6bd21afb13f68a957d244cc497"
+  },
+  {
+    "path": "graphics/stream/aac_ts.h",
+    "bytes": 6075,
+    "sha256": "9880740ad723c13f362cb12fdc91c10977d6483ad75d04a333b13d54072b2737"
+  },
+  {
+    "path": "graphics/stream/artwork_fit.h",
+    "bytes": 2895,
+    "sha256": "543b657a595446cbde9f9189d92e6310fa1487a2ce5ac874069bbe589ddf03df"
+  },
+  {
+    "path": "graphics/stream/artwork_policy.h",
+    "bytes": 2583,
+    "sha256": "f87002a94d095936b2ee46f048f375136443a2f0afea9c17eb4a1f3712533a39"
+  },
+  {
+    "path": "graphics/stream/avplayer_abi.h",
+    "bytes": 2064,
+    "sha256": "4e9ca9434586efdff61fb8b6065db4313d8d615b394473d238fc6130729d805e"
+  },
+  {
+    "path": "graphics/stream/backend.h",
+    "bytes": 1209,
+    "sha256": "c6d3584e2f0ba10122391c837e556f4432d410b3dee5bc3333f31632c75b6cbe"
+  },
+  {
+    "path": "graphics/stream/backend_impl.hpp",
+    "bytes": 29766,
+    "sha256": "16cd3f47c190a185d05d21b26c7a1e9298c52bca116b9f05505dca06dec309db"
+  },
+  {
+    "path": "graphics/stream/hls_bridge.h",
+    "bytes": 6135,
+    "sha256": "75dd5f0ea39df5e51095b53e6aa3dd7fe17470c522e209b55f5f38ae04db511c"
+  },
+  {
+    "path": "graphics/stream/json.hpp",
+    "bytes": 919975,
+    "sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6"
+  },
+  {
+    "path": "graphics/stream/metadata.hpp",
+    "bytes": 5785,
+    "sha256": "a28865b44e4906f20190d197dc5d6059286c377c1c265f8ec114fdd18bbc9a79"
+  },
+  {
+    "path": "graphics/stream/mp3_hls.h",
+    "bytes": 3504,
+    "sha256": "1138352fc078ff90901df952426e8812070c52281133b359c80a9ddf4ac05287"
+  },
+  {
+    "path": "graphics/stream/NOTICE.md",
+    "bytes": 728,
+    "sha256": "613f453ff7546c31f1672565462fecd2362a3a4ff6d122b44a9bb6f4e2f2c4bf"
+  },
+  {
+    "path": "graphics/stream/pcm_stream.h",
+    "bytes": 912,
+    "sha256": "2afe7318e7df63fe9e13e4ca180f18cbf8356875425ae0a1d00917e45e011da4"
+  },
+  {
+    "path": "graphics/stream/search_metadata.h",
+    "bytes": 2663,
+    "sha256": "2057f38a0514d27482ddcc5deb952953ac909251beea908389d1c0d4bdfed74f"
+  },
+  {
+    "path": "graphics/stream/trust_store.h",
+    "bytes": 1760,
+    "sha256": "3c7d2c7114abc4d88d8c17f5ef682a2d029609a9973d90cd407f91a2fc426759"
+  },
+  {
+    "path": "graphics/stream_audio_bridge.cpp",
+    "bytes": 2458,
+    "sha256": "d1f646afbec88356de003571840f1eb45a3b47735cabc8d2c9111e75250b393c"
+  },
+  {
+    "path": "graphics/stream_audio_bridge.h",
+    "bytes": 635,
+    "sha256": "2ae0829d8a7e23f7b026faf78bb864d6aa98501c82b695c1aec5be3159a9a1dc"
+  },
+  {
+    "path": "graphics/stream_backend.cpp",
+    "bytes": 117,
+    "sha256": "016f4019f94f37cf9f3c5faade3f3cefd161966e6aacf17943e368b4cff717f1"
+  },
+  {
+    "path": "graphics/stream_controls_impl.hpp",
+    "bytes": 12485,
+    "sha256": "b0aa48a46759ae464adad72dbc2767b69ecf4b375cef7720b6450a37627073ec"
+  },
+  {
+    "path": "graphics/stream_end_policy.h",
+    "bytes": 568,
+    "sha256": "b4495bb61418b7bb431d67063e319804eb7bc3676ea8144dd11ee8366ce7e3b1"
+  },
+  {
+    "path": "graphics/stream_icons.h",
+    "bytes": 4611,
+    "sha256": "2d2cf526e359d0707953fbe9d82ac83b71f267e0db7f449028942223274260a7"
+  },
+  {
+    "path": "graphics/stream_lyric_note.h",
+    "bytes": 1936,
+    "sha256": "0e86f5d9b7605f75bfde9654380fcf78d4220c5934477762f0166b77c49aa3a6"
+  },
+  {
+    "path": "graphics/stream_lyrics.h",
+    "bytes": 5127,
+    "sha256": "e9ff9267bb11372d0181d5c916ca61fbf1b23ca0e0482fadb7534a5ddcc89120"
+  },
+  {
+    "path": "graphics/stream_player_state.h",
+    "bytes": 17077,
+    "sha256": "e5c78748714d64b881017c85024b1d90a1718bfc604c9133ae532b259cf2b62b"
+  },
+  {
+    "path": "graphics/stream_sequence.h",
+    "bytes": 2359,
+    "sha256": "f592075e5b9dbd9c78e037be568985f3ad4747285a9360106a43596f2192ea14"
+  },
+  {
+    "path": "graphics/stream_viewport.h",
+    "bytes": 592,
+    "sha256": "b794bce5e0f5ca4925737bbb0c71139d687ac94e3f4af799cd913f7d42d5c682"
+  },
+  {
+    "path": "graphics/streaming_ui.h",
+    "bytes": 18818,
+    "sha256": "29d224da9e7cc1f23bf863d1e442d522796723fb0e27597c1d489f6007ae39d5"
   },
   {
     "path": "graphics/texture_mapping.h",
@@ -566,8 +1116,8 @@
   },
   {
     "path": "graphics/track_sequence.h",
-    "bytes": 1511,
-    "sha256": "8c5b2d67cf16bd86edb25376c9973ab1037e2da36e223d4bbc4f0c047bbbb302"
+    "bytes": 1859,
+    "sha256": "f382b711d109171f4ece26b8dd6963d2c0ad83e0b88550bb2572e98f759b2d58"
   },
   {
     "path": "graphics/trigger_scrub.h",
@@ -576,13 +1126,18 @@
   },
   {
     "path": "graphics/ui_font.h",
-    "bytes": 1715,
-    "sha256": "396ee5af63c3a937ab48c81653d0fb1af2f477056afcfd87510f90deade97fb0"
+    "bytes": 2245,
+    "sha256": "4e5d3c8863eca3f2df7fa91ff2d1f883cfcf5e09f2a689913ea11de4336d265e"
   },
   {
     "path": "graphics/ui_font_data.h",
-    "bytes": 2245085,
-    "sha256": "9a0c7ea802ada57c31ed41a5309e4964a63b3f3685a63df6d42e57e0b5143e2c"
+    "bytes": 17412183,
+    "sha256": "05598ba84c7ab210bbf5ee6d24a0893f7e63618b9d5c943f04e60bb472a2a4de"
+  },
+  {
+    "path": "graphics/ui_gradient.h",
+    "bytes": 2702,
+    "sha256": "207791895b2114ec0ee204cb9756fde77f12fc901399be6508b7ba64abcfc227"
   },
   {
     "path": "graphics/ui_preferences.cpp",
@@ -596,13 +1151,13 @@
   },
   {
     "path": "graphics/ui_settings.h",
-    "bytes": 1175,
-    "sha256": "6375079851cc883446ee7200bfbb2bb21631f5a4ef75ff753c6fda59b0e915d0"
+    "bytes": 1882,
+    "sha256": "4b25f574c24ff8e73071295b5cd436409f269669a5189b15547de8b0bd33a012"
   },
   {
     "path": "graphics/ui_style.h",
-    "bytes": 3109,
-    "sha256": "4cbbe51d8b1da2ec558a5b08fda8ad44865ecdf3faa3f0d8c85023d055deb326"
+    "bytes": 5466,
+    "sha256": "ef4ae7e821c9578fe9884d0046381a12ef3ec16689ea7b62cff54727c8e37f6f"
   },
   {
     "path": "graphics/usb_folder_library.h",
@@ -616,13 +1171,13 @@
   },
   {
     "path": "graphics/visualizer_library.h",
-    "bytes": 7427,
-    "sha256": "b25b826a9709c5a352a00503f8900eb6dd3af2bc983b88a7cf3f7a183cb011a5"
+    "bytes": 8531,
+    "sha256": "cc63677a4814af3539ce99214eb8b321ecda0cbfa972287dc22295e3726ba277"
   },
   {
     "path": "graphics/visualizer_menu.h",
-    "bytes": 4115,
-    "sha256": "00baf5b0741990495c178dd28ed7ae2f08249851c0c4c01b13a2310509f12c92"
+    "bytes": 3952,
+    "sha256": "a6c093ba21bbcd919527bb356743bebcc79c6a5c4d9db7d5416b4460195a7058"
   },
   {
     "path": "graphics/wormhole_preset.h",
@@ -641,8 +1196,8 @@
   },
   {
     "path": "LICENSES/README.md",
-    "bytes": 1764,
-    "sha256": "554b74779943cdb5a322a610c4c528f8c07b59545e920f453eca2fcfa7d030c1"
+    "bytes": 2201,
+    "sha256": "86e5f51b222a2e53f61398651aa082cf6d1af734dc2eb75a5fcc607e73a1c465"
   },
   {
     "path": "patches/psbc-orbis.patch",
@@ -651,13 +1206,13 @@
   },
   {
     "path": "README.md",
-    "bytes": 3692,
-    "sha256": "d3534edba032accff3d9a3ddd35eddc3cb32d0a792cd173fb6ddf0e90eb4d1a1"
+    "bytes": 5407,
+    "sha256": "7ff299aa3dc64ecfb199a648b475050bbab863717b4a8e3e2b24cf707a933404"
   },
   {
     "path": "sce_sys/icon0.png",
-    "bytes": 33506,
-    "sha256": "14263f8c636b5e209a6ea429916af0d1212a90d9b32302a97b0e05f878e3ba89"
+    "bytes": 50466,
+    "sha256": "b6c22365521d3b3cf907b4c5f784fa2837f867221d95f54492e2bab2481f9049"
   },
   {
     "path": "source-dependencies.json",
@@ -821,8 +1376,8 @@
   },
   {
     "path": "tests/milkdrop_ps4/native_graphics/hypnotic-link.x",
-    "bytes": 2156,
-    "sha256": "764887d04f0d648e3e708bf7344b46ddf2c03a65b3c85b3c7f8dce5601f0e8ac"
+    "bytes": 2250,
+    "sha256": "3d392552215ed2edf9243be656ad4b88e9fca27aef9398b0d12ac2836d7d7e4f"
   },
   {
     "path": "tests/milkdrop_ps4/native_graphics/import_access.cpp",
@@ -1010,6 +1565,21 @@
     "sha256": "6df092c10b14ec01299a98b35ffef58a2aa37ad95dcc2db9f5f97c89bb816bc7"
   },
   {
+    "path": "tests/milkdrop_ps4/player_bridge/app-keyboard-controls-test.cpp",
+    "bytes": 33229,
+    "sha256": "bf7e893eedd70f6f6a2932952afbcde761d073d7a2dd52e1f0fdf2e3c8a14879"
+  },
+  {
+    "path": "tests/milkdrop_ps4/player_bridge/appearance-layout-test.cpp",
+    "bytes": 4659,
+    "sha256": "7bca7de75e43d2149bb6a25cf37f1daa34b77178da0bf32ed618689103c8872d"
+  },
+  {
+    "path": "tests/milkdrop_ps4/player_bridge/artwork-quality-test.cpp",
+    "bytes": 2924,
+    "sha256": "f33f5fa3a5ff3a16ad289dcf0997109bbcab7a62a00642c4d81386bff89df3d9"
+  },
+  {
     "path": "tests/milkdrop_ps4/player_bridge/audio-output-test.cpp",
     "bytes": 2841,
     "sha256": "08a428274a45fcc133a993e055f49c140cadad8176c787df9ed2f3280d403d35"
@@ -1031,8 +1601,8 @@
   },
   {
     "path": "tests/milkdrop_ps4/player_bridge/controls-routing-test.cpp",
-    "bytes": 30571,
-    "sha256": "aae6138ca5fe303d530ff51215251d62628c111a542216a8539767316481bba2"
+    "bytes": 31132,
+    "sha256": "adf9984af5b149903f518253a4757f9cc5433748e5479aab04fe7a5d1e89fd52"
   },
   {
     "path": "tests/milkdrop_ps4/player_bridge/cube-orbit-test.cpp",
@@ -1051,8 +1621,8 @@
   },
   {
     "path": "tests/milkdrop_ps4/player_bridge/file-io-cache-test.cpp",
-    "bytes": 2745,
-    "sha256": "ec687b564ce3922a2bfdd159991a8751da9b400fead4522205cd695641211518"
+    "bytes": 3304,
+    "sha256": "316fad98bf0337c1512a9a753562238ee2ead1379c2f96964607062fed233a8a"
   },
   {
     "path": "tests/milkdrop_ps4/player_bridge/file-io-test.cpp",
@@ -1066,8 +1636,13 @@
   },
   {
     "path": "tests/milkdrop_ps4/player_bridge/hud-label-test.cpp",
-    "bytes": 1936,
-    "sha256": "4f87785061d702576659a0e3898a46b719a122ee6a5bc7700db29a4bf5d6991f"
+    "bytes": 3351,
+    "sha256": "cdcabf3d42ceb15bc235598cefac6bbd65776a6378776b10462fdadeebb27428"
+  },
+  {
+    "path": "tests/milkdrop_ps4/player_bridge/keyboard-speed-test.cpp",
+    "bytes": 1280,
+    "sha256": "74e6011332c47909b1e17fdfc372dcd86b8ecb55097809d58bf246e2e2ae5b59"
   },
   {
     "path": "tests/milkdrop_ps4/player_bridge/music-folders-test.cpp",
@@ -1086,8 +1661,8 @@
   },
   {
     "path": "tests/milkdrop_ps4/player_bridge/music-search-input-test.cpp",
-    "bytes": 933,
-    "sha256": "14f23a75348af47704ea74a5298c544b9d3f505c311ed699e0bf7db4b7032811"
+    "bytes": 1223,
+    "sha256": "742e86911e171f1e906d01f55508c930de6ba02b847ce12d680fbc55ab6a6074"
   },
   {
     "path": "tests/milkdrop_ps4/player_bridge/native-timing-test.cpp",
@@ -1190,14 +1765,49 @@
     "sha256": "e0d3369ffa7be44f32224039d024fd0490272b1c4f758c628af6d7e3efed5cec"
   },
   {
+    "path": "tests/milkdrop_ps4/player_bridge/stream-controls-test.cpp",
+    "bytes": 39010,
+    "sha256": "a5719fd2e668be01d1fb99d2f55bc03b8e7a71e30f8eb74aa41707535042e06d"
+  },
+  {
+    "path": "tests/milkdrop_ps4/player_bridge/stream-lyrics-test.cpp",
+    "bytes": 7401,
+    "sha256": "5d0b7f7f330d332477d9c088968a4a61df0e097e0f9464e22d64ab7d91c4e126"
+  },
+  {
+    "path": "tests/milkdrop_ps4/player_bridge/stream-metadata-test.cpp",
+    "bytes": 1444,
+    "sha256": "967629014d4735dbeb7485842b17a599235227e4e4d99f411c0639144a90da0f"
+  },
+  {
+    "path": "tests/milkdrop_ps4/player_bridge/stream-mode-test.cpp",
+    "bytes": 9936,
+    "sha256": "07a977d91361e6290c0806a6a7150be13fc2a2e70dca313214a8d42cdf810e82"
+  },
+  {
+    "path": "tests/milkdrop_ps4/player_bridge/stream-playback-test.cpp",
+    "bytes": 10323,
+    "sha256": "65960d38ea8947c709b9ddf68468bd2394b6eac5310bb746a7b2052fe243e8b2"
+  },
+  {
+    "path": "tests/milkdrop_ps4/player_bridge/stream-request-test.cpp",
+    "bytes": 1247,
+    "sha256": "3393b508d8dd4e85220766a993a4888672d8cd4deaac7480dde66487988ace8e"
+  },
+  {
+    "path": "tests/milkdrop_ps4/player_bridge/stream-source-label-test.cpp",
+    "bytes": 1928,
+    "sha256": "ea3adc8fdf747d6a2344e46105158bcf226dceabfa933438ea336d64c0628010"
+  },
+  {
     "path": "tests/milkdrop_ps4/player_bridge/touchpad-routing-test.cpp",
     "bytes": 718,
     "sha256": "4a7c35e366739321443bffd52be7fd441a45a57b70c23a15b5a3756b4bc23693"
   },
   {
     "path": "tests/milkdrop_ps4/player_bridge/transport-test.cpp",
-    "bytes": 2517,
-    "sha256": "a657a43760a6a0af679a3bfe5e940c948a81f001e81c052a62a7f940bcc4152e"
+    "bytes": 2945,
+    "sha256": "0378d64a414081dd1a7514f884083881dfe082c2fccf688099396bfec00788b7"
   },
   {
     "path": "tests/milkdrop_ps4/player_bridge/triangle-batch-test.cpp",
@@ -1205,9 +1815,14 @@
     "sha256": "5dccae538ac1d007be89c93c1c866425adb414e3f65248b7d76e52642064da02"
   },
   {
+    "path": "tests/milkdrop_ps4/player_bridge/ui-gradient-test.cpp",
+    "bytes": 5863,
+    "sha256": "fd2794a1201ad429f5e42d8cdfa9877afc027f2d83bbad4f5276443e0329f829"
+  },
+  {
     "path": "tests/milkdrop_ps4/player_bridge/ui-settings-test.cpp",
-    "bytes": 2438,
-    "sha256": "2f030ef1d1bb9bc71664b340d9a17ef882fab7ad64c2b0c66ba22ca86ffb6bac"
+    "bytes": 3648,
+    "sha256": "e64ab584a9cfab2bef29161934fd9764f77e469b143357b5f75a5600b7b81420"
   },
   {
     "path": "tests/milkdrop_ps4/player_bridge/uniforms-original-under-test.hpp",
@@ -1266,12 +1881,12 @@
   },
   {
     "path": "tools/generate_ui_fonts.py",
-    "bytes": 4790,
-    "sha256": "bc022d87224e85a802500eb076c084200a7f2c6953f1aa95ef3ba19fcb54f837"
+    "bytes": 4990,
+    "sha256": "920f466616402ce08480aef9ee3fb344c2d30abd06554c041c15efb9e5de5da5"
   },
   {
     "path": "tools/update_milkdrop_assets.py",
-    "bytes": 977,
-    "sha256": "e972afd7d5e2a9f1653d0ea0b4985c8a75a1b6e01fed86096bc3878106bd91eb"
+    "bytes": 1267,
+    "sha256": "1134cf208855b624e00ea7135b63dc32bfc3c4bf3eaa72ae872dcbcc6bda61d3"
   }
 ]
