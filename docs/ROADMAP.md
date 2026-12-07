@@ -4,7 +4,6 @@ Planned features and improvements, with no committed release dates.
 
 ## Planned
 
-- **Navidrome support:** saved server connections, album and artist browsing, song search, and streaming a personal library through HYPNOTIC's player, queue and visualizers.
 - **Library browsing:** improved album navigation and easier browsing of large music collections.
 - **USB rescan:** refresh the music library without restarting HYPNOTIC.
 - **Saved visualizer controls:** expand the per-preset settings remembered between sessions.
