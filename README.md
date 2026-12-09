@@ -64,6 +64,8 @@ If you enjoy HYPNOTIC, you can optionally support its development on Ko-fi. HYPN
 
 Current published source: **1.11**. [Release notes](docs/releases/v1.11.md) cover playback, shuffle, repeat and navigation fixes since 1.08. Builds 1.09 and 1.10 were local development builds; their fixes are included.
 
+**Author credit:** Redistributions of marked HYPNOTIC contributions must preserve credit to **viktor23423512 (joomcs)**. See [the attribution notice](ATTRIBUTION.md) for the GPLv3 section 7(b) term and its scope. Previously released copies retain their original terms.
+
 HYPNOTIC-owned code is released under [GPLv3](LICENSE). Third-party code, fonts, presets and textures retain their own terms; see [license scope](LICENSES/README.md). [Build instructions](docs/BUILDING.md) list the current dependency limitations. A clean-checkout build is not yet validated.
 
 Developed by [viktor23423512](https://github.com/viktor23423512). See [full credits](docs/CREDITS.md) for OpenOrbis, MilkDrop/projectM, streaming components, decoders, fonts and other contributors.

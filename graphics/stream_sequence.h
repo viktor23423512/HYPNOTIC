@@ -1,3 +1,6 @@
+// Copyright (C) 2026 viktor23423512 (joomcs), HYPNOTIC contributions.
+// GNU GPL version 3; author-attribution preservation under section 7(b).
+// See ../ATTRIBUTION.md. Existing third-party notices and terms remain applicable.
 #pragma once
 #include <algorithm>
 #include <numeric>

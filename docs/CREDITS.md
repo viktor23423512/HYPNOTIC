@@ -1,6 +1,8 @@
 # Credits
 
-HYPNOTIC is developed by [viktor23423512](https://github.com/viktor23423512).
+HYPNOTIC is developed by [viktor23423512 (joomcs)](https://github.com/viktor23423512).
+
+Redistributions of marked HYPNOTIC contributions must preserve the author attribution described in [ATTRIBUTION.md](../ATTRIBUTION.md). Third-party author credits and licenses remain applicable.
 
 ## Player and visualizers
 

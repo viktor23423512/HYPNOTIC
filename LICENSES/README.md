@@ -22,3 +22,7 @@ The development build uses bucanero/ps4-libjbc, revision 835fe016ff0ae5dd89b9249
 - shadPS4-derived AvPlayer ABI declarations retain GPL-2.0-or-later attribution.
 - nlohmann/json 3.11.3 retains its MIT notice in `graphics/stream/json.hpp` and `assets/misc/streaming/nlohmann-LICENSE.txt`.
 - The public Mozilla/curl CA Extract bundle retains MPL-2.0 notices in `assets/misc/streaming/`.
+
+## Attribution for marked HYPNOTIC contributions
+
+Files whose headers refer to [ATTRIBUTION.md](../ATTRIBUTION.md) carry a GPLv3 section 7(b) author-attribution preservation term for viktor23423512's HYPNOTIC contributions only. That term does not relicense third-party material, prohibit commercial distribution, or alter rights granted for previously distributed versions.
